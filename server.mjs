@@ -157,6 +157,7 @@ export async function pornesteServer({ port = 8790, gazda, dosarStare = path.joi
     'POST /api/org/duel/reset': O(() => duel.reset()),
     'GET /api/parteneri': J(x => parteneri.ecran(x.j)),
     'POST /api/parteneri/cod': J(x => parteneri.cod(x.j, x.corp)),
+    'POST /api/parteneri/story': J(x => parteneri.story(x.j, x.corp)),
     'POST /api/parteneri/bon': [...J(x => parteneri.bon(x.j, x.corp)), MAX_CORP_BON],
     'POST /api/parteneri/prevanzare': J(x => parteneri.prevanzare(x.j, x.corp)),
     'POST /api/parteneri/experienta': J(x => parteneri.experienta(x.j, x.corp)),

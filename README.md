@@ -9,6 +9,7 @@ Echipa Starmakers, HACKSTAGE 2026. **Demo live:** https://nibiru.upscaleinnovati
 - **Nibiru Coin:** 10 Coin = 1 leu. Vine din cumpărături la parteneri și din campanii, niciodată din jocuri.
 - **Orbita:** clasamentul sezonului, pentru oameni și clanuri.
 - **Prieteni:** prin cod; de la 18 ani găsești oameni din orașul sau țara ta care merg la același festival.
+- **Story la parteneri:** pui un story cu Coca-Cola sau Takis, încarci captura și primești 50 Nibiru Coin, o singură dată la fiecare campanie. Îi plătește partenerul.
 - **Campanii cu AI:** AI-ul propune, un om aprobă, sala joacă, codul se scanează o singură dată.
 - **Vârste:** sub 14, 14-17 și 18+ văd lucruri diferite. Sub 18 ani nu apare nicio marcă.
 

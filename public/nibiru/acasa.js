@@ -231,7 +231,7 @@
     ].filter(Boolean)));
     const v = stareViu(), c = v.c;
     out.push(sectiune('Campanii, în Nibiru Coin', [
-      c ? randC({ icoana: 'campanii', titlu: esc(c.titlu), text: etCamp(c), cat: c.puncte ? `+${fmt(c.puncte)}` : '', go: v.go }) : randC({ icoana: 'campanii', titlu: 'Campanii din stațiune', text: 'Misiuni cu insigne și Stardust.', cat: '', go: 'campaigns' })
+      c ? randC({ icoana: 'campanii', titlu: esc(c.titlu), text: etCamp(c), cat: c.puncte ? `+${fmt(c.puncte)}` : '', go: v.go }) : randC({ icoana: 'campanii', titlu: matur() ? 'Story la parteneri' : 'Campanii din stațiune', text: matur() ? 'Pui story cu Coca-Cola sau Takis.' : 'Misiuni cu insigne și Stardust.', cat: matur() ? '+50' : '', go: 'campaigns' })
     ], c && c.textAI && !c.rezerva ? 'Text propus de AI, aprobat de organizator.' : ''));
     const e = A.np.eu?.echipaj || arena?.echipaj, mE = mis.find(m => m.id === 'echipaj' && !m.facuta);
     out.push(sectiune('Clan', [randC({ icoana: 'clan', titlu: e ? esc(e.nume) : 'Fă un clan', text: e ? `${nr(e.membri.length, 'om', 'oameni')}. Mai cheamă un prieten.` : 'Urcați împreună în Orbita.', cat: mE ? `+${fmt(mE.puncte)}` : '', go: 'orbita/clan' })]));

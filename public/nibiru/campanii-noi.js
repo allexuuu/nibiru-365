@@ -1,5 +1,6 @@
 /* Campaniile-exemplu aduse din Nibiru Arcade (13 dec), în haina aplicației.
    · Lista #/campaigns: o copertă mare, apoi două secțiuni cu poze
+   · Primele două, „Story cu Coca-Cola” și „Story cu Takis” (doar 18+): pui story, încarci captura, primești Nibiru Coin. Coin îi dă serverul, o singură dată la fiecare campanie
    · „Doza cu sticker” (#/campaign/coca-cola-sticker, doar 18+): poză la doză → Roata Premiilor. Poza nu pleacă de pe telefon; nimic de aici nu dă puncte Nibiru
    · Abțibildurile din Profil: o medalie la un joc nou aduce un abțibild
    Misiunile merg pe motorul din index.html (A.campaigns): evenimentul jocului → progres → XP și insignă. Toate se pot termina din jocurile noastre. */
@@ -12,7 +13,14 @@
   const pronostic = { id: 'pron', label: 'Fă un pronostic în Arena', event: 'camp:pronostic', mode: 'max', value: una, goal: 1, reward: 200, go: 'bets/pron' };
 
   /* ---------------- CAMPANIILE ---------------- */
+  const STORY = {
+    'coca-cola-story': { coin: 50, marca: 'Coca-Cola', logo: 'coca-cola', cu: 'o Coca-Cola', pasi: ['Fă o poză cu o Coca-Cola la Nibiru: pe plajă, la concert, unde vrei.', 'Pune poza story pe Instagram și etichetează Nibiru și Coca-Cola.', 'Încarcă aici captura cu story-ul.'] },
+    'takis-story': { coin: 50, marca: 'Takis', logo: 'takis', cu: 'Takis', pasi: ['Mănâncă un Takis și prinde-ți fața în poză sau în clip.', 'Pune-o story pe Instagram și etichetează Nibiru și Takis.', 'Încarcă aici captura cu story-ul.'] }
+  };
+  const poveste = (id, title, tagline, color, badge) => ({ id, varste: MARI, sponsor: { name: STORY[id].marca, color }, title, tagline, period: 'Tot sezonul', colors: [color, '#12061c', '#ff9fd6'], reward: { xp: 0, badge }, missions: [{ id: 'story', label: 'Pune story-ul', event: 'story:' + id, mode: 'max', value: una, goal: 1, reward: 0, go: 'campaign/' + id }] });
   const NOI = [
+    poveste('coca-cola-story', 'Story cu Coca-Cola', 'Pui story, primești 50 Nibiru Coin', '#e41e2b', 'Story cu gheață'),
+    poveste('takis-story', 'Story cu Takis', 'Pui story, primești 50 Nibiru Coin', '#4b2a8c', 'Story iute'),
     { id: DOZA, varste: MARI, sponsor: { name: 'Coca-Cola', color: '#e41e2b' }, title: 'Doza cu sticker', tagline: 'Faci o poză, învârți roata', period: 'Iunie – august', colors: ['#e41e2b', '#3a0608', '#ff6b6b'], reward: { xp: 500, badge: 'Vânător de stickere' },
       missions: [{ id: 'up1', label: 'Pune prima poză cu stickerul', event: 'sticker:poza', mode: 'add', value: una, goal: 1, reward: 100, go: 'campaign/' + DOZA }, { id: 'spin', label: 'Învârte Roata Premiilor', event: 'sticker:roata', mode: 'add', value: una, goal: 1, reward: 100, go: 'campaign/' + DOZA }, { id: 'up3', label: 'Pune 3 poze diferite', event: 'sticker:poza', mode: 'add', value: una, goal: 3, reward: 300, go: 'campaign/' + DOZA }] },
     { id: 'sunset-sessions', varste: TOTI, title: 'Apus la epavă', tagline: 'Sari cu Selly de pe epavă, în joc', period: 'Iulie', colors: ['#ff5a7a', '#5a1d4a', '#ffab6b'], about: 'Pe epava adevărată din Costinești nu se urcă. În joc, sari de pe ea cât vrei, apoi fugi pe plajă.',
@@ -43,15 +51,52 @@
   const progresul = c => { const p = A.campaigns.progress(c); return p.rewarded ? 'Terminată' : p.complete ? 'Insigna te așteaptă' : `${p.done} din ${p.total} misiuni`; };
   const poza = c => esc(A.media.get('camp:' + c.id) || '');
   const placa = c => `<button class="cn-placa" data-go="campaign/${c.id}"><span><img src="${poza(c)}" alt="" loading="lazy" decoding="async"></span><b>${esc(c.title)}</b><small>${c.sponsor ? `cu ${esc(c.sponsor.name)} · ${progresul(c).replace(' misiuni', '')}` : progresul(c)}</small></button>`;
+  /* cardul arată ca un story: liniile de sus, marca, poza și ce primești */
+  const linii = '<span class="st-linii"><i></i><i></i><i></i></span>', cap = s => `<span class="st-cap"><img src="/nibiru/parteneri/logo/${s.logo}.png" alt=""><b>${s.marca}</b><small>Reclamă</small></span>`;
+  const facut = id => !!A.store.get('story', {})[id];
+  const cardStory = c => { const s = STORY[c.id]; return `<button class="st-card" data-go="campaign/${c.id}" aria-label="${esc(c.title)}: pui story și primești ${s.coin} Nibiru Coin"><img class="st-poza" src="${poza(c)}" alt="">${linii}${cap(s)}<span class="st-jos"><b>${esc(c.title)}</b><em>${facut(c.id) ? `Ai primit ${s.coin} Coin` : `+${s.coin} Nibiru Coin`}</em></span></button>`; };
   R.campaigns = () => {
-    const l = A.campaigns.list(), gata = c => A.campaigns.progress(c).rewarded, m = l.find(c => c.id === DOZA) || l.find(c => c.id === 'sunset-sessions' && !gata(c)) || l.find(c => !gata(c)) || l[0], rest = l.filter(c => c !== m);
+    const toate = A.campaigns.list(), sT = toate.filter(c => STORY[c.id]), l = toate.filter(c => !STORY[c.id]), gata = c => A.campaigns.progress(c).rewarded, m = sT.length ? null : l.find(c => c.id === DOZA) || l.find(c => c.id === 'sunset-sessions' && !gata(c)) || l.find(c => !gata(c)) || l[0], rest = l.filter(c => c !== m);
     const sectiune = (t, x, nota = '') => x.length ? `<section class="cn-sec">${sectionHead(t)}${nota}<div class="cn-grila">${x.map(placa).join('')}</div></section>` : '';
     pune($('#v-campaigns'), `<div class="vhead"><button class="iconbtn" data-go="home" aria-label="Înapoi">${ic('back')}</button><h1>Campanii</h1></div>
-      <p class="cn-sus">Campanii de exemplu. Joci, iei Stardust și insigne.</p>
+      <p class="cn-sus">${sT.length ? 'Campanii de exemplu. Din story-uri iei Nibiru Coin, din jocuri iei Stardust și insigne.' : 'Campanii de exemplu. Joci, iei Stardust și insigne.'}</p>
+      ${sT.length ? `<section class="cn-sec">${sectionHead('Pui story, iei Nibiru Coin')}<div class="st-doua">${sT.map(cardStory).join('')}</div></section>` : ''}
       ${m ? `<button class="jc-mare" data-go="campaign/${m.id}"><img src="${poza(m)}" alt=""><span class="jc-t"><span><small>${m.sponsor ? `Reclamă · cu ${esc(m.sponsor.name)}` : esc(m.tagline)}</small><b>${esc(m.title)}</b></span><i>${ic('chev')}</i></span></button>` : ''}
       ${sectiune('La Nibiru', rest.filter(c => !c.sponsor))}${sectiune('Cu parteneri', rest.filter(c => c.sponsor), '<p class="cn-nota">Reclamă</p>')}
       <p class="fine">Campania adevărată apare pe Acasă, după ce o aprobă organizatorul.</p>`);
   };
+
+  /* ---------------- STORY LA UN PARTENER ----------------
+     captura nu pleacă de pe telefon: serverul află doar că ai trimis-o și dă Nibiru Coin o singură dată la fiecare campanie */
+  const paginaGenerala = R.campaign; let capturaS = null, trimite = false;
+  const aiciS = id => A.screen === 'campaign' && A.params?.id === id, tineStory = id => A.store.set('story', { ...A.store.get('story', {}), [id]: 1 });
+  const alege = (id, text, clasa = 'btn-primary') => `<label class="btn ${clasa} btn-lg ph-pick">${A.photo.cam} ${text}<input class="vh" type="file" accept="image/*" data-story="${id}"></label>`;
+  const leiDin = n => `${n / 10} lei`;
+  function paginaStory(id) {
+    const s = STORY[id], c = A.campaigns.list().find(x => x.id === id); if (!c) return A.nav('campaigns'); const gata = facut(id);
+    pune($('#v-campaign'), `<div class="vhead"><button class="iconbtn" data-go="campaigns" aria-label="Înapoi la campanii">${ic('back')}</button><p class="dz-et"><b>Campanie de exemplu</b>Reclamă · ${s.marca}</p></div>
+      <div class="st-mare"><img class="st-poza" src="${poza(c)}" alt="Exemplu de story cu ${s.cu}">${linii}${cap(s)}<span class="st-lipit"><img src="/nibiru/arcade/comun/imagini/planete/nibiru.webp" alt="">Nibiru</span><span class="st-jos"><b>${esc(c.title)}</b><em>+${s.coin} Nibiru Coin</em></span></div>
+      <p class="st-pret">Primești <b>${s.coin} Nibiru Coin</b>, adică ${leiDin(s.coin)}. Îi plătește ${s.marca}.</p>
+      <ol class="st-pasi">${s.pasi.map((t, i) => `<li><i>${i + 1}</i><span>${t}</span></li>`).join('')}</ol>
+      <div class="dz-fapta">${gata ? `<p class="dz-gata">Ai primit ${s.coin} Nibiru Coin.</p><button class="btn btn-primary btn-lg" data-go="premii">Vezi ce iei cu ei</button>` : alege(id, 'Încarcă captura') + '<p class="cn-nota">Merge orice poză, e doar o demonstrație. Nu pleacă de pe telefon.</p>'}</div>
+      <section>${[['De câte ori pot lua Nibiru Coin?', 'O singură dată la fiecare campanie.'], ['Cine verifică story-ul?', 'Aici, nimeni. La o campanie adevărată, postarea se verifică înainte să primești Nibiru Coin.'], ['Cine plătește?', `Partenerul plătește fiecare story verificat. Tu primești Nibiru Coin, ${s.marca} primește o recomandare adevărată.`]].map(([q, t]) => `<details class="pliu"><summary>${q}${ic('chev')}</summary><div><p>${t}</p></div></details>`).join('')}</section>`);
+  }
+  R.campaign = p => STORY[p?.id] ? paginaStory(p.id) : paginaGenerala(p);
+  async function trimiteStory(id, f) {
+    const s = STORY[id], c = A.campaigns.get(id), foaieS = (titlu, corp, jos) => A.sheet.open(`<div class="slip dz-foaie"><h3>${titlu}</h3>${corp}${jos}</div>`), rau = (titlu, t) => foaieS(titlu, `<p class="ck-p">${t}</p>`, alege(id, 'Altă captură'));
+    if (trimite) return; if (!f.type.startsWith('image/')) return rau('Captura nu merge', 'Fișierul ales nu e o poză.'); if (f.size > 25e6) return rau('Captura nu merge', 'Alege o poză mai mică de 25 MB.');
+    trimite = true; if (capturaS) URL.revokeObjectURL(capturaS); capturaS = URL.createObjectURL(f);
+    try {
+      const im = new Image(), bun = await new Promise(ok => { im.onload = () => ok(true); im.onerror = () => ok(false); im.src = capturaS; }); if (!bun) return rau('Captura nu merge', 'Fișierul acesta nu e o poză.'); if (!aiciS(id)) return;
+      foaieS('Ne uităm la story…', `<div class="dz-poza cauta"><img src="${capturaS}" alt="Captura ta"><i></i></div><p class="ck-p">Demonstrație: merge orice poză.</p>`, '');
+      const [r] = await Promise.all([window.NP.post('/api/parteneri/story', { campanie: id }), new Promise(g => setTimeout(g, 1500))]);
+      if (!r.ok && r.cod !== 'ai_deja') return aiciS(id) && rau('Nu a mers', r.cod === 'retea' ? 'Nu avem semnal. Mai încearcă o dată.' : esc(r.mesaj || 'Mai încearcă o dată.'));
+      tineStory(id); if (r.ok) { A.emit('story:' + id); A.profile.award(c.reward.badge); } await A.np.citeste(); if (!aiciS(id)) return; R.campaign(A.params);
+      if (r.ok) { A.sfx.win(); A.fx.coins(innerWidth / 2, innerHeight / 2, 16); }
+      foaieS(r.ok ? `+${s.coin} Nibiru Coin` : 'Ai luat deja Nibiru Coin', `<div class="dz-poza"><img src="${capturaS}" alt="Captura ta"></div><p class="ck-p">${r.ok ? `De la ${s.marca}, pentru story. Acum ai ${fmt(r.eu?.puncte ?? A.np.eu?.puncte ?? s.coin)} Nibiru Coin.` : 'O singură dată la fiecare campanie.'}</p>`, '<button class="btn btn-primary btn-lg" data-inchide>Gata</button>');
+    } finally { trimite = false; }
+  }
+  document.addEventListener('change', e => { const x = e.target.matches?.('[data-story]') && e.target, f = x && x.files[0]; if (f) { x.value = ''; trimiteStory(x.dataset.story, f); } });
 
   /* ---------------- DOZA CU STICKER ---------------- */
   const PE_ZI = 3, ROSU = '#e41e2b';

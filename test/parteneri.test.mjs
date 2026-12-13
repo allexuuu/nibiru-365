@@ -156,3 +156,12 @@ test('AI-ul adevărat, pe cele 4 bonuri desenate', { skip: !process.env.NP_REAL 
     const r = await p.L.bon(p.j(), { imagine: 'data:image/jpeg;base64,' + fs.readFileSync(path.join(BONURI, f + '.jpg')).toString('base64') }); console.log(`  ${f}: ${r.puncte} puncte${r.motiv ? ' · ' + r.motiv : ''}`); assert.deepEqual([r.puncte > 0, r.cod], [puncte !== 0, cod], f); assert.ok(!/popescu|ionescu|4821|1190/i.test(p.brut), 'fără casier și fără card');
   }
 });
+
+test('story la un partener: 50 Nibiru Coin, o singură dată la fiecare campanie, doar de la 18 ani', () => {
+  const p = nou(), a = p.j(), r = p.L.story(a, { campanie: 'coca-cola-story' });
+  assert.deepEqual([r.puncte, r.eu.puncte, r.partener], [50, 50, 'coca-cola']);
+  refuz(() => p.L.story(a, { campanie: 'coca-cola-story' }), 'ai_deja'); assert.equal(p.L.story(a, { campanie: 'takis-story' }).eu.puncte, 100);
+  refuz(() => p.L.story(a, { campanie: 'takis-story' }), 'ai_deja'); refuz(() => p.L.story(a, { campanie: 'constructor' }), 'campanie'); refuz(() => p.L.story(a), 'campanie');
+  assert.deepEqual(p.L.ecran(a).story.sort(), ['coca-cola-story', 'takis-story']); assert.equal(p.joc.puncte(a).istoric[0].titlu, 'Takis');
+  assert.equal(r.eu.stardust, 0, 'story-ul nu dă Stardust'); const m = p.j('14'); refuz(() => p.L.story(m, { campanie: 'takis-story' }), 'varsta'); assert.equal(p.joc.eu(m).puncte, 0);
+});
