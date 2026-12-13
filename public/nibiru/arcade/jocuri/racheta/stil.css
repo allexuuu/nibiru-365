@@ -1,0 +1,131 @@
+/* Racheta NIBIRU. Scena sus, sub ea cele două pariuri, apoi „ale mele” și foile de ajutor. */
+/* ROLURI: așezările folosite de mai multe elemente, scrise o singură dată */
+/* rând: totul la mijloc */
+.ra-buton, .ra-cum { display: flex; align-items: center; justify-content: center; }
+/* rând aliniat pe mijloc */
+.ra-sus, .ra-chip, .ra-pas, .ra-auto, .ra-comut, .ra-la { display: flex; align-items: center; }
+/* acoperă tot părintele */
+.ra, .ra-scena canvas { position: absolute; inset: 0; }
+/* capete rotunde */
+.ra-istoric span, .ra-pas, .ra-rapid button, .ra-comut i, .ra-la { border-radius: 99px; }
+/* pe un singur rând */
+.ra-sus h1, .ra-chip, .ra-bani, .ra-anunt { white-space: nowrap; }
+/* nu prinde degetul */
+.ra-numara, .ra-bani, .ra-anunt { pointer-events: none; }
+/* taie ce iese */
+.ra-istoric, .ra-numara div { overflow: hidden; }
+/* așezat liber */
+.ra-numara, .ra-bani, .ra-comut i::after { position: absolute; }
+/* reper pentru copii */
+.ra-scena, .ra-pariu, .ra-comut i { position: relative; }
+/* rând simplu */
+.ra-app, .ra-istoric, .ra-suma, .ra-randuri, .ra-carton, .ra-carton ol { display: flex; }
+/* grilă */
+.ra-ic, .ra-pariuri, .ra-pariu, .ra-rapid, .ra-rand { display: grid; }
+
+.ra {
+  --roz: #ff3fa4; --galben: #ffc62e; --verde: #2fd97a; --rosu: #ff4d6d; --lila: #d7c9ea; --sters: #8d7ba3; --albastru: #6fb6ff;
+  --panou: #1c0c2ceb; --dunga: #ffffff14; --groapa: #00000059; --cifre: 400 20px var(--afis); overflow-y: auto; overscroll-behavior: none;
+  touch-action: pan-y; color: #fff; background: #0a0410; font: 500 17px/1.3 Barlow, sans-serif;
+}
+.ra :is(button, input):focus-visible { outline: #fff solid 3px; outline-offset: 2px; }
+.ra input { min-width: 0; border: 0; background: none; color: #fff; user-select: text; -webkit-user-select: text; }
+.ra .ra-mica { color: var(--albastru); }
+.ra .ra-medie { color: #b98cff; }
+.ra .ra-mult { color: var(--roz); }
+.ra-app { flex-flow: column; gap: 8px; min-height: 100%; max-width: 980px; margin-inline: auto; padding: calc(var(--st) + 8px) 12px calc(var(--sb) + 14px); }
+
+/* antetul și istoricul */
+.ra-sus { gap: 8px; }
+.ra-sus h1 { margin-right: auto; font: 400 22px/1 var(--afis); letter-spacing: .01em; }
+.ra-sus em { margin-left: .25em; color: var(--roz); font-style: normal; }
+.ra-ic, .ra-chip { height: 42px; border-radius: 13px; background: #ffffff14; }
+.ra-ic { flex: none; width: 42px; place-items: center; }
+.ra-ic .ic { width: 22px; height: 22px; }
+.ra-ic b { font: var(--cifre); }
+.ra-chip { gap: 6px; padding-inline: 12px; color: var(--galben); font-size: 18px; }
+.ra-chip b { color: #fff; font: 400 19px var(--afis); }
+.ra .fisa { flex: none; width: 1em; height: 1em; }
+.ra-chip.sare { animation: ra-sare .5s; }
+.ra-istoric { --stinge: linear-gradient(90deg, #000 85%, #0000); gap: 6px; -webkit-mask-image: var(--stinge); mask-image: var(--stinge); }
+.ra-istoric span { flex: none; padding: 3px 10px; background: #ffffff12; color: var(--albastru); font: 700 15px/1.3 Barlow; }
+.ra-istoric small { padding-block: 3px; color: var(--sters); font: 500 15px/1.3 Barlow; }
+.ra-istoric .ra-nou { animation: ra-vine .5s; }
+.ra :is(.ra-chip b, .ra-istoric span, .ra-pas input, .ra-buton b, .ra-rand) { font-variant-numeric: tabular-nums; }
+
+/* scena */
+.ra-scena { flex: none; height: clamp(250px, 44vh, 500px); background: #12061f; contain: paint layout; }
+.ra-scena canvas { display: block; width: 100%; height: 100%; }
+.ra-numara { inset: auto 0 5%; text-align: center; text-shadow: 0 0 10px #0a0214, 0 2px 3px #0a0214; }
+.ra-numara small { display: block; min-height: 1.1em; font: 400 clamp(18px, 4.6vw, 28px)/1.1 var(--afis); letter-spacing: .03em; }
+.ra-numara div { width: min(60%, 240px); height: 8px; margin: 12px auto 0; border-radius: 9px; background: #ffffff29; }
+.ra-numara i { display: block; height: 100%; background: linear-gradient(90deg, #c4157a, #ff9ad0); transform-origin: left; }
+.ra-bani { top: 58%; left: 50%; padding: 6px 16px; border-radius: 16px; background: linear-gradient(var(--verde), #16a457); color: #04220f; text-align: center; box-shadow: 0 10px 30px #0006; animation: ra-bani 2.2s both; }
+.ra-bani small { display: block; font: 700 15px/1.3 Barlow; }
+.ra-bani b { font: 400 26px var(--afis); }
+
+/* un pariu: suma în stânga, butonul în dreapta, automatul dedesubt */
+.ra-pariuri { gap: 8px; }
+.ra-pariu, .ra-ale { --rama: 1px var(--dunga); border-radius: 20px; background: var(--panou); box-shadow: inset 0 0 0 var(--rama); }
+.ra-pariu { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 10px; padding: 12px; }
+.ra-pariu:is(.ra-pus, .ra-asteapta) { --rama: 2px var(--rosu); }
+.ra-pariu.ra-zboara { --rama: 2px #ff9d1c; }
+.ra-suma { flex-flow: column; gap: 6px; }
+.ra-suma :disabled { opacity: .45; }
+.ra-pas { height: 42px; background: var(--groapa); }
+.ra-pas button { width: 40px; height: 42px; color: var(--lila); font: 400 24px/1 var(--afis); }
+.ra-pas input { flex: 1; width: 100%; text-align: center; font: 400 22px var(--afis); }
+.ra-rapid { grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.ra-rapid button { height: 30px; background: #ffffff14; color: var(--lila); font: 700 15px Barlow; }
+.ra-buton { --talpa: #0c6b37; --fata: #3be487, #18a95b; flex-flow: column; gap: 2px; min-height: 92px; border-radius: 18px; background: linear-gradient(var(--fata)); box-shadow: inset 0 2px 2px #ffffff73, 0 5px var(--talpa); font: 400 26px/1 var(--afis); letter-spacing: .02em; transition: transform .08s; }
+.ra-pariu:is(.ra-pus, .ra-asteapta) .ra-buton { --talpa: #8a1027; --fata: #ff6b85, #d92848; }
+.ra-pariu.ra-zboara .ra-buton { --talpa: #a44f00; --fata: #ffc15a, #ff8a00; color: #2c1300; }
+.ra-buton:active { box-shadow: 0 2px var(--talpa); transform: translateY(3px); }
+.ra-buton.nu { animation: ra-nu .3s; }
+.ra-buton small { font: 700 17px Barlow; letter-spacing: 0; opacity: .95; }
+.ra-buton b { display: flex; align-items: center; gap: 6px; font: 400 30px var(--afis); }
+.ra-buton b[hidden] { display: none; }
+.ra-auto { grid-column: 1 / -1; flex-wrap: wrap; gap: 6px 14px; padding-top: 9px; border-top: 1px solid var(--dunga); color: var(--lila); font-size: 16px; }
+.ra-comut { gap: 7px; font: 500 16px Barlow; }
+.ra-comut i { width: 38px; height: 22px; background: #ffffff29; transition: background .2s; }
+.ra-comut i::after { content: ''; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.ra-comut[aria-pressed=true] i { background: var(--roz); }
+.ra-comut[aria-pressed=true] i::after { transform: translateX(16px); }
+.ra-la { gap: 4px; height: 32px; margin-left: auto; padding-inline: 10px; background: var(--groapa); opacity: .45; }
+[aria-pressed=true] + .ra-la { opacity: 1; }
+.ra-la input { width: 52px; text-align: right; font: 400 18px var(--afis); }
+.ra-la span { font: 400 16px var(--afis); }
+
+/* pariurile mele */
+.ra-ale { padding: 12px 14px; }
+.ra-ale h2 { margin-bottom: 6px; color: var(--lila); font: 400 18px var(--afis); letter-spacing: .02em; }
+.ra-ale p { padding-block: 4px; color: var(--sters); font-size: 16px; }
+.ra-randuri { flex-flow: column; max-height: 220px; overflow: auto; }
+.ra-rand { grid-template-columns: repeat(3, 1fr); padding: 6px 4px; color: var(--sters); }
+.ra-rand + .ra-rand { border-top: 1px solid var(--dunga); }
+.ra-rand span:first-child, .ra-rand:not(.da) span:nth-child(2) { color: #fff; }
+.ra-rand span:nth-child(2) { text-align: center; }
+.ra-rand span:last-child { text-align: right; font-weight: 700; }
+.ra-rand.da span:last-child { color: var(--verde); }
+.ra-un { color: var(--lila); font-size: 14px; text-align: center; }
+
+/* anunțul și „cum se joacă” */
+.ra-anunt { position: fixed; z-index: 30; top: calc(var(--st) + 70px); left: 50%; padding: 10px 18px; border-radius: 14px; background: #140620f2; box-shadow: 0 10px 30px #00000080; opacity: 0; transform: translate(-50%, -20px); transition: .25s; }
+.ra-anunt.da { opacity: 1; transform: translate(-50%); }
+.ra-cum { position: fixed; z-index: 20; inset: 0; padding: 20px; background: #06010cb8; }
+.ra-carton { flex-flow: column; gap: 12px; width: min(100%, 440px); max-height: 100%; padding: 22px; overflow: auto; border-radius: 24px; background: #1a0a2c; box-shadow: 0 20px 60px #00000080; touch-action: pan-y; }
+.ra-carton h2 { font: 400 30px/1 var(--afis); }
+.ra-carton ol { flex-flow: column; gap: 6px; padding-left: 22px; list-style: decimal; }
+.ra-carton b { color: #ff9ad0; }
+.ra-mic { color: #a893c2; font-size: 15px; }
+.ra-mare { align-self: center; width: min(100%, 300px); min-height: 58px; border-radius: 18px; background: linear-gradient(#ffe9a0, var(--galben) 48%, #f5a006); box-shadow: inset 0 2px 2px #fffc, 0 6px #a85c00; color: #3a1500; font: 400 26px var(--afis); letter-spacing: .02em; }
+.ra-mare:active { box-shadow: 0 2px #a85c00; transform: translateY(4px); }
+
+@keyframes ra-sare { 30% { transform: scale(1.12); } }
+@keyframes ra-vine { 0% { opacity: 0; transform: translateX(-30px); } }
+@keyframes ra-nu { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@keyframes ra-bani { 0% { transform: translate(-50%, -30%) scale(.7); opacity: 0; } 12% { transform: translate(-50%, -50%) scale(1.06); opacity: 1; } 20%, 80% { transform: translate(-50%, -50%); } 100% { transform: translate(-50%, -90%); opacity: 0; } }
+
+@media (min-width: 720px) { .ra-scena { height: min(520px, 52vh); } .ra-pariuri { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 430px) { .ra-sus { gap: 6px; } .ra-sus h1 { font-size: 19px; } .ra-chip { padding-inline: 9px; } }
+@media (max-width: 380px) { .ra-sus h1 { font-size: 17px; } .ra-ic { width: 38px; } .ra-buton { min-height: 84px; font-size: 22px; } .ra-buton b { font-size: 25px; } }

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ro" class="L"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#150a1e">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<title>Casa · Nibiru</title>
+<link rel="icon" href="/nibiru/icon-180.png">
+<link rel="preload" href="/ui/fonts.css" as="style">
+<link rel="stylesheet" href="/ui/ui.css">
+<link rel="stylesheet" href="/ui/simplu-live.css">
+<style>
+/* Ecranul casierului de la un partener. Trei pași: suma, cardul clientului, „Dă punctele”. Pe laptop stau unul lângă altul. */
+html,body{height:100%}html{-webkit-text-size-adjust:100%}
+body{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+#app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top,0px)) 20px calc(16px + env(safe-area-inset-bottom,0px))}
+.btn{width:100%}.btn[disabled]{filter:none;opacity:1;color:rgba(255,255,255,.45);background:var(--plan)!important}
+.mic{font-size:15px;line-height:1.4;color:var(--stins)}
+:focus-visible{outline-color:#fff}
+
+/* PIN */
+#pin{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px}
+#pin h1{font-size:38px}#pin p{color:var(--stins);font-size:17px}
+#pin input{width:100%;min-height:72px;border:0;border-radius:16px;background:var(--plan);color:#fff;font:800 34px/1 var(--fd);letter-spacing:.18em;text-indent:.18em;text-align:center}
+.gres{min-height:24px;font-weight:600}
+
+/* partenerii */
+#alege{flex:1;display:flex;flex-direction:column;gap:20px;padding-top:14px}
+#alege h1{font-size:30px}
+#lista-p{display:grid;gap:2px;margin:0 -8px}
+#lista-p button{display:flex;align-items:center;gap:16px;width:100%;min-height:68px;padding:6px 8px;border-radius:16px;text-align:left;font-weight:700;font-size:18px}
+#lista-p button:active{background:var(--plan)}
+#lista-p span{flex:1;overflow-wrap:anywhere}#lista-p em{font-style:normal;font-weight:500;font-size:15px;color:var(--stins);white-space:nowrap}
+.semn{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--c,var(--plan2));font:800 20px/1 var(--fd);font-style:normal;color:#fff}
+.semn.cu{background:#fff}.semn img{width:100%;height:100%;object-fit:contain;padding:7px}
+.nota{margin-top:auto;padding-top:14px;font-size:14px;color:var(--stins)}
+
+/* lucrul */
+#lucru{flex:1;display:flex;flex-direction:column;gap:14px}
+.sus{display:flex;align-items:center;gap:12px;min-height:52px}
+#schimba{display:flex;align-items:center;gap:12px;flex:1;min-height:52px;text-align:left;font-weight:700;font-size:18px;line-height:1.2}
+#schimba .semn{width:40px;height:40px;font-size:17px}#schimba .semn img{padding:5px}
+#schimba small{display:block;font-weight:500;font-size:14px;color:var(--stins)}
+.pas{display:flex;flex-direction:column;gap:14px;flex:1}
+#suma{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:96px;text-align:center}
+#suma b{font:800 68px/1 var(--fd);letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#suma b.gol{color:rgba(255,255,255,.35)}#suma b small{font-size:.48em;font-weight:700;letter-spacing:0;margin-left:.22em}
+#suma p{margin-top:10px;min-height:22px;font-size:16px;line-height:22px;color:var(--stins)}
+#taste{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#taste button{height:clamp(54px,9.4vh,72px);border-radius:16px;background:var(--plan);font:700 28px/1 var(--fd);display:grid;place-items:center}
+#taste button:active,#taste button.ap{background:var(--plan2)}
+#taste svg{width:28px;height:28px}
+
+#p-card .sumar{display:none;align-items:baseline;justify-content:space-between;gap:12px;min-height:44px}
+.sumar b{font:800 34px/1 var(--fd);letter-spacing:-.03em;white-space:nowrap}
+.sumar button{min-height:44px;padding:0 4px;font-weight:600;font-size:16px;color:var(--stins)}
+.camera{position:relative;width:100%;flex:1 1 220px;min-height:220px;max-height:min(58vh,460px);border-radius:20px;overflow:hidden;background:var(--plan)}
+.camera video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.camera video.oglinda{transform:scaleX(-1)}
+.cadru{position:absolute;left:50%;top:50%;height:66%;aspect-ratio:1;max-width:78%;transform:translate(-50%,-50%);border-radius:24px;box-shadow:0 0 0 3px #fff,0 0 0 600px rgba(21,10,30,.45);pointer-events:none}
+.peste-cam{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;background:var(--plan)}
+.peste-cam h2{font-size:21px;line-height:1.2}.peste-cam p{font-size:16px;line-height:1.4;color:var(--stins);text-wrap:balance}
+.peste-cam button{min-height:48px;margin-top:6px;padding:0 22px;border-radius:24px;background:var(--plan2);font-weight:700;font-size:16px}
+#citit svg{width:64px;height:64px;color:#37d27d}#citit h2{font-size:24px}
+#sfat{min-height:22px;text-align:center;font-size:16px;font-weight:500;line-height:22px;color:var(--stins)}
+#mana{display:grid;grid-template-columns:1fr auto;gap:8px}
+#mana input{width:100%;min-height:54px;border:0;border-radius:16px;background:var(--plan);color:#fff;font:700 19px/1 var(--fd);letter-spacing:.04em;padding:0 18px;text-transform:uppercase;-webkit-user-select:text;user-select:text}
+#mana input::placeholder{color:var(--stins);font-weight:500;letter-spacing:0;text-transform:none}
+#mana button{min-height:54px;padding:0 20px;border-radius:16px;background:var(--plan2);font-weight:700;font-size:16px}
+
+.ultimele h2{font-size:18px;margin:12px 0 4px}
+.ultimele ol{list-style:none;margin:0;padding:0}
+.ultimele li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 0;border-top:1px solid var(--linie);font-size:16px;font-weight:600}
+.ultimele li:first-child{border:0}.ultimele li small{font-size:14px;font-weight:500;color:var(--stins)}.ultimele li>:nth-child(even){text-align:right}
+
+/* răspunsul: se citește de peste tejghea */
+#verdict{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));background:var(--fund);animation:lin .15s ease-out}
+@keyframes lin{from{opacity:0}}
+#verdict>svg{width:104px;height:104px;margin-bottom:8px}#verdict.da>svg{color:#37d27d}#verdict.nu>svg{color:#ff6b81}
+#verdict .cine{font-weight:700;font-size:26px;overflow-wrap:anywhere}
+#verdict h1{font-size:clamp(44px,15vw,84px);line-height:1;letter-spacing:-.04em}#verdict.nu h1{font-size:clamp(34px,10vw,54px);letter-spacing:-.03em;max-width:12em}
+#verdict .alt{font-size:20px;line-height:1.35;color:var(--stins);text-wrap:balance;max-width:24em}
+#verdict .jos{width:100%;max-width:440px;margin-top:32px}
+
+/* telefon: un pas pe ecran */
+@media(max-width:899px){
+  body[data-pas=suma] #p-card{display:none}body[data-pas=card] #p-suma{display:none}
+  #p-card .sumar{display:flex}
+  body[data-pas=card] .ultimele{display:none}
+}
+/* laptop: suma în stânga, cardul în dreapta */
+@media(min-width:900px){
+  #app{max-width:1040px;padding-left:32px;padding-right:32px}
+  #pin,#alege{max-width:440px;width:100%;margin:0 auto}
+  #lucru{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:8px 56px;align-content:start}
+  body[data-pas=card] #spre{visibility:hidden}
+  .sus{grid-column:1/-1}#schimba{flex:none}
+  #taste button{height:clamp(54px,9vh,76px)}
+  .camera{max-height:none}
+  .ultimele{grid-column:1/-1}.ultimele ol{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}.ultimele li:nth-child(2){border:0}
+}
+@media(max-width:899px) and (orientation:landscape){.camera{min-height:52vh}}
+</style></head>
+<body data-pas="suma">
+<div id="app">
+<form id="pin" hidden><h1>Casa</h1><p>Scrie PIN-ul de pe laptopul organizatorului.</p><input id="pinCamp" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="PIN" required><button class="btn">Intră</button><p class="gres" id="pinGres" role="alert"></p></form>
+
+<main id="alege" hidden><h1>La ce partener ești?</h1><div id="lista-p"></div><p class="nota">Reclamă. Partenerii sunt un exemplu.</p></main>
+
+<main id="lucru" hidden>
+<div class="sus"><button id="schimba" type="button" aria-label="Schimbă partenerul"></button></div>
+<section class="pas" id="p-suma">
+  <div id="suma"><b id="cifra" class="gol" role="status">0<small>lei</small></b><p id="aduce"></p></div>
+  <div id="taste"></div>
+  <button class="btn" id="spre" type="button" disabled>Scanează cardul</button>
+</section>
+<section class="pas" id="p-card">
+  <div class="sumar"><b id="suma2"></b><button type="button" id="inapoi">Schimbă suma</button></div>
+  <div class="camera"><video id="video" playsinline muted autoplay></video><div class="cadru" aria-hidden="true"></div>
+    <div class="peste-cam" id="opreste"><h2 id="opTitlu"></h2><p id="opText"></p><button id="porneste" type="button" hidden>Pornește camera</button></div>
+    <div class="peste-cam" id="citit" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 53l24 24 49-54" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Card citit</h2><p id="cititCod"></p><button type="button" id="altCard">Scanează alt card</button></div></div>
+  <p id="sfat" role="status"></p>
+  <form id="mana"><input id="cod" placeholder="Sau scrie codul" aria-label="Codul de sub QR" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" maxlength="40" enterkeyhint="done"><button>Pune codul</button></form>
+  <button class="btn" id="da" type="button" hidden>Dă Nibiru Coin</button>
+</section>
+<section class="ultimele" id="ultimele" hidden><h2>Ultimele</h2><ol id="lista"></ol></section>
+</main></div>
+<div id="verdict" role="alertdialog" aria-live="assertive" hidden></div>
+<canvas id="panza" hidden></canvas>
+<script src="/ui/jsQR.js" defer></script>
+<script>
+(function () {
+'use strict';
+const $ = i => document.getElementById(i), esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const fmt = n => Number(n || 0).toLocaleString('ro-RO', { maximumFractionDigits: 2, minimumFractionDigits: Number.isInteger(+n) ? 0 : 2 });
+const puncte = n => `${fmt(n)} Coin`;
+const LARG = matchMedia('(min-width:900px)');
+
+async function cere(metoda, cale, corp) {
+  const a = new AbortController(), t = setTimeout(() => a.abort(), 7000);
+  try {
+    const r = await fetch(cale, { method: metoda, headers: { 'content-type': 'application/json' }, body: corp && JSON.stringify(corp), cache: 'no-store', credentials: 'same-origin', signal: a.signal });
+    const d = await r.json(); d.http = r.status; return d;
+  } catch (e) { return { ok: false, cod: 'retea', http: 0 }; } finally { clearTimeout(t); }
+}
+
+/* ---------- sunet: două note care urcă = bun, două joase = nu ---------- */
+let ac;
+function deblocheazaSunet() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) {}
+}
+function suna(note, forma, vol) {
+  if (!ac) return; try { ac.resume(); } catch (e) {}
+  note.forEach(([f, de, cat]) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + de; o.type = forma; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .015); g.gain.exponentialRampToValueAtTime(0.0001, t + cat); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + cat + .02); });
+}
+const sunet = { da: () => suna([[784, 0, .16], [1175, .13, .34]], 'triangle', .9), nu: () => suna([[196, 0, .2], [147, .22, .36]], 'sawtooth', .5), citit: () => suna([[988, 0, .09]], 'triangle', .5) };
+const vibreaza = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+
+/* ---------- ce ține minte pagina ---------- */
+let P = [], ales = null, ultimele = [], tastat = '', cod = '', ocupat = false, nesigur = null, refuzat = '';
+try { ales = localStorage.getItem('np_casa'); } catch (e) {}
+const part = () => P.find(p => p.id === ales), suma = () => Math.round(parseFloat((tastat || '0').replace(',', '.')) * 100) / 100, bunaSuma = () => suma() >= 1 && suma() <= 5000;
+
+function arata(ce) {
+  for (const x of ['pin', 'alege', 'lucru']) $(x).hidden = x !== ce;
+  if (ce !== 'lucru') opresteCamera(); if (ce === 'pin') setTimeout(() => $('pinCamp').focus(), 50);
+}
+function pas(x) {
+  document.body.dataset.pas = x;
+  if (x === 'card') { scrieSuma(); if (!cod) pornesteCamera(); } else { opresteCamera(); asteaptaSuma(); }
+  if (!LARG.matches) scrollTo(0, 0);
+}
+
+/* ---------- intrarea cu PIN ---------- */
+$('pin').onsubmit = async e => {
+  e.preventDefault(); deblocheazaSunet(); const b = $('pin').querySelector('button'); b.disabled = true; $('pinGres').textContent = '';
+  const r = await cere('POST', '/api/casa/intra', { pin: $('pinCamp').value.trim() }); b.disabled = false;
+  if (!r.ok) { $('pinGres').textContent = r.cod === 'retea' ? 'Fără semnal. Mai încearcă.' : r.mesaj || 'PIN greșit.'; vibreaza(120); $('pinCamp').select(); return; }
+  $('pinCamp').value = ''; $('pinCamp').blur(); intra();
+};
+async function stare() { const r = await cere('GET', '/api/casa/stare'); if (r.ok) { P = r.parteneri || []; ultimele = r.ultimele || []; scrieLista(); } return r; }
+async function intra() {
+  const r = await stare(); if (!r.ok) { arata('pin'); if (r.http !== 401 && r.http !== 403) $('pinGres').textContent = r.cod === 'retea' ? 'Fără semnal. Mai încearcă.' : r.mesaj || 'Serverul nu răspunde.'; return; }
+  if (part()) deschide(); else { scrieParteneri(); arata('alege'); }
+}
+
+/* ---------- partenerul ---------- */
+const semn = p => p.logo ? `<i class="semn cu"><img src="${esc(p.logo)}" alt=""></i>` : `<i class="semn"${/^#[0-9a-f]{3,8}$/i.test(p.culoare) ? ` style="--c:${p.culoare}"` : ''}>${esc((p.nume || '?')[0])}</i>`;
+const rata = p => { const m = +p.multiplu || 1; return m % 10 === 0 ? `${puncte(m / 10)} la 1 leu` : `${puncte(m)} la 10 lei`; };
+function scrieParteneri() {
+  $('lista-p').innerHTML = P.map(p => `<button type="button" data-p="${esc(p.id)}">${semn(p)}<span>${esc(p.nume)}</span><em>${rata(p)}</em></button>`).join('') || '<p class="mic">Niciun partener cu casă.</p>';
+}
+$('lista-p').onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; deblocheazaSunet(); ales = b.dataset.p; try { localStorage.setItem('np_casa', ales); } catch (x) {} deschide(); };
+$('schimba').onclick = () => { scrieParteneri(); arata('alege'); };
+function deschide() { const p = part(); $('schimba').innerHTML = `${semn(p)}<span>${esc(p.nume)}<small>${rata(p)} · Schimbă</small></span>`; arata('lucru'); scrieLista(); deLaCapat(); }
+
+/* ---------- suma ---------- */
+$('taste').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, ',', 0, '<'].map(t => `<button type="button" data-t="${t === '<' ? '&lt;' : t}" aria-label="${t === ',' ? 'virgulă' : t === '<' ? 'șterge' : t}">${t === '<' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7ZM12 9.5l5 5M17 9.5l-5 5"/></svg>' : t}</button>`).join('');
+function tasta(t) {
+  if (ocupat || !$('verdict').hidden) return; const [, zec] = tastat.split(',');
+  if (t === '<') tastat = tastat.slice(0, -1); else if (t === ',') { if (zec === undefined) tastat = (tastat || '0') + ','; } else if (zec !== undefined) { if (zec.length < 2) tastat += t; } else if (tastat.length < 4) tastat = tastat === '0' ? t : tastat + t;
+  scrieSuma();
+}
+function scrieSuma() {
+  const [i, z] = tastat.split(','), text = (i ? Number(i).toLocaleString('ro-RO') : '0') + (z !== undefined ? ',' + z : ''), m = +(part() || {}).multiplu || 1;
+  $('cifra').innerHTML = `${text}<small>lei</small>`; $('cifra').classList.toggle('gol', !tastat); $('suma2').textContent = fmt(suma()) + ' lei';
+  // aceeași socoteală ca pe server, doar ca să știe casierul ce urmează; punctele le hotărăște serverul
+  $('aduce').textContent = suma() > 5000 ? 'Cel mult 5.000 de lei.' : bunaSuma() ? 'Clientul primește ' + puncte(Math.min(100, Math.max(1, Math.floor(suma() / 10 * m)))) : tastat ? 'De la 1 leu în sus.' : 'Scrie cât a plătit clientul.';
+  $('spre').disabled = !bunaSuma(); gata();
+}
+let tinut; $('taste').addEventListener('pointerdown', e => { const b = e.target.closest('[data-t]'); if (!b) return; if (b.dataset.t === '<') tinut = setTimeout(() => { tastat = ''; scrieSuma(); }, 550); });
+for (const x of ['pointerup', 'pointercancel', 'pointerleave']) $('taste').addEventListener(x, () => clearTimeout(tinut));
+$('taste').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { tasta(b.dataset.t); vibreaza(8); } };
+$('spre').onclick = () => { deblocheazaSunet(); pas('card'); }; $('inapoi').onclick = () => pas('suma');
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || $('lucru').hidden) return;
+  if (!$('verdict').hidden) { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); $('verdict').querySelector('button').click(); } return; }
+  if (document.activeElement === $('cod')) return;
+  const t = /^\d$/.test(e.key) ? e.key : e.key === ',' || e.key === '.' ? ',' : e.key === 'Backspace' ? '<' : '';
+  if (t && (LARG.matches || document.body.dataset.pas === 'suma')) { e.preventDefault(); tasta(t); const b = $('taste').querySelector(`[data-t="${t}"]`); b.classList.add('ap'); setTimeout(() => b.classList.remove('ap'), 110); }
+  else if (e.key === 'Enter' && !(document.activeElement && document.activeElement.tagName === 'BUTTON')) { if (!$('da').hidden && !$('da').disabled) $('da').click(); else if (bunaSuma() && document.body.dataset.pas === 'suma') $('spre').click(); }
+});
+
+/* ---------- cardul clientului ---------- */
+// codul pleacă așa cum e pe telefon; serverul îl recunoaște. Aici scoatem doar spațiile și liniuțele lungi
+const curata = t => String(t || '').trim().toUpperCase().replace(/[–—_.]/g, '-').replace(/\s*-\s*/g, '-').replace(/\s+/g, '');
+const pareCard = c => c.length >= 6 && c.length <= 40 && /^[A-Z0-9-]+$/.test(c) && /\d{4}/.test(c);
+function gata() { const are = !!cod; $('citit').hidden = !are; $('mana').hidden = are; $('da').hidden = !are; $('da').disabled = !bunaSuma() || ocupat; $('da').textContent = ocupat ? 'Un moment…' : 'Dă Nibiru Coin'; $('cititCod').textContent = cod; if (are) $('sfat').textContent = bunaSuma() ? '' : 'Scrie întâi suma.'; }
+function puneCod(c) { cod = c; sunet.citit(); vibreaza(25); opresteCamera(); $('cod').value = ''; $('cod').blur(); gata(); if (bunaSuma() && LARG.matches) $('da').focus({ preventScroll: true }); }
+$('altCard').onclick = () => { cod = ''; gata(); pornesteCamera(); };
+$('mana').onsubmit = e => {
+  e.preventDefault(); deblocheazaSunet(); const c = curata($('cod').value);
+  if (!pareCard(c)) { $('sfat').textContent = 'Scrie codul întreg, cel de sub QR.'; $('cod').focus(); return; } puneCod(c);
+};
+
+/* ---------- „Dă punctele” ---------- */
+const urma = x => x ? [x.ora, x.porecla, x.partener, x.suma, x.puncte].join('|') : '';
+$('da').onclick = async () => {
+  if (ocupat || !cod || !bunaSuma()) return; ocupat = true; gata(); deblocheazaSunet();
+  const corp = { cod, partener: ales, suma: suma() }, inainte = urma(ultimele[0]); let r = await cere('POST', '/api/casa/incaseaza', corp);
+  if (r.http === 401) { ocupat = false; gata(); return arata('pin'); }
+  if (!r.ok && (r.cod === 'retea' || r.http >= 500)) { nesigur = nesigur && nesigur.cod === cod ? nesigur : { cod, inainte }; ocupat = false; gata(); return verdict('nu', { titlu: 'Fără semnal', alt: 'Nu am primit răspuns. Nu trebuie scanat din nou.', buton: 'Încearcă iar', apoi: () => $('da').click() }); }
+  // semnalul a căzut după ce serverul apucase să dea punctele: e tot o reușită
+  if (!r.ok && r.cod === 'folosit' && nesigur && nesigur.cod === cod) { await stare(); const u = ultimele[0]; if (u && urma(u) !== nesigur.inainte && +u.suma === corp.suma) r = { ...u, ok: true }; }
+  ocupat = false; nesigur = null; gata();
+  if (r.ok) { verdict('da', { cine: r.porecla, titlu: `+${fmt(r.puncte)} Coin`, alt: `${fmt(r.suma ?? corp.suma)} lei la ${(part() || {}).nume || ''}`, buton: 'Următorul client', apoi: deLaCapat, singur: 8000 }); stare(); return; }
+  const altCard = () => { refuzat = ['expirat', 'folosit', 'gresit'].includes(r.cod) ? cod : ''; cod = ''; pas('card'); gata(); }, sumaDinNou = () => pas('suma');
+  const R = {
+    expirat: ['Cod expirat', 'Codul se schimbă la 30 de secunde. Scanează-l direct de pe telefonul clientului.', 'Scanează din nou', altCard],
+    folosit: ['Cod deja folosit', 'Fiecare cod merge o singură dată. Așteaptă codul următor de pe telefon.', 'Scanează din nou', altCard],
+    gresit: ['Nu e un card Nibiru', 'Cere-i clientului pagina „Card” din aplicație.', 'Scanează din nou', altCard],
+    limita_zi: ['Gata pe azi', 'Clientul are deja trei cumpărări azi la acest partener.', 'Următorul client', deLaCapat],
+    bon_folosit: ['Puncte deja primite', 'Clientul a trimis deja bonul cumpărării. Punctele sunt în contul lui.', 'Următorul client', deLaCapat],
+    varsta: ['Doar de la 18 ani', 'Cardul merge doar de la 18 ani.', 'Următorul client', deLaCapat],
+    suma: ['Suma nu e bună', 'Între 1 leu și 5.000 de lei.', 'Schimbă suma', sumaDinNou]
+  }[r.cod] || ['Nu merge', r.mesaj || 'Mai încearcă.', 'Înapoi', altCard];
+  verdict('nu', { titlu: R[0], alt: R[1], buton: R[2], apoi: R[3] });
+};
+const SEMN = { da: 'M14 53l24 24 49-54', nu: 'M24 24l52 52M76 24L24 76' }; let ceasV = 0;
+function verdict(fel, { cine, titlu, alt, buton, apoi, singur }) {
+  const v = $('verdict'); clearTimeout(ceasV); v.className = fel;
+  v.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${SEMN[fel]}" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>${cine ? `<p class="cine">${esc(cine)}</p>` : ''}<h1>${esc(titlu)}</h1><p class="alt">${esc(alt)}</p><div class="jos"><button class="btn" type="button">${esc(buton)}</button></div>`;
+  const inchide = () => { clearTimeout(ceasV); v.hidden = true; apoi(); }; v.querySelector('button').onclick = inchide; v.hidden = false; sunet[fel](); vibreaza(fel === 'da' ? [60, 50, 160] : [220, 90, 220]); if (singur) ceasV = setTimeout(inchide, singur);
+}
+function deLaCapat() { tastat = ''; cod = refuzat = ''; nesigur = null; $('cod').value = ''; scrieSuma(); pas('suma'); }
+
+function scrieLista() {
+  const a = ultimele.filter(x => !ales || x.partener === ales || x.partener === (part() || {}).nume).slice(0, 4); $('ultimele').hidden = !a.length;
+  $('lista').innerHTML = a.map(x => `<li><span>${esc(x.porecla)}</span><span>+${fmt(x.puncte)}</span><small>${esc(x.ora)}</small><small>${fmt(x.suma)} lei</small></li>`).join('');
+}
+setInterval(() => { if (!$('lucru').hidden && !document.hidden) stare().then(r => { if (r.http === 401 || r.http === 403) arata('pin'); }); }, 8000);
+
+/* ---------- camera ---------- */
+const video = $('video'), panza = $('panza'), pz = panza.getContext('2d', { willReadFrequently: true }), SFAT = 'Pune codul de pe telefon în cadru.';
+let flux = null, detector = null, rand = 0, ceasS = 0, porneste = false;
+const APPLE = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+(async () => { try { if ('BarcodeDetector' in window && (await BarcodeDetector.getSupportedFormats()).includes('qr_code')) detector = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { detector = null; } })();
+function mesajCamera(t, p, buton) { $('opTitlu').textContent = t; $('opText').textContent = p; $('porneste').hidden = !buton; $('porneste').textContent = buton || ''; $('opreste').hidden = false; $('sfat').textContent = ''; }
+const asteaptaSuma = () => mesajCamera('Aici scanezi cardul', 'Scrie întâi suma, apoi apasă „Scanează cardul”.');
+async function pornesteCamera() {
+  if (porneste || cod) return; porneste = true;
+  try {
+    if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return mesajCamera('Camera nu merge aici', 'Scrie codul de sub QR. Camera merge doar pe adresa care începe cu https.');
+    opresteCamera(); mesajCamera('Pornim camera…', 'Dacă întreabă, apasă „Permite”.');
+    const f = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+    if (cod || document.body.dataset.pas !== 'card' || $('lucru').hidden) return f.getTracks().forEach(t => t.stop()); // între timp s-a scris codul sau s-a ieșit
+    flux = f; const t = f.getVideoTracks()[0]; t.onended = () => { if (!document.hidden) mesajCamera('Camera s-a oprit', 'Apasă ca să o pornești iar.', 'Pornește camera'); };
+    video.classList.toggle('oglinda', (t.getSettings ? t.getSettings().facingMode : '') !== 'environment' && LARG.matches); // camera de laptop se vede ca în oglindă, altfel nimerești greu cadrul
+    video.srcObject = f; await video.play().catch(() => {}); $('opreste').hidden = true; $('sfat').textContent = SFAT; ecranAprins(); clearTimeout(ceasS); scaneaza();
+  } catch (e) {
+    const n = e && e.name;
+    if (n === 'NotAllowedError' || n === 'SecurityError') mesajCamera('Nu avem voie la cameră', (APPLE ? 'Atinge „aA” lângă adresă, apoi Setări site, Cameră, Permite.' : 'Atinge lacătul de lângă adresă, apoi Cameră, Permite.') + ' Sau scrie codul.', 'Încearcă din nou');
+    else if (n === 'NotFoundError' || n === 'OverconstrainedError') mesajCamera('Nu găsim camera', 'Scrie codul de sub QR.', 'Încearcă din nou');
+    else if (n === 'NotReadableError') mesajCamera('Camera e ocupată', 'Închide celelalte aplicații care o folosesc.', 'Încearcă din nou');
+    else mesajCamera('Camera nu pornește', 'Scrie codul de sub QR.', 'Încearcă din nou');
+  } finally { porneste = false; }
+}
+function opresteCamera() { clearTimeout(ceasS); if (flux) { flux.getTracks().forEach(t => { t.onended = null; t.stop(); }); flux = null; } video.srcObject = null; }
+$('porneste').onclick = () => { deblocheazaSunet(); pornesteCamera(); };
+async function citeste() {
+  const w = video.videoWidth, h = video.videoHeight; if (!w || video.readyState < 2) return ''; rand++;
+  if (detector && rand % 4) { try { const g = await detector.detect(video); return g.length ? g[0].rawValue : ''; } catch (e) { detector = null; } }
+  if (!window.jsQR) return '';
+  const lat = Math.min(w, h) * (rand % 2 ? 1 : .55), n = Math.min(560, Math.round(lat)); panza.width = panza.height = n; // o dată tot pătratul, o dată doar mijlocul
+  pz.drawImage(video, (w - lat) / 2, (h - lat) / 2, lat, lat, 0, 0, n, n);
+  const q = jsQR(pz.getImageData(0, 0, n, n).data, n, n, { inversionAttempts: 'dontInvert' }); return q ? q.data : '';
+}
+let strain = 0;
+async function scaneaza() {
+  let t = ''; try { t = await citeste(); } catch (e) {} if (!flux || cod) return;
+  if (t) { const c = curata(t); if (pareCard(c) && c !== refuzat) return puneCod(c); strain = Date.now(); $('sfat').textContent = c === refuzat ? 'Același cod. Așteaptă codul nou de pe telefon.' : 'Acesta nu e un card Nibiru.'; } else if (strain && Date.now() - strain > 1500) { strain = 0; $('sfat').textContent = SFAT; }
+  ceasS = setTimeout(scaneaza, 70);
+}
+
+/* ---------- ecran aprins, întoarcerea după blocare ---------- */
+let lacat = null;
+async function ecranAprins() { try { if (navigator.wakeLock && !lacat && !document.hidden) { lacat = await navigator.wakeLock.request('screen'); lacat.addEventListener('release', () => { lacat = null; }); } } catch (e) { lacat = null; } }
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { lacat = null; return; } if ($('lucru').hidden) return; ecranAprins();
+  if (flux) { const t = flux.getVideoTracks()[0]; if (!t || t.readyState === 'ended' || t.muted) pornesteCamera(); else video.play().catch(() => {}); }
+});
+intra();
+})();
+</script>
+</body></html>

@@ -1,0 +1,917 @@
+{
+ "ac": {
+  "size": [
+   0.8,
+   0.93,
+   0.37
+  ],
+  "tris": 2056,
+  "m_tris": 594,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 0.93
+ },
+ "antenna": {
+  "size": [
+   1.95,
+   2.6,
+   0.78
+  ],
+  "tris": 4200,
+  "m_tris": 1086,
+  "materials": [
+   "metal"
+  ],
+  "collide": "none",
+  "top": false,
+  "h": 2.6
+ },
+ "barrel": {
+  "size": [
+   0.63,
+   0.93,
+   0.64
+  ],
+  "tris": 1473,
+  "m_tris": 599,
+  "materials": [
+   "main"
+  ],
+  "collide": "cylinder",
+  "top": true,
+  "h": 0.9,
+  "r": 0.32
+ },
+ "barrier": {
+  "size": [
+   2.2,
+   1.39,
+   0.63
+  ],
+  "tris": 1336,
+  "m_tris": 599,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": false,
+  "h": 1.39
+ },
+ "bench": {
+  "size": [
+   1.96,
+   0.85,
+   0.81
+  ],
+  "tris": 2400,
+  "m_tris": 600,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 0.42
+ },
+ "bike": {
+  "size": [
+   1.8,
+   1.05,
+   0.54
+  ],
+  "tris": 5999,
+  "m_tris": 1598,
+  "materials": [
+   "bicycle"
+  ],
+  "collide": "none",
+  "top": false,
+  "h": 1.05
+ },
+ "bin": {
+  "size": [
+   0.63,
+   1.1,
+   0.63
+  ],
+  "tris": 1028,
+  "m_tris": 600,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 1.09
+ },
+ "boom": {
+  "size": [
+   5.68,
+   1.58,
+   1.18
+  ],
+  "tris": 1168,
+  "m_tris": 600,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": false,
+  "h": 1.58
+ },
+ "booth": {
+  "size": [
+   9.8,
+   3.2,
+   5.48
+  ],
+  "tris": 952,
+  "m_tris": 600,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 3
+ },
+ "bus": {
+  "size": [
+   2.83,
+   2.87,
+   11.6
+  ],
+  "tris": 7999,
+  "m_tris": 3319,
+  "materials": [
+   "trim",
+   "glass",
+   "body"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 2.85
+ },
+ "bush": {
+  "size": [
+   1.75,
+   1.54,
+   1.75
+  ],
+  "tris": 2080,
+  "m_tris": 560,
+  "materials": [
+   "leaf"
+  ],
+  "collide": "none",
+  "top": false,
+  "h": 1.54
+ },
+ "cabinet": {
+  "size": [
+   1.54,
+   1.25,
+   0.39
+  ],
+  "tris": 1475,
+  "m_tris": 599,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 1.25
+ },
+ "cardboard": {
+  "size": [
+   1.92,
+   1.1,
+   1.68
+  ],
+  "tris": 2499,
+  "m_tris": 600,
+  "materials": [
+   "main"
+  ],
+  "collide": "none",
+  "top": false,
+  "h": 1.1
+ },
+ "carousel": {
+  "size": [
+   2.2,
+   0.83,
+   2.25
+  ],
+  "tris": 1534,
+  "m_tris": 600,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 0.78
+ },
+ "carport": {
+  "size": [
+   4.58,
+   2.3,
+   2.25
+  ],
+  "tris": 2500,
+  "m_tris": 649,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 2.14
+ },
+ "chair": {
+  "size": [
+   0.64,
+   0.88,
+   0.63
+  ],
+  "tris": 2500,
+  "m_tris": 600,
+  "materials": [
+   "main"
+  ],
+  "collide": "none",
+  "top": false,
+  "h": 0.88
+ },
+ "climber": {
+  "size": [
+   2.99,
+   1.5,
+   2.04
+  ],
+  "tris": 656,
+  "m_tris": 600,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": false,
+  "h": 1.5
+ },
+ "cone": {
+  "size": [
+   0.54,
+   0.72,
+   0.54
+  ],
+  "tris": 182,
+  "m_tris": 182,
+  "materials": [
+   "main"
+  ],
+  "collide": "cylinder",
+  "top": false,
+  "h": 0.72,
+  "r": 0.2
+ },
+ "crate": {
+  "size": [
+   0.82,
+   0.35,
+   0.41
+  ],
+  "tris": 896,
+  "m_tris": 348,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 0.34
+ },
+ "dacia1310": {
+  "size": [
+   1.64,
+   1.4,
+   4.36
+  ],
+  "tris": 12027,
+  "m_tris": 3155,
+  "materials": [
+   "paint",
+   "glass",
+   "trim"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 1.38
+ },
+ "dish": {
+  "size": [
+   0.9,
+   0.87,
+   0.93
+  ],
+  "tris": 1799,
+  "m_tris": 1099,
+  "materials": [
+   "main"
+  ],
+  "collide": "none",
+  "top": false,
+  "h": 0.87
+ },
+ "duct": {
+  "size": [
+   0.86,
+   0.67,
+   2.34
+  ],
+  "tris": 2499,
+  "m_tris": 596,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 0.63
+ },
+ "dumpster": {
+  "size": [
+   1.85,
+   1.23,
+   1.3
+  ],
+  "tris": 2499,
+  "m_tris": 599,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 1.16
+ },
+ "duster": {
+  "size": [
+   2.02,
+   1.92,
+   4.35
+  ],
+  "tris": 11499,
+  "m_tris": 2999,
+  "materials": [
+   "trim",
+   "paint",
+   "glass"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 1.63
+ },
+ "fence": {
+  "size": [
+   4.46,
+   0.65,
+   0.03
+  ],
+  "tris": 800,
+  "m_tris": 600,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": false,
+  "h": 0.65
+ },
+ "fenceconcrete": {
+  "size": [
+   4.06,
+   2.3,
+   0.17
+  ],
+  "tris": 100,
+  "m_tris": 100,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": false,
+  "h": 2.3
+ },
+ "fencehigh": {
+  "size": [
+   2.45,
+   2,
+   0.24
+  ],
+  "tris": 1436,
+  "m_tris": 600,
+  "materials": [
+   "Metal_sheet_mat",
+   "main"
+  ],
+  "collide": "box",
+  "top": false,
+  "h": 2
+ },
+ "garage": {
+  "size": [
+   2.88,
+   2.21,
+   5.6
+  ],
+  "tris": 656,
+  "m_tris": 500,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 2.2
+ },
+ "gate": {
+  "size": [
+   2.98,
+   2.3,
+   0.11
+  ],
+  "tris": 2000,
+  "m_tris": 600,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": false,
+  "h": 2.3
+ },
+ "hatch": {
+  "size": [
+   1.81,
+   1.52,
+   4.04
+  ],
+  "tris": 5316,
+  "m_tris": 2999,
+  "materials": [
+   "trim",
+   "paint",
+   "glass",
+   "plate"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 1.49
+ },
+ "hydrant": {
+  "size": [
+   0.27,
+   0.8,
+   0.32
+  ],
+  "tris": 2292,
+  "m_tris": 1000,
+  "materials": [
+   "main"
+  ],
+  "collide": "cylinder",
+  "top": false,
+  "h": 0.8,
+  "r": 0.16
+ },
+ "jersey": {
+  "size": [
+   1.54,
+   0.82,
+   0.63
+  ],
+  "tris": 1200,
+  "m_tris": 300,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 0.8
+ },
+ "kiosk": {
+  "size": [
+   2.76,
+   2.5,
+   2.44
+  ],
+  "tris": 289,
+  "m_tris": 289,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 2.08
+ },
+ "lamp": {
+  "size": [
+   2.66,
+   8,
+   0.46
+  ],
+  "tris": 1999,
+  "m_tris": 599,
+  "materials": [
+   "post",
+   "lampglow"
+  ],
+  "collide": "cylinder",
+  "top": false,
+  "h": 8,
+  "r": 0.14
+ },
+ "logan": {
+  "size": [
+   1.94,
+   1.53,
+   4.37
+  ],
+  "tris": 11499,
+  "m_tris": 3000,
+  "materials": [
+   "paint",
+   "trim",
+   "glass"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 1.5
+ },
+ "pallet": {
+  "size": [
+   1.02,
+   0.64,
+   1.22
+  ],
+  "tris": 912,
+  "m_tris": 912,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 0.62
+ },
+ "planter": {
+  "size": [
+   1.19,
+   0.55,
+   0.54
+  ],
+  "tris": 2498,
+  "m_tris": 600,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 0.55
+ },
+ "pole": {
+  "size": [
+   1.71,
+   8,
+   0.4
+  ],
+  "tris": 2499,
+  "m_tris": 596,
+  "materials": [
+   "main"
+  ],
+  "collide": "cylinder",
+  "top": false,
+  "h": 8,
+  "r": 0.16
+ },
+ "police": {
+  "size": [
+   2.02,
+   1.92,
+   4.35
+  ],
+  "tris": 14499,
+  "m_tris": 3599,
+  "materials": [
+   "trim",
+   "paint",
+   "glass",
+   "bar",
+   "sirenL",
+   "sirenR"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 1.64
+ },
+ "scaffold": {
+  "size": [
+   2.5,
+   2,
+   1.2
+  ],
+  "tris": 2500,
+  "m_tris": 891,
+  "materials": [
+   "deck",
+   "tube"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 1.83
+ },
+ "sedan": {
+  "size": [
+   1.98,
+   1.35,
+   4.5
+  ],
+  "tris": 11499,
+  "m_tris": 2998,
+  "materials": [
+   "paint",
+   "trim",
+   "wheel"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 1.33
+ },
+ "seesaw": {
+  "size": [
+   0.28,
+   0.95,
+   2.45
+  ],
+  "tris": 668,
+  "m_tris": 600,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": false,
+  "h": 0.95
+ },
+ "shelter": {
+  "size": [
+   4.9,
+   2.39,
+   1.89
+  ],
+  "tris": 3500,
+  "m_tris": 2000,
+  "materials": [
+   "Walls",
+   "main"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 2.31
+ },
+ "slide": {
+  "size": [
+   0.63,
+   2.1,
+   3.22
+  ],
+  "tris": 1390,
+  "m_tris": 599,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": false,
+  "h": 2.1
+ },
+ "swing": {
+  "size": [
+   3.46,
+   2.1,
+   1.62
+  ],
+  "tris": 1016,
+  "m_tris": 600,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": false,
+  "h": 2.1
+ },
+ "tram": {
+  "size": [
+   2.65,
+   5.76,
+   15.2
+  ],
+  "tris": 10000,
+  "m_tris": 3999,
+  "materials": [
+   "trim",
+   "glass"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 3.3
+ },
+ "trashbag": {
+  "size": [
+   0.52,
+   0.57,
+   0.46
+  ],
+  "tris": 988,
+  "m_tris": 358,
+  "materials": [
+   "main"
+  ],
+  "collide": "cylinder",
+  "top": false,
+  "h": 0.57,
+  "r": 0.28
+ },
+ "trashcan": {
+  "size": [
+   0.78,
+   0.91,
+   0.55
+  ],
+  "tris": 1198,
+  "m_tris": 600,
+  "materials": [
+   "main"
+  ],
+  "collide": "cylinder",
+  "top": true,
+  "h": 0.84,
+  "r": 0.3
+ },
+ "tree_a": {
+  "size": [
+   7.41,
+   10.52,
+   10.39
+  ],
+  "tris": 6758,
+  "m_tris": 1220,
+  "materials": [
+   "leaf",
+   "bark"
+  ],
+  "collide": "cylinder",
+  "top": false,
+  "h": 10.52,
+  "r": 0.25
+ },
+ "tree_b": {
+  "size": [
+   13,
+   12.83,
+   11.11
+  ],
+  "tris": 6748,
+  "m_tris": 1186,
+  "materials": [
+   "leaf",
+   "bark"
+  ],
+  "collide": "cylinder",
+  "top": false,
+  "h": 12.83,
+  "r": 0.4
+ },
+ "tree_c": {
+  "size": [
+   4.11,
+   15.19,
+   4.42
+  ],
+  "tris": 6499,
+  "m_tris": 1165,
+  "materials": [
+   "leaf",
+   "bark"
+  ],
+  "collide": "cylinder",
+  "top": false,
+  "h": 15.19,
+  "r": 0.25
+ },
+ "tree_far": {
+  "size": [
+   13.73,
+   10.52,
+   13.73
+  ],
+  "tris": 8,
+  "m_tris": 8,
+  "materials": [
+   "leaf"
+  ],
+  "collide": "none",
+  "top": false,
+  "h": 10.52
+ },
+ "tree_small": {
+  "size": [
+   4.11,
+   5.27,
+   4.75
+  ],
+  "tris": 5719,
+  "m_tris": 1215,
+  "materials": [
+   "leaf",
+   "bark"
+  ],
+  "collide": "cylinder",
+  "top": false,
+  "h": 5.27,
+  "r": 0.12
+ },
+ "tyre": {
+  "size": [
+   0.6,
+   0.6,
+   0.17
+  ],
+  "tris": 800,
+  "m_tris": 350,
+  "materials": [
+   "main"
+  ],
+  "collide": "none",
+  "top": false,
+  "h": 0.6
+ },
+ "utilbox": {
+  "size": [
+   0.52,
+   1.12,
+   0.43
+  ],
+  "tris": 1200,
+  "m_tris": 599,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 1.11
+ },
+ "van": {
+  "size": [
+   2.31,
+   2.51,
+   5.9
+  ],
+  "tris": 11499,
+  "m_tris": 3000,
+  "materials": [
+   "trim",
+   "paint",
+   "glass"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 2.51
+ },
+ "watertank": {
+  "size": [
+   1.12,
+   1.9,
+   1.34
+  ],
+  "tris": 2492,
+  "m_tris": 2400,
+  "materials": [
+   "main"
+  ],
+  "collide": "box",
+  "top": true,
+  "h": 1.86
+ },
+ "ladder": {
+  "size": [
+   0.6,
+   6.17,
+   0.06
+  ],
+  "collide": "none",
+  "top": false,
+  "h": 6.17
+ },
+ "planks": {
+  "size": [
+   1.5,
+   0.05,
+   1.31
+  ],
+  "collide": "none",
+  "top": false,
+  "h": 0.05
+ }
+}

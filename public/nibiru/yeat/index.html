@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ro"><head>
+<script>if(top===self&&!/18/.test(localStorage.getItem('nbr_varsta')||''))location.replace('/nibiru/#/games')</script>
+<meta charset="utf-8"><base href="/nibiru/yeat/"><link rel="icon" href="data:,">
+<title>YËAT 2093</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Saira+Extra+Condensed:wght@500;700;900&display=swap">
+<style>
+/* VOICE: terminal rece, arogant. IDEA: ecranul e consola Matrix care te scanează.
+   PICTURE: scena 3D pe tot ecranul. COLOUR: verde fosfor, șampanie Maybach, mov lean.
+   LAYOUT: HUD pe margini, centrul liber pentru joc. O singură temă, întunecată. */
+:root{color-scheme:dark;--void:#010503;--code:#3dff8b;--dim:#1f9c5b;--ice:#e6fff1;--lean:#c27bff;--gold:#ecd3a6;--hot:#ff6a4d;
+--d:"Saira Extra Condensed","Arial Narrow",sans-serif;--m:"JetBrains Mono",Consolas,monospace;
+--l:max(18px,env(safe-area-inset-left,0px));--r:max(18px,env(safe-area-inset-right,0px));--t:max(14px,env(safe-area-inset-top,0px));--b:max(16px,env(safe-area-inset-bottom,0px))}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--void);color:var(--ice);font:15px/1.45 var(--m);overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.ui{position:fixed;inset:0;pointer-events:none;padding:var(--t) var(--r) var(--b) var(--l)}
+.ui>*{pointer-events:auto}
+/* HUD */
+#hud>*{position:absolute;pointer-events:none;text-shadow:0 0 4px #000,0 1px 8px #000c}
+#hud button{pointer-events:auto}
+.tl{left:var(--l);top:var(--t)}.tr{right:var(--r);top:var(--t);text-align:right;display:grid;justify-items:end;gap:2px}
+#score{font:900 clamp(40px,7vw,68px)/.85 var(--d);font-variant-numeric:tabular-nums;text-shadow:0 0 4px #000,0 0 18px #3dff8b66}
+#sub{color:var(--code);font-size:13px;margin-top:6px}
+#mult{font:900 clamp(24px,4vw,38px)/1 var(--d);color:var(--gold);margin-top:2px;transform-origin:left;min-height:1em}
+#cbar{height:3px;width:110px;background:#ffffff1c}#cbar i{display:block;height:100%;background:var(--gold);transform-origin:left}
+#cash{font:900 clamp(28px,4.6vw,44px)/.9 var(--d);color:var(--gold);font-variant-numeric:tabular-nums}
+#pausebtn{width:44px;height:44px;display:grid;place-items:center;margin:4px -10px 0 0}
+#pausebtn::before{content:"";width:14px;height:18px;border:solid var(--ice);border-width:0 5px;opacity:.8}
+/* infecția: numele mașinii se transformă în cod */
+#inf{left:50%;top:var(--t);transform:translateX(-50%);text-align:center;width:min(440px,46vw)}
+#infname{font:700 clamp(15px,2.1vw,22px)/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--gold)}
+#infname b{color:var(--code);font-weight:700;text-shadow:0 0 8px var(--code)}
+#infbar{height:5px;margin-top:7px;background:#ffffff18;overflow:hidden}#infbar i{display:block;height:100%;width:100%;transform-origin:left;background:var(--code)}
+#inftxt{font-size:12px;margin-top:5px;color:var(--code)}
+#inf.bad #infname b,#inf.bad #inftxt{color:var(--hot);text-shadow:0 0 8px var(--hot)}#inf.bad #infbar i{background:var(--hot)}
+#lean{left:50%;bottom:var(--b);transform:translateX(-50%);display:grid;justify-items:center;gap:6px;padding:6px 10px;pointer-events:auto}
+#segs{display:flex;gap:4px}#segs i{width:clamp(12px,2.2vw,20px);height:26px;background:#c27bff38;clip-path:polygon(30% 0,70% 0,70% 22%,100% 40%,100% 100%,0 100%,0 40%,30% 22%)}
+#segs i.on{background:linear-gradient(#f3d9ff 0 20%,#a43dff 21%);box-shadow:0 0 10px #a43dff}
+#leantxt{font:700 15px/1 var(--m);color:var(--lean)}
+#lean.full #segs{animation:pul .5s infinite alternate}#lean.full #leantxt{color:#fff}
+@keyframes pul{to{filter:brightness(1.7) drop-shadow(0 0 10px #c27bff)}}
+#toast{left:0;right:0;top:27%;text-align:center;font:900 clamp(40px,9vw,104px)/.9 var(--d);letter-spacing:-.01em;text-transform:uppercase;opacity:0}
+#toast small{display:block;font:400 clamp(13px,1.6vw,16px)/1.4 var(--m);text-transform:none;letter-spacing:0;margin-top:8px}
+#toast.go{animation:tst 1.5s cubic-bezier(.1,.9,.2,1)}
+@keyframes tst{0%{opacity:0;transform:scale(1.5)}10%{opacity:1;transform:scale(1)}70%{opacity:1}100%{opacity:0;transform:scale(.97)}}
+#warn{left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;padding:8px 14px;background:#010503c4;top:88px;text-align:center;font:700 clamp(15px,2vw,20px)/1.2 var(--m);color:var(--ice);opacity:0;transition:opacity .2s}
+#warn.on{opacity:1;animation:bl .22s steps(2) infinite}@keyframes bl{50%{color:var(--hot)}}
+#pops{inset:0}.pop{position:absolute;left:50%;top:56%;font:900 26px/1 var(--d);animation:pp .9s ease-out forwards;white-space:nowrap}
+@keyframes pp{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}15%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-90px)}}
+/* panouri */
+.panel{position:fixed;inset:0;display:flex;overflow-y:auto;padding:calc(var(--t) + 8px) var(--r) calc(var(--b) + 8px) var(--l);touch-action:pan-y}
+#menu{background:linear-gradient(90deg,#010503e0 0,#010503a0 30%,transparent 62%)}
+.col{display:flex;flex-direction:column;gap:18px;width:min(440px,100%);margin:auto 0 auto max(0px,3vw)}
+#logo{width:100%;display:block;aspect-ratio:440/270}
+.lead{text-shadow:0 0 5px #000,0 0 12px #000;color:var(--code);min-height:3em;margin:0;max-width:34ch}
+.btns{display:grid;gap:8px}
+.btn{display:flex;align-items:baseline;justify-content:space-between;gap:14px;min-height:50px;padding:10px 16px;font:700 24px/1.1 var(--d);letter-spacing:.02em;border:1px solid #3dff8b55;background:#02140bcc;text-align:left}
+a.btn{color:inherit;text-decoration:none;cursor:pointer}a.btn.pri{color:#00170b}#muz{background:#010503f2;z-index:5}.btn:hover{background:#073820;border-color:var(--code)}
+.btn small{font:400 13px/1.2 var(--m);color:var(--code);letter-spacing:0;text-align:right}
+.btn.pri{background:var(--code);color:#00170b;border-color:var(--code);font-size:34px;font-weight:900;padding-block:12px}
+.btn.pri small{color:#00381b}.btn.pri:hover{background:#b6ffd4}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.gold{border-color:var(--gold);color:var(--gold)}.btn.gold small{color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mis{display:grid;gap:7px;margin:0;padding:0;list-style:none;font-size:13px}
+.mis li{display:grid;grid-template-columns:1fr auto;gap:2px 12px}.mis .p{grid-column:1/-1;height:3px;background:#ffffff1a}.mis .p i{display:block;height:100%;background:var(--code)}
+.mis .ok{color:var(--gold)}.mis em{font-style:normal;color:var(--gold);white-space:nowrap}
+h2{font:900 clamp(40px,7vw,64px)/.9 var(--d);margin:0;text-wrap:balance}
+h3{font:700 22px/1 var(--d);margin:4px 0 0;color:var(--code)}
+.mid{background:#010503c9;justify-content:center}
+.mid .col{margin:auto;width:min(520px,100%)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0}
+.stats div{border-top:1px solid #3dff8b44;padding-top:6px}.stats dt{font-size:13px;color:var(--code)}.stats dd{margin:0;font:700 30px/1 var(--d);font-variant-numeric:tabular-nums}
+#garage{background:linear-gradient(90deg,#010503f2 0,#010503d0 45%,transparent 72%)}#garage .col{margin-block:auto;width:min(470px,100%)}
+.up{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;border-top:1px solid #3dff8b33;padding:9px 0}
+.up strong{font:700 22px/1 var(--d)}.up span{font-size:13px;color:#b9dcc8}.up .lv{letter-spacing:2px;color:var(--code);font-size:13px}
+.buy{grid-row:1/4;grid-column:2;min-width:92px;min-height:46px;border:1px solid var(--gold);color:var(--gold);font:700 20px/1 var(--d);padding:0 10px}.buy:disabled{opacity:.35}
+.buy:not(:disabled):hover{background:var(--gold);color:#1a1204}
+.skins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.skin{border:1px solid #ffffff22;padding:8px;text-align:left;min-height:70px;font-size:13px;display:grid;gap:5px}
+.skin i{display:block;height:24px}.skin[aria-pressed=true]{border-color:var(--code);background:#063019}.skin em{font-style:normal;color:var(--gold)}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--void);color:var(--code);z-index:9;font-size:16px}
+#bexit{position:absolute;z-index:2;left:calc(var(--l) - 8px);top:calc(var(--t) - 8px);min-height:44px;padding:0 12px;font:700 20px/1 var(--d);color:var(--ice);text-shadow:0 0 6px #000}.tc{display:none}.note{font-size:13px;color:#8fb9a1;margin:0}
+kbd{font:700 13px/1 var(--m);border:1px solid #3dff8b66;padding:2px 6px;color:var(--ice)}
+/* playerul YouTube: mereu vizibil cat canta, minim 200x200, ferit de HUD */
+#yt{position:fixed;z-index:6;right:var(--r);bottom:var(--b);width:272px;background:#010503;border:1px solid #3dff8b55}
+#yt .v{height:200px;background:#000}#ytp{width:100%;height:100%;display:block;border:0}
+#yt .b{display:flex;align-items:center;justify-content:space-between;padding-left:12px;font-size:13px;color:var(--code)}#ytn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#yt button{width:48px;height:44px;display:grid;place-items:center;flex:none}#yt svg{width:20px;height:20px;fill:currentColor}#yt button:hover{background:#073820}
+@media (max-height:520px){#yt{width:202px}}
+@media (min-width:701px) and (max-width:1120px){body.ytv .mid .col{margin-right:min(300px,32vw)}}
+@media (max-width:700px){#yt{width:202px;bottom:auto;top:var(--t);right:74px}body.ytv #hud .tl{width:84px}body.ytv #score{font-size:32px}body.ytv #cash{font-size:22px}body.ytv #cbar{width:78px}body.ytv #sub{font-size:12px;line-height:1.25}body.ytv #warn{top:calc(var(--t) + 254px)}body.ytv #toast{top:calc(var(--t) + 262px)!important}
+body.ytv:is([data-st=menu],[data-st=garage],[data-st=pause],[data-st=over]) #yt{right:calc(50% - 101px);top:var(--t)}body.ytv[data-st=menu] #yt{top:calc(var(--t) + 196px)}
+body.ytv .mid{padding-top:calc(var(--t) + 258px)}body.ytv.muzo #yt{top:var(--t)!important}body.ytv #garage .col{margin-top:max(30vh,250px)}}
+@media (max-width:700px) and (max-height:780px){body.ytv #mism,body.ytv #menu .note,body.ytv #miso,body.ytv #misp{display:none}}
+@media (max-width:700px) and (max-height:640px){body.ytv #logo{width:170px}body.ytv[data-st=menu] #yt{top:calc(var(--t) + 112px)}}
+@media (max-width:700px){#inf{top:auto;bottom:calc(var(--b) + 78px);width:78vw}#menu{background:linear-gradient(#010503d0 0,transparent 30%,transparent 60%,#010503e8 76%)}.tc{display:block!important}
+#menu .col{margin:0 auto;min-height:100%;justify-content:space-between}#garage{background:linear-gradient(transparent 0,transparent 24vh,#010503e6 34vh);background-attachment:local}#garage .col{margin:30vh 0 0}#logo{width:min(310px,78%);margin:0 auto}#menu .lead{display:none}#inf,#lean{text-shadow:0 0 5px #000,0 1px 3px #000}.kb{display:none}#toast{top:22%}}
+@media (max-height:640px) and (min-width:701px){.col{gap:10px}#logo{width:60%}.btn{min-height:42px;padding-block:6px}.btn.pri{font-size:26px}}
+@media (prefers-reduced-motion:reduce){#toast.go,.pop,#warn.on,#lean.full #segs{animation-duration:.01s;animation-iteration-count:1}#toast.go{animation:none;opacity:1}}
+</style>
+</head><body>
+<canvas id="c" aria-label="Joc: un Maybach zburător într-un oraș din cod"></canvas>
+<div id="hud" class="ui" hidden>
+  <div class="tl"><div id="score">0</div><div id="sub">0 m</div><div id="mult"></div><div id="cbar"><i></i></div></div>
+  <div id="inf"><div id="infname"></div><div id="infbar"><i></i></div><div id="inftxt">mașina e curată</div></div>
+  <div class="tr"><div id="cash">$0</div><button id="pausebtn" aria-label="Pauză"></button></div>
+  <div id="toast"></div><div id="warn"></div><div id="pops"></div>
+  <button id="lean"><div id="segs"></div><div id="leantxt">lean</div></button>
+</div>
+<div id="menu" class="panel" hidden><button id="bexit" hidden aria-label="Înapoi la jocuri">‹ Jocuri</button><div class="col">
+  <div><canvas id="logo" width="880" height="540" aria-label="YËAT 2093"></canvas><p class="lead" id="lead"></p></div>
+  <div class="btns">
+    <button class="btn pri" id="bplay">Intră în Matrix <small class="kb">Enter</small></button>
+    <div class="row"><button class="btn" id="bgar">Garaj <small id="bankm"></small></button><button class="btn" id="bmus">Muzică <small id="musn">beat</small></button></div>
+    <ul class="mis" id="mism"></ul>
+    <p class="note kb"><kbd>WASD</kbd> sau săgeți zbori, <kbd>Spațiu</kbd> lean, <kbd>P</kbd> pauză, <kbd>M</kbd> sunet</p>
+    <p class="note tc">Trage cu degetul ca să zbori. Când sticlele sunt pline, apasă pe ele.</p>
+    <p class="note">Joc de fan, neoficial.</p>
+  </div>
+</div></div>
+<div id="garage" class="panel" hidden><div class="col">
+  <div><h2>Garaj</h2><p class="lead" style="min-height:0" id="bankg"></p></div>
+  <div id="ups"></div><h3>Vopsea</h3><div class="skins" id="skins"></div>
+  <button class="btn" id="bgback">Înapoi</button>
+</div></div>
+<div id="pause" class="panel mid" hidden><div class="col"><h2>Pauză</h2><ul class="mis" id="misp"></ul>
+  <div class="btns"><button class="btn pri" id="bres">Continuă <small class="kb">P</small></button><div class="row"><button class="btn" id="bsnd">Sunet <small id="sndn"></small></button><button class="btn" id="bquit">Ieși</button></div></div></div></div>
+<div id="over" class="panel mid" hidden><div class="col"><div><h2 id="ovt">Ai devenit cod</h2><p class="lead" style="min-height:0" id="ovs"></p></div>
+  <dl class="stats" id="ovst"></dl><p class="note" id="ovn" hidden></p><ul class="mis" id="miso"></ul>
+  <div class="btns"><button class="btn pri" id="bagain">Încă o tură <small class="kb">Enter</small></button><button class="btn gold" id="brev"></button><div class="row"><button class="btn" id="bovg">Garaj</button><button class="btn" id="bovm">Meniu</button></div></div></div></div>
+<div id="muz" class="panel mid" hidden><div class="col"><div><h2>Muzică</h2><p class="lead" style="min-height:0">Yeat cântă pe fundal, iar beatul jocului tace. Din altă aplicație, pornești piesa și te întorci în joc.</p></div>
+  <div class="btns"><button class="btn pri" id="m-yt">Yeat, direct în joc <small>YouTube</small></button>
+  <a class="btn" href="https://open.spotify.com/search/yeat" target="_blank" rel="noopener">Yeat pe Spotify</a>
+  <div class="row"><a class="btn" href="https://music.apple.com/ro/search?term=yeat" target="_blank" rel="noopener">Apple Music</a><a class="btn" href="https://music.youtube.com/search?q=yeat" target="_blank" rel="noopener">YouTube Music</a></div>
+  <button class="btn" id="m-ext">Muzica merge deja <small>tace beatul</small></button>
+  <div class="row"><button class="btn" id="m-mp3">Fișierele mele <small>mp3</small></button><button class="btn" id="m-joc">Beatul jocului</button></div>
+  <button class="btn" id="m-back">Înapoi</button></div></div></div>
+<aside id="yt" hidden><div class="v"><div id="ytp"></div></div><div class="b"><span id="ytn"></span><button id="ytx" aria-label="Piesa următoare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l10 7-10 7zM16 5h3v14h-3z"/></svg></button></div></aside>
+<input type="file" id="mp3" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac" multiple hidden>
+<div id="load">Se încarcă Matrixul…</div>
+<script type="module" src="joc.js"></script>
+</body></html>

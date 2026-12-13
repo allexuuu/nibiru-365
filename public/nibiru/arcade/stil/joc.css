@@ -1,0 +1,135 @@
+/* Ce au jocurile în comun: scena, cifrele de sus, panoul cu ramă aurie, fereastra de la sfârșit. Restul stă în folderul fiecărui joc. */
+/* ROLURI: așezările folosite de mai multe elemente, scrise o singură dată */
+/* rând aliniat pe mijloc */
+.rezultat, .premiu-r, .cap-joc { display: flex; align-items: center; }
+/* un singur lucru, în centru */
+.strat, .buton-joc, .cap-joc .inapoi { display: grid; place-items: center; }
+/* acoperă tot părintele */
+.scena, .strat, .scena > canvas, .pinza { position: absolute; inset: 0; }
+/* umple locul */
+.scena > canvas, .pinza, .bara-joc i { width: 100%; height: 100%; }
+/* rotund */
+.buton-joc, .cap-joc .inapoi { border-radius: 50%; }
+/* majuscule */
+.buton-joc, .striga, .panou h1, .incarc, .fel-c, .trei-c small, .cap-joc h2 { text-transform: uppercase; }
+/* nu prinde degetul */
+.strat, .panou::after { pointer-events: none; }
+/* taie ce iese */
+#joc, .bara-joc, .panou .om-r { overflow: hidden; }
+/* așezat liber */
+.hud, .bara-joc, .buton-joc, .striga, .panou::after { position: absolute; }
+/* reper pentru copii */
+.panou, .joc-loc .strat { position: relative; }
+/* rând simplu */
+.hud, .reguli li, .rezultat .panou, .cap-r, .doi-b { display: flex; }
+/* grilă */
+.cifre-hud, .panou, .reguli, .incarc, .trei-c { display: grid; }
+
+#joc { position: fixed; z-index: 60; inset: 0; background: #05020a; touch-action: none; user-select: none; -webkit-user-select: none; }
+.scena * { scrollbar-width: none; }
+.scena ::-webkit-scrollbar { display: none; }
+.scena > canvas, .pinza { display: block; touch-action: none; }
+.strat { z-index: 3; }
+.strat > *, .hud > * { pointer-events: auto; }
+
+/* cifrele de sus */
+.hud { z-index: 4; inset: 0 0 auto; align-items: start; gap: 12px; padding: calc(var(--st) + 10px) 12px 0; pointer-events: none; }
+.cifre-hud { gap: 3px; margin-left: auto; pointer-events: none; text-align: right; text-shadow: 0 2px 10px #000000b3; }
+.hud .scor { font: 900 30px/1 var(--mare); }
+.hud .detaliu { color: var(--aur); font: 700 14px/1.2 var(--et); letter-spacing: .12em; }
+.bara-joc { top: calc(var(--st) + 74px); left: 50%; translate: -50%; width: min(320px, 60vw); height: 12px; border-radius: 9px; background: #00000080; }
+.bara-joc i { display: block; background: linear-gradient(90deg, var(--a), var(--aur)); transform: scaleX(var(--p, 0)); transform-origin: left; }
+
+/* butonul rotund pentru deget și strigătul din mijloc */
+.buton-joc { right: 16px; bottom: calc(var(--sb) + 24px); width: 88px; height: 88px; background: linear-gradient(var(--a2), var(--a) 50%, var(--a3)); box-shadow: inset 0 0 0 2px #ffffff59, 0 6px var(--p5), 0 14px 26px -8px var(--a); font: 700 17px/1.05 var(--et); letter-spacing: .06em; text-align: center; touch-action: none; }
+.buton-joc.st { right: auto; left: 16px; }
+.buton-joc:active { scale: .93; }
+.buton-joc:disabled { opacity: .6; filter: grayscale(1); }
+.striga { inset: 24% 0 auto; padding-inline: 16px; font: 900 clamp(26px, 8vw, 52px)/1.05 var(--mare); text-align: center; text-shadow: 0 3px #1c0d20, 0 6px 24px #0009; pointer-events: none; animation: striga 1.3s var(--mers) both; }
+.striga.aur { color: #ffd34d; }
+.striga.rau { color: #ff8f80; }
+
+/* panoul: lumina roz, fundul închis și rama stau în același fundal, pe cutii diferite */
+.panou {
+  --lumina: radial-gradient(90% 60% at 50% 0, #ff2fa859, #0000 70%); --fundal: linear-gradient(#1f0b33, #0b0513); justify-items: center;
+  gap: 12px; width: min(100vw - 24px, 350px); max-height: calc(100dvh - 24px - var(--st) - var(--sb)); padding: 20px 18px; overflow: auto;
+  border: 7px solid #0000; border-radius: 28px;
+  background: var(--lumina) padding-box, var(--fundal) padding-box, var(--rama-aur) border-box;
+  box-shadow: 0 0 0 1px #000000b3, 0 0 50px -14px #ffd36b59, 0 30px 60px -24px #000000e6; text-align: center; touch-action: pan-y;
+  animation: apare .45s var(--mers);
+}
+.panou::after { content: ''; inset: -6px; border: 4px dotted #7c4d10; border-radius: 26px; animation: becuri 1s steps(2) infinite; }
+.panou h1 { font: 900 26px/1.1 var(--mare); }
+.panou .b { width: 100%; }
+.reguli { gap: 8px; width: 100%; color: #e2d4ec; font-size: 14px; line-height: 1.45; text-align: left; }
+.reguli li { gap: 10px; }
+.reguli li::before { content: ''; flex: none; width: 8px; height: 8px; margin-top: 6px; background: var(--aur); rotate: 45deg; }
+.incarc { justify-items: center; gap: 16px; font: 700 14px/1.4 var(--et); letter-spacing: .2em; }
+.incarc img { width: 120px; animation: pluteste 2s infinite ease-in-out; }
+
+/* sfârșitul rundei */
+.rezultat { position: fixed; z-index: 70; inset: 0; flex-flow: column; padding: calc(var(--st) + 14px) 12px calc(var(--sb) + 14px); overflow: hidden auto; background: #030106c7; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); touch-action: pan-y; animation: ivire .35s; }
+.rezultat > .raze { position: fixed; width: 240vmax; opacity: .9; }
+.rezultat .panou { flex: none; flex-flow: column; align-items: stretch; gap: 8px; max-height: none; margin-block: auto; padding: 12px 14px; overflow: visible; }
+.panou .om-r { width: 76px; height: 60px; margin-inline: auto; -webkit-mask: linear-gradient(#000 70%, #0000); mask: linear-gradient(#000 70%, #0000); }
+.om-r img { display: block; width: 100%; }
+.fel-c { color: var(--a2); font: 500 10px/1.4 var(--et); letter-spacing: .25em; }
+.panou .t-aur { font-size: 23px; line-height: 1.05; }
+.rezultat .stele { align-items: end; justify-content: center; }
+.rezultat .stele svg { width: 30px; height: 30px; }
+.rezultat .stele svg:nth-child(2) { width: 38px; height: 38px; margin-bottom: 4px; }
+.rezultat .stele svg:not(.da) { transform: scale(.6); }
+.trei-c { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.trei-c div { min-width: 0; padding: 5px 4px; border-radius: 10px; background: #00000059; box-shadow: inset 0 0 0 1px #ffffff14; }
+.trei-c small { display: block; color: var(--stins); font: 500 9px/1.5 var(--et); letter-spacing: .12em; }
+.trei-c b { font: 900 13px/1.4 var(--mare); }
+.premiu-r { justify-content: center; gap: 8px; padding: 5px 8px; border-radius: 12px; background: linear-gradient(#2a1500, #120800); box-shadow: inset 0 1px #ffffff1f, 0 0 0 2px #b07a1c, 0 0 30px -8px var(--aur); }
+.premiu-r svg { width: 22px; height: 22px; }
+.premiu-r b { font: 900 20px/1.3 var(--mare); }
+.premiu-r small { color: #e9d39a; font-size: 9px; line-height: 1.3; letter-spacing: .24em; text-align: left; }
+.loc-r { padding: 10px 12px; border-radius: 16px; background: linear-gradient(135deg, #ffe58a, #e9a21b); box-shadow: inset 0 0 0 2px #ffffff80; color: #3a2000; animation: apare .6s .6s var(--mers) both; }
+.loc-r.l2 { background: linear-gradient(135deg, #fff, #b9b9c8); }
+.loc-r.l3 { background: linear-gradient(135deg, #ffd9b0, #c0742f); }
+.loc-r b { display: block; font: 400 22px/1.2 var(--afis); }
+.loc-r span { font-size: 12.5px; font-weight: 700; }
+.joci-ca { color: var(--stins); font-size: 12.5px; text-align: left; }
+.joci-ca b { color: var(--text); }
+.joci-ca a { color: var(--aur); text-decoration: underline; }
+.cap-r { justify-content: space-between; color: var(--stins); font: 700 11px/1.4 var(--et); letter-spacing: .2em; }
+.cap-r small { color: var(--aur); font-size: 11px; }
+.rezultat .bilete { margin: 0; text-align: left; }
+.rezultat .top { gap: 4px; font-size: 13px; text-align: left; }
+.rezultat .top li { padding: 7px 10px; }
+.rezultat .top i { width: 24px; height: 24px; }
+.rezultat .top b { font-size: 13px; }
+.rezultat .top .bot { opacity: .75; }
+.doi-b { position: sticky; bottom: 0; gap: 10px; }
+.doi-b .b { flex: 1; width: auto; min-width: 0; padding: 11px 8px; font-size: 13px; letter-spacing: .1em; }
+
+/* jocurile care stau în pagină, nu pe tot ecranul */
+body.in-joc :is(#jos, #gazda) { display: none; }
+.cap-joc { gap: 12px; margin-bottom: 10px; }
+.cap-joc .inapoi { flex: none; width: 42px; height: 42px; background: linear-gradient(#3a2a50, #1a1028); box-shadow: inset 0 1px #ffffff40, 0 4px #0d0716; }
+.cap-joc .ic { width: 16px; height: 16px; }
+.cap-joc h2 { font: 900 clamp(17px, 4.4vw, 26px)/1.05 var(--mare); }
+.joc-loc .strat { min-height: 320px; }
+.joc-ajutor { margin: 10px 4px 0; color: var(--stins); font-size: 12px; text-align: center; }
+
+@keyframes ivire { 0% { opacity: 0; } }
+@keyframes becuri { 50% { border-color: #fff3c4; } }
+@keyframes striga { 0% { scale: .6; opacity: 0; } 15% { scale: 1.06; opacity: 1; } 25% { scale: 1; } 75% { opacity: 1; } 100% { translate: 0 -30px; opacity: 0; } }
+
+/* pe ecran mare, fereastra de la sfârșit are loc să respire */
+@media (min-width: 601px) and (min-height: 620px) {
+  .rezultat .panou { gap: 12px; width: 440px; padding: 18px 22px 22px; }
+  .panou .om-r { width: 150px; height: 118px; }
+  .panou .t-aur { font-size: 40px; }
+  .rezultat .stele svg { width: 54px; height: 54px; }
+  .rezultat .stele svg:nth-child(2) { width: 68px; height: 68px; }
+  .trei-c b { font-size: 16px; }
+  .premiu-r { padding: 10px; }
+  .premiu-r svg { width: 38px; height: 38px; }
+  .premiu-r b { font-size: 34px; }
+  .doi-b { position: static; }
+  .doi-b .b { padding: 15px 10px 14px; font-size: 15px; }
+}

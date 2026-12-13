@@ -1,0 +1,304 @@
+{
+ "note": "metri, talpa la y=0, fata spre +Z, 30 fps, in loc. Parintele oaselor: root. vault/climb: jocul ridica radacina cu \"rise\" metri, liniar pe durata. jump/fall/flip/wallrun: jocul misca Y. Persoana intai: ascunde mesh-urile din hideFP (exista si un OS numit \"head\": ascunde doar mesh-uri), camera = os head + fp.offset, clipuri sprint_fp/jog_fp.",
+ "runner": {
+  "file": "runner.glb",
+  "mobile": "m_runner.glb",
+  "height": 1.8,
+  "heightTotal": 1.87,
+  "hipsY": 0.967,
+  "bones": {
+   "hips": "pelvis",
+   "spine": "spine_01",
+   "chest": "spine_03",
+   "neck": "neck_01",
+   "head": "head",
+   "handL": "hand_l",
+   "handR": "hand_r",
+   "footL": "foot_l",
+   "footR": "foot_r"
+  },
+  "hideFP": [
+   "head_hood",
+   "head_mask"
+  ],
+  "fp": {
+   "bone": "head",
+   "offset": [
+    0,
+    0.09,
+    0.13
+   ],
+   "fov": 80,
+   "pitchDown": 0.35,
+   "pitchDownMax": 1,
+   "near": 0.03,
+   "clips": {
+    "sprint": "sprint_fp",
+    "jog": "jog_fp"
+   }
+  },
+  "clips": {
+   "idle": {
+    "dur": 4.033,
+    "loop": true
+   },
+   "walk": {
+    "dur": 1.2,
+    "loop": true,
+    "speed": 1.13
+   },
+   "jog": {
+    "dur": 0.733,
+    "loop": true,
+    "speed": 3.25
+   },
+   "sprint": {
+    "dur": 0.533,
+    "loop": true,
+    "speed": 6.4
+   },
+   "sprint_fp": {
+    "dur": 0.533,
+    "loop": true,
+    "speed": 6.4
+   },
+   "jog_fp": {
+    "dur": 0.733,
+    "loop": true,
+    "speed": 3.25
+   },
+   "jump": {
+    "dur": 0.4,
+    "loop": false
+   },
+   "fall": {
+    "dur": 1.933,
+    "loop": true
+   },
+   "land": {
+    "dur": 0.567,
+    "loop": false
+   },
+   "landhard": {
+    "dur": 1.167,
+    "loop": false
+   },
+   "roll": {
+    "dur": 0.967,
+    "loop": false
+   },
+   "slide": {
+    "dur": 1.5,
+    "loop": true
+   },
+   "vault": {
+    "dur": 0.633,
+    "loop": false,
+    "rise": 1.04
+   },
+   "climb": {
+    "dur": 0.967,
+    "loop": false,
+    "rise": 2.1
+   },
+   "hang": {
+    "dur": 1.833,
+    "loop": true,
+    "handY": 2.27,
+    "handZ": 0.12
+   },
+   "wallrunR": {
+    "dur": 0.7,
+    "loop": true,
+    "speed": 3.56
+   },
+   "wallrunL": {
+    "dur": 0.7,
+    "loop": true,
+    "speed": 3.56
+   },
+   "flip": {
+    "dur": 0.767,
+    "loop": false
+   },
+   "ladder": {
+    "dur": 2.033,
+    "loop": true,
+    "rise": 0,
+    "handZ": 0.31
+   },
+   "cazut": {
+    "dur": 1.267,
+    "loop": false
+   },
+   "stumble": {
+    "dur": 0.867,
+    "loop": false
+   },
+   "caught": {
+    "dur": 1.7,
+    "loop": false
+   },
+   "lookback": {
+    "dur": 1.067,
+    "loop": false
+   },
+   "pickup": {
+    "dur": 0.867,
+    "loop": false
+   }
+  }
+ },
+ "cop": {
+  "file": "cop.glb",
+  "mobile": "m_cop.glb",
+  "height": 1.85,
+  "heightTotal": 1.85,
+  "hipsY": 0.895,
+  "bones": {
+   "hips": "pelvis",
+   "spine": "spine_01",
+   "chest": "spine_03",
+   "neck": "neck_01",
+   "head": "head",
+   "handL": "hand_l",
+   "handR": "hand_r",
+   "footL": "foot_l",
+   "footR": "foot_r"
+  },
+  "hideFP": [
+   "head_cap"
+  ],
+  "clips": {
+   "idle": {
+    "dur": 4.533,
+    "loop": true
+   },
+   "walk": {
+    "dur": 1.067,
+    "loop": true,
+    "speed": 1.34
+   },
+   "jog": {
+    "dur": 0.767,
+    "loop": true,
+    "speed": 3.1
+   },
+   "sprint": {
+    "dur": 0.6,
+    "loop": true,
+    "speed": 5.68
+   },
+   "jump": {
+    "dur": 0.4,
+    "loop": false
+   },
+   "fall": {
+    "dur": 1.933,
+    "loop": true
+   },
+   "land": {
+    "dur": 0.567,
+    "loop": false
+   },
+   "vault": {
+    "dur": 0.633,
+    "loop": false,
+    "rise": 0.93
+   },
+   "climb": {
+    "dur": 0.967,
+    "loop": false,
+    "rise": 1.88
+   },
+   "stumble": {
+    "dur": 0.867,
+    "loop": false
+   },
+   "grab": {
+    "dur": 0.6,
+    "loop": false
+   },
+   "shout": {
+    "dur": 2.233,
+    "loop": false
+   }
+  }
+ },
+ "cop2": {
+  "file": "cop2.glb",
+  "mobile": "m_cop2.glb",
+  "height": 1.83,
+  "heightTotal": 1.83,
+  "hipsY": 0.895,
+  "bones": {
+   "hips": "pelvis",
+   "spine": "spine_01",
+   "chest": "spine_03",
+   "neck": "neck_01",
+   "head": "head",
+   "handL": "hand_l",
+   "handR": "hand_r",
+   "footL": "foot_l",
+   "footR": "foot_r"
+  },
+  "hideFP": [
+   "head_cap"
+  ],
+  "clips": {
+   "idle": {
+    "dur": 4.533,
+    "loop": true
+   },
+   "walk": {
+    "dur": 1.067,
+    "loop": true,
+    "speed": 1.34
+   },
+   "jog": {
+    "dur": 0.767,
+    "loop": true,
+    "speed": 3.1
+   },
+   "sprint": {
+    "dur": 0.6,
+    "loop": true,
+    "speed": 5.68
+   },
+   "jump": {
+    "dur": 0.4,
+    "loop": false
+   },
+   "fall": {
+    "dur": 1.933,
+    "loop": true
+   },
+   "land": {
+    "dur": 0.567,
+    "loop": false
+   },
+   "vault": {
+    "dur": 0.633,
+    "loop": false,
+    "rise": 0.93
+   },
+   "climb": {
+    "dur": 0.967,
+    "loop": false,
+    "rise": 1.88
+   },
+   "stumble": {
+    "dur": 0.867,
+    "loop": false
+   },
+   "grab": {
+    "dur": 0.6,
+    "loop": false
+   },
+   "shout": {
+    "dur": 2.233,
+    "loop": false
+   }
+  }
+ }
+}

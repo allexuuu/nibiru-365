@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nibiru Play · Scena</title>
+<link rel="icon" href="/nibiru/icon-180.png">
+<link rel="preload" as="image" href="/nibiru/img/astronaut.webp">
+<link rel="stylesheet" href="/ui/ui.css">
+<style>
+/* Scena are mereu 1920×1080 și se scalează pe orice proiector. Nimic sub 28 px. */
+:root{--p1:#ffc2e2;--p2:#ff5fae;--p4:#9c0a4c;--p5:#5c0430;--aur:linear-gradient(180deg,#fff3c2,#ffd34d 42%,#e9a10f 58%,#ffe08a)}
+html,body{height:100%;overflow:hidden;overflow:clip;background:#050309}
+body{background:radial-gradient(70% 70% at 50% 42%,#2a0a40,#0c0416 62%,#050309);background-attachment:scroll}
+body.liniste{cursor:none}
+#cer,#scena,#planeta,#aura,#fx,#astro,#ceas,.nava{position:absolute}
+#cer{inset:0;width:100%;height:100%}
+#scena{left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;font-size:36px;line-height:1.3}
+#planeta{left:-1000px;top:-1000px;width:2000px;height:2000px;will-change:transform}
+#aura{left:-1600px;top:-1600px;width:3200px;height:3200px;border-radius:50%;will-change:transform;background:radial-gradient(circle closest-side,transparent 55.6%,rgba(255,60,170,.6) 56.6%,rgba(200,16,111,.26) 64%,rgba(139,77,255,.1) 78%,transparent 100%)}
+#fx{inset:0;pointer-events:none;z-index:2}
+#astro{left:0;top:0;width:638px;height:1000px;transform-origin:0 0;z-index:3;will-change:transform,opacity;filter:drop-shadow(0 0 60px rgba(255,47,168,.35))}
+.nava{left:-240px;top:-160px;width:480px;height:320px;will-change:transform,opacity;z-index:4}
+.nava svg{display:block;width:100%;height:100%;overflow:visible}
+.nava .bec{fill:#3b3048;transition:fill .5s}.nava .bec.on{fill:#ffe9a0;filter:drop-shadow(0 0 6px #ffd36b)}
+.nava .raza{opacity:0;transition:opacity .6s}.nava.coboara .raza{opacity:1}
+.nava .picior{opacity:0;transform:translateY(-34px);transition:.6s}.nava.jos .picior{opacity:1;transform:none}
+.medalie{position:absolute;right:-4px;top:-70px;width:170px;height:170px;border-radius:50%;display:grid;place-items:center;font:900 68px/1 var(--fu);letter-spacing:-.04em;color:#3a2000;background:var(--aur);box-shadow:0 8px 0 #8a5208,0 0 0 8px rgba(255,255,255,.25) inset,0 0 70px rgba(255,211,107,.9);transform:scale(0);transition:transform .7s cubic-bezier(.2,1.8,.4,1)}
+.medalie.on{transform:none}
+
+/* ---- ecrane: se topesc unul în altul, planeta și navele rămân pe loc și se mută ---- */
+.ecran{position:absolute;inset:0;z-index:3;opacity:0;visibility:hidden;transform:translateY(26px) scale(.985);transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .4s}
+.ecran.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s .22s,transform .9s .22s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.ecran>*,.abs{position:absolute}
+.sub{inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}.sub.on{opacity:1;visibility:visible;transition:opacity .6s .2s}
+.sub>*{position:absolute}
+h1,h2{letter-spacing:-.02em;overflow-wrap:break-word}
+.et{font:700 32px/1 var(--fd);letter-spacing:.14em;text-transform:uppercase;color:var(--acc2)}
+.tag{font-size:30px;padding:12px 18px;border-radius:12px}
+.sir{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.logo3d{font:900 208px/.88 var(--fu);letter-spacing:-.02em;background:linear-gradient(180deg,#fff 34%,var(--p1) 46%,var(--p2) 60%,var(--acc) 76%,#ffd1ec);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #ec1c7c) drop-shadow(0 5px 0 var(--p4)) drop-shadow(0 4px 0 var(--p5)) drop-shadow(0 14px 22px rgba(0,0,0,.6))}
+.plaque{display:inline-block;font:700 44px/1 var(--fd);letter-spacing:.42em;padding:14px 12px 14px 32px;border-radius:14px;color:#3a2000;background:var(--aur);box-shadow:0 5px 0 #7a4a10,0 14px 26px -6px rgba(0,0,0,.7),inset 0 2px 0 #fff}
+.aur{color:var(--gold)}.slab{color:var(--muted)}
+.panou{background:linear-gradient(180deg,rgba(60,24,90,.92),rgba(20,8,34,.95));border:2px solid var(--line);border-radius:36px}
+.cifra{flex:none;font:900 120px/.95 var(--fu);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+
+/* așteptare */
+.bord{width:340px;text-align:center}.bord b{display:block;font:900 108px/1 var(--fu);letter-spacing:-.04em;color:#fff}.bord span{font:700 44px/1.2 var(--fd);letter-spacing:.1em;text-transform:uppercase}
+#card-qr{left:1150px;top:74px;width:690px;border-radius:44px;background:#fff;color:#14061f;padding:30px 22px 28px;text-align:center;box-shadow:0 0 0 10px rgba(255,255,255,.14),0 0 130px rgba(255,47,168,.55)}
+#card-qr h2{font-size:43px;line-height:1.2;white-space:nowrap;margin-bottom:20px}#qr svg{display:block;width:646px;height:646px}
+#adresa{font:800 44px/1.15 var(--fb);margin-top:20px;height:104px;display:grid;place-items:center;overflow-wrap:anywhere;letter-spacing:-.01em}
+
+/* campanie */
+#c-titlu{left:110px;top:196px;width:1060px;height:330px;display:flex;align-items:flex-end}
+#c-slogan{left:110px;top:556px;width:1060px;height:124px;font-weight:600;color:#f1e6f6}
+#c-piesa{left:110px;top:706px;width:1060px;height:64px;font:700 46px/1.2 var(--fd);letter-spacing:.04em;color:var(--acc2)}
+#c-fapte{left:1230px;top:110px;width:580px;height:790px;padding:20px 40px;display:flex;flex-direction:column}
+.fapt{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:8px 0;border-top:2px solid rgba(255,124,200,.18)}.fapt:first-child{border:0}
+.fapt .et{font-size:30px}.fapt p{font-weight:800;font-size:40px;line-height:1.18;overflow:hidden}
+#stampila{left:730px;top:778px;padding:16px 36px 14px;font:700 106px/1 var(--fd);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border:10px solid var(--gold);border-radius:24px;background:rgba(20,6,32,.72);transform:rotate(-7deg) scale(2.4);opacity:0;transition:transform .45s cubic-bezier(.5,0,.3,1.4),opacity .2s;box-shadow:0 0 80px rgba(255,211,107,.35)}
+#stampila.on{transform:rotate(-7deg);opacity:1}
+.caret{display:inline-block;width:.09em;min-width:5px;height:.9em;margin-left:.06em;background:var(--acc);vertical-align:-.08em;animation:clip .8s steps(2) infinite}@keyframes clip{50%{opacity:0}}
+.nescris{visibility:hidden}
+.puncte i{display:inline-block;width:26px;height:26px;margin-left:14px;border-radius:50%;background:var(--acc);animation:sare 1s infinite}.puncte i:nth-child(2){animation-delay:.15s}.puncte i:nth-child(3){animation-delay:.3s}@keyframes sare{50%{transform:translateY(-18px);background:var(--gold)}}
+.vs{top:176px;width:830px;height:560px;padding:26px 38px;display:flex;flex-direction:column}
+.vs h2{font-size:46px;padding-bottom:12px}.vs .fapt{gap:4px}.vs .fapt p{font-size:34px;font-weight:700}.vs .fapt .et{font-size:28px;letter-spacing:.1em}
+#d-inainte{left:90px}#d-inainte>*{opacity:.66}
+#d-acum{left:1000px;border-color:var(--gold);box-shadow:0 0 90px rgba(255,211,107,.22)}#d-acum .sch p{color:var(--gold)}
+#d-sag{left:910px;top:400px;width:100px;height:100px;z-index:2;border-radius:50%;display:grid;place-items:center;background:var(--aur);box-shadow:0 6px 0 #8a5208}
+#d-jos{left:90px;top:758px;width:1740px;height:182px;display:grid;grid-template-columns:1fr 1fr;gap:80px;padding:0 38px}
+#d-jos .et{margin-bottom:8px}#d-jos>div{position:relative}#d-jos ul{margin:0;padding:0;list-style:none}#d-jos li,#d-motiv{font-size:34px;font-weight:700;line-height:1.24}#d-jos li{padding-left:34px;position:relative}#d-jos li:before{content:"";position:absolute;left:0;top:.38em;width:16px;height:16px;border-radius:4px;background:var(--gold);transform:rotate(45deg)}
+.semn{left:110px;top:976px}.semn .tag{background:#2b0a35}
+
+/* joc */
+#ceas{left:1560px;top:56px;width:290px;height:290px;z-index:4;opacity:0;transition:opacity .4s}#ceas.on{opacity:1}
+#ceas svg{width:100%;height:100%;transform:rotate(-90deg)}#ceas circle{fill:rgba(12,4,22,.85);stroke:rgba(255,255,255,.12);stroke-width:22}#ceas circle+circle{fill:none;stroke:var(--gold);stroke-linecap:round}
+#ceas b{position:absolute;inset:0;display:grid;place-items:center;font:900 132px/1 var(--fu);letter-spacing:-.05em}#ceas.grab circle+circle{stroke:var(--bad)}#ceas.grab b{color:var(--bad);animation:puls 1s infinite}@keyframes puls{30%{transform:scale(1.12)}}
+#i-text{left:90px;top:120px;width:1400px;height:160px;display:flex;align-items:center}
+#i-var{left:90px;top:300px;width:1400px;height:264px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.vr{display:flex;align-items:center;gap:26px;padding:0 30px;border-radius:26px}.vr i,.bara i.lit{flex:none;width:82px;height:82px;border-radius:20px;display:grid;place-items:center;font:900 46px/1 var(--fu);font-style:normal;color:#fff;background:linear-gradient(180deg,#ff6cc4,#ff2fa8 55%,#c8106f)}
+.vr span{font-weight:800;font-size:46px;line-height:1.12;max-height:106px;overflow:hidden}
+#egal{left:470px;top:66px;display:flex;gap:8px;align-items:flex-end;height:50px}#egal i{width:12px;height:100%;border-radius:6px;background:var(--acc);transform-origin:50% 100%;transform:scaleY(.1)}
+.pista{left:90px;width:1480px;height:150px;border-radius:75px;background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+.pista:after{content:"";position:absolute;left:280px;right:40px;top:50%;height:6px;margin-top:-3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 26px,transparent 26px 60px)}
+.pista p{position:absolute;left:44px;top:24px;font:700 42px/1 var(--fd);letter-spacing:.08em;text-transform:uppercase}.pista b{display:block;font:900 46px/1.2 var(--fu);letter-spacing:-.02em}
+#poarta{left:1113px;top:640px;width:14px;height:374px;border-radius:8px;background:rgba(255,211,107,.22)}
+#poarta span{position:absolute;left:50%;transform:translateX(-50%);padding:10px 20px;border-radius:16px;font:900 44px/1 var(--fu);color:var(--gold);background:#1a0a28;border:3px solid rgba(255,211,107,.5);transition:.5s}
+#poarta span.on{color:#3a2000;background:var(--aur);box-shadow:0 0 60px rgba(255,211,107,.8)}
+/* „Piesa încuiată”: lacătul și unda se deschid cu răspunsurile; navele stau dedesubt, ca la pronostic. /scena?piesa=0 arată pistele vechi */
+.lacat{display:block;overflow:visible;color:#8f7ca6;transition:color .4s,filter .4s}.lacat .toarta{transform-origin:27px 58px;transition:transform .5s cubic-bezier(.2,1.8,.4,1)}.lacat.on{color:var(--gold);filter:drop-shadow(0 0 26px rgba(255,211,107,.75))}.lacat.on .toarta{transform:translateY(-12px) rotate(-24deg)}
+#piesa{display:none;left:90px;top:596px;width:1460px;height:262px}.piesa #piesa{display:block}.piesa #egal{display:none}
+#piesa>*{position:absolute}#piesa .lacat{left:6px;top:14px;width:190px;height:228px}
+#piesa p{left:244px;top:4px;font-size:52px;line-height:1.15;font-weight:800;white-space:nowrap}
+#unda{left:244px;top:86px;width:860px;height:168px;display:flex;gap:8px;align-items:center}#unda i{flex:1;height:100%;border-radius:8px;background:#4a3a5e;transform:scaleY(.07);transition:background .4s}#unda i.on{background:linear-gradient(180deg,#ff9ad6,#ff2fa8 50%,#ff9ad6)}
+#piesa b{left:1150px;top:62px;width:310px;font:900 150px/.95 var(--fu);letter-spacing:-.05em;font-variant-numeric:tabular-nums}#piesa b small{display:block;font:800 54px/1.1 var(--fb);letter-spacing:0;margin-top:8px}
+#piesa.on p,#piesa.on b{color:var(--gold)}#piesa.on #unda i{background:var(--aur)}
+#lumina{left:-320px;top:-420px;width:1900px;height:1100px;background:radial-gradient(closest-side,rgba(255,236,170,.95),rgba(255,211,107,.4) 42%,transparent);opacity:0;pointer-events:none}#lumina.da{animation:lumina 1.5s ease-out}@keyframes lumina{12%{opacity:1}100%{opacity:0}}
+.piesa .pista{left:90px;top:880px!important;width:620px;background:none}.piesa .pista+.pista{left:715px}.piesa .pista:after{display:none}.piesa .pista p{left:295px}
+.piesa #poarta{left:0;top:0;width:0;height:0;background:none}.piesa #poarta span{left:630px;top:922px!important}.piesa #poarta #po-sala{left:1360px}
+.semn-piesa{display:none;align-items:center;gap:26px;font-size:48px;font-weight:800;white-space:nowrap}.semn-piesa .lacat{width:80px;height:96px}.piesa #r-piesa{display:flex}.piesa #a-piesa.on{display:flex}#r-piesa.on,#a-piesa{color:var(--gold)}
+#p-var{left:90px;top:384px;width:1740px;height:330px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:34px}
+.pr{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}.pr span{font-weight:800;font-size:60px;line-height:1.1}.pr b{font:900 116px/1 var(--fu);letter-spacing:-.04em;color:var(--gold);display:flex;align-items:center;gap:18px}.pr svg{width:96px;height:96px}
+.jos-nava{top:800px;width:430px}.jos-nava span{font:700 46px/1.1 var(--fd);letter-spacing:.08em;text-transform:uppercase}.jos-nava b{display:block;font:900 62px/1.1 var(--fu);letter-spacing:-.03em}
+
+#e-pronostic .jos-nava,#e-pronostic>p{opacity:0}#e-pronostic.on .jos-nava,#e-pronostic.on>p{opacity:1;transition:opacity .4s .9s} /* apar după ce planeta s-a așezat */
+
+/* rezultat */
+#r-bare{left:90px;top:430px;width:1120px;height:420px;display:flex;flex-direction:column;gap:18px}
+.bara{flex:1;position:relative;display:flex;align-items:center;gap:24px;padding:0 30px 0 16px;border-radius:22px;background:rgba(255,255,255,.07);overflow:hidden;max-height:130px}
+.bara:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(139,77,255,.5),rgba(139,77,255,.28));transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform 1.2s .3s cubic-bezier(.2,.8,.2,1)}
+.bara>*{position:relative}.bara i.lit{width:70px;height:70px;font-size:38px;background:rgba(0,0,0,.35)}.bara span{flex:1;font-weight:800;font-size:40px;line-height:1.1}.bara b{font:900 52px/1 var(--fu)}
+.bara.bun{box-shadow:0 0 0 5px var(--gold),0 0 60px rgba(255,211,107,.35)}.bara.bun:before{background:linear-gradient(90deg,#f2a516,#ffd36b)}.bara.bun.plin{color:#2a1500}.bara.bun:not(.plin) span{text-shadow:0 2px 8px #000}.bara.bun i.lit{background:#2a1500;color:var(--gold)}.bara.bun b{color:#fff}
+.fisa{left:1290px;width:540px;height:370px}.fisa p{position:absolute;left:290px;top:60px;font:700 50px/1 var(--fd);letter-spacing:.08em;text-transform:uppercase}.fisa b{position:absolute;left:290px;right:16px;top:122px;font:900 62px/1.1 var(--fu);letter-spacing:-.04em;color:var(--gold);white-space:nowrap}.fisa small{position:absolute;left:36px;right:30px;bottom:32px;font-size:32px;font-weight:700;color:#f1e6f6;white-space:pre-line}
+
+/* aterizare */
+#a-mesaj{left:90px;top:110px;width:980px}#a-mesaj h1{font-size:104px;margin:26px 0 22px}#a-mesaj p{font-size:50px;font-weight:700;line-height:1.25}
+#a-x3{left:1440px;top:200px;width:270px;height:270px;font-size:108px;right:auto}
+#a-resp{left:90px;top:640px;width:860px;padding:34px 42px;border:5px solid var(--bad);border-radius:32px;background:rgba(60,6,24,.92);transform:scale(.7);opacity:0;transition:.45s cubic-bezier(.2,1.6,.4,1)}#a-resp.on{transform:none;opacity:1}#a-resp h2{font-size:66px;color:#ffc4cf}#a-resp p{font-size:40px;font-weight:700;margin-top:12px}
+
+/* raport și foile scurte */
+.col{top:210px;width:850px;height:740px;padding:44px 54px}.col h2{font-size:58px}.col .tot{display:flex;align-items:center;gap:34px;margin-top:30px;height:220px}.col .tot b{font-size:230px;color:var(--gold)}.col .tot span{font-size:48px;font-weight:800;line-height:1.15}
+.col .doi{position:absolute;left:54px;right:54px;top:476px;display:grid;grid-template-columns:1fr 1fr;gap:30px;border-top:2px solid var(--line);padding-top:32px}.col .doi b{font-size:104px;display:block}.col .doi span{font-size:36px;font-weight:700}
+.prog{height:22px;border-radius:11px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:30px}.prog i{display:block;height:100%;width:100%;border-radius:11px;background:linear-gradient(90deg,#c8106f,#ff7cc8);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.2s .4s cubic-bezier(.2,.8,.2,1)}
+.lista{margin:30px 0 0;padding:0;list-style:none;font:800 64px/1.5 var(--fb)}
+/* noaptea înghețată: un rând jos, iar ora numărătorii urcă lângă titlu */
+#f-noapte{left:90px;top:970px;width:1740px;height:88px;padding:0 40px;display:flex;align-items:center;justify-content:space-between;gap:40px;border-color:var(--gold);white-space:nowrap}#f-noapte[hidden]{display:none}#f-noapte p,#f-noapte b{position:static;flex:none;font-size:36px;font-weight:800}
+#e-raport.cu-noapte #f-jos{left:1210px!important;top:88px!important;width:620px;white-space:pre-line;text-align:right;font-size:28px!important;line-height:1.35}
+/* la casă: ultima cumpărare trecută de casier, peste partea dreaptă a ecranului de parteneri */
+#casa-scena{left:1130px;top:90px;width:700px;height:850px;display:none;flex-direction:column}#e-parteneri.la-casa #casa-scena{display:flex}#e-parteneri.la-casa .pt-scena .dr{visibility:hidden}
+#casa-scena .ult{padding:40px 46px 42px;border-color:var(--gold)}#casa-scena.nou .ult{animation:casa .7s cubic-bezier(.2,1.5,.4,1)}@keyframes casa{0%{transform:scale(.86);opacity:.2}}
+#casa-scena .ult p{font-size:40px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#casa-scena .ult .et{margin-bottom:26px;font-size:34px}
+#casa-scena .ult b{display:block;margin:14px 0 8px;font:900 96px/1.05 var(--fu);letter-spacing:-.04em;color:var(--gold);white-space:nowrap}#casa-scena .ult b small{font-size:44px;letter-spacing:-.01em;margin-left:14px}
+.rd{display:flex;align-items:center;gap:20px;min-height:64px;border-top:2px solid rgba(255,124,200,.18);font-size:34px;font-weight:700;white-space:nowrap}.rd:first-child{border:0}.rd span{flex:1;overflow:hidden;text-overflow:ellipsis}.rd i{flex:none;width:46px;font-style:normal;font-family:var(--fu);font-weight:900;color:var(--gold)}.rd b{flex:none;font:900 34px/1 var(--fu);font-variant-numeric:tabular-nums}.rd em{flex:none;font-style:normal;color:var(--muted)}
+#cs-lista{margin-top:26px;padding:0 10px}
+/* orbita: drumul de la începutul sezonului până la finală, cu nava la ziua de azi */
+#o-drum{left:0;top:0;width:1920px;height:1080px;overflow:visible}#o-drum path{fill:none;stroke-linecap:round}#o-drum text{font:800 34px var(--fb);fill:#f8eefc}#o-drum .sl{fill:var(--muted);font-weight:700}
+#e-orbita.fara .clas{visibility:hidden}
+#o-facut{transition:stroke-dashoffset 1.8s .3s cubic-bezier(.2,.8,.2,1)}
+#o-mijloc{left:215px;top:470px;width:640px;text-align:center}#o-mijloc b{display:block;font:900 216px/.95 var(--fu);letter-spacing:-.01em}#o-mijloc span{display:block;margin-top:14px;font-size:44px;font-weight:800}
+.clas{left:1230px;width:600px;padding:26px 40px 18px}.clas h2{font-size:40px;display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}.clas h2 small{font:700 28px/1 var(--fb);letter-spacing:0;color:var(--muted)}.clas .nimeni{font-size:34px;font-weight:700;color:var(--muted);padding:14px 0 20px}
+#stare-retea{position:absolute;left:90px;bottom:24px;z-index:9;font-size:30px;font-weight:700;padding:12px 22px;border-radius:14px;background:rgba(20,6,32,.9);border:2px solid var(--line);opacity:0;transition:opacity .4s}#stare-retea.on{opacity:1}
+body.doar-qr .ecran:not(#e-asteptare),body.doar-qr #n-sala,body.doar-qr #astro,body.doar-qr .bord{display:none!important}
+</style>
+<link rel="stylesheet" href="/nibiru/album/joc.css">
+</head>
+<body>
+<canvas id="cer"></canvas>
+<main id="scena">
+  <div id="aura"></div><canvas id="planeta" width="2000" height="2000"></canvas>
+  <img id="astro" src="/nibiru/img/astronaut.webp" alt="">
+  <div class="nava" id="n-juriu"></div><div class="nava" id="n-sala"></div>
+  <canvas id="fx" width="1920" height="1080"></canvas>
+
+  <section class="ecran" id="e-asteptare">
+    <div class="logo3d" style="left:84px;top:76px">NIBIRU</div>
+    <div class="sir" style="left:96px;top:300px;gap:34px"><span class="plaque">365</span><b id="w-indemn" style="font-size:46px">Scanează. Joacă. Vino la Nibiru.</b></div>
+    <div class="bord" style="left:60px;top:690px"><b id="w-juriu">0</b><span class="aur">Juriul</span></div>
+    <div class="bord" style="left:780px;top:690px"><b id="w-sala">0</b><span style="color:var(--acc2)">Sala</span></div>
+    <div id="card-qr"><h2 id="w-cum">Îndreaptă camera aici</h2><div id="qr"></div><div id="adresa"></div></div>
+  </section>
+
+  <section class="ecran" id="e-campanie">
+    <div class="sub" id="c-lucru">
+      <div class="et" style="left:110px;top:130px;font-size:38px" id="l-et">Cererea din sală</div>
+      <h1 id="l-text" style="left:110px;top:200px;width:1180px;height:480px"></h1>
+      <div class="sir" style="left:110px;top:770px;font-size:54px;font-weight:800"><span id="l-ce">AI-ul scrie campania</span><span class="puncte"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="sub" id="c-una">
+      <div class="sir" style="left:110px;top:110px;width:1080px" id="c-taguri"></div>
+      <h1 id="c-titlu"></h1><p id="c-slogan"></p><p id="c-piesa"></p>
+      <div class="panou" id="c-fapte"></div>
+      <div id="stampila">Aprobat</div>
+    </div>
+    <div class="sub" id="c-doua">
+      <h1 id="d-titlu" style="left:90px;top:70px;width:1740px;font-size:74px"></h1><p id="d-cifra" class="aur" style="left:1160px;top:88px;width:670px;font-weight:800;text-align:right;white-space:nowrap" hidden></p>
+      <div class="panou vs" id="d-inainte"></div><div id="d-sag"><svg viewBox="0 0 24 24" width="62" height="62" fill="none" stroke="#3a2000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div><div class="panou vs" id="d-acum"></div>
+      <div id="d-jos"><div><div class="et">Ce s-a schimbat</div><ul id="d-lista"></ul></div><div><div class="et">De ce</div><p id="d-motiv"></p></div></div>
+    </div>
+    <div class="semn sir" id="c-semn"></div>
+  </section>
+
+  <div id="ceas"><svg viewBox="0 0 290 290"><circle cx="145" cy="145" r="126"/><circle cx="145" cy="145" r="126" id="ceas-arc"/></svg><b id="ceas-nr">20</b></div>
+
+  <section class="ecran" id="e-intrebare">
+    <div class="et" style="left:90px;top:76px;font-size:38px" id="i-nr">Runda 1</div><div id="egal"></div>
+    <h1 id="i-text"></h1><div id="i-var"></div>
+    <div class="pista" style="top:640px"><p class="aur">Juriul<b id="i-juriu" style="color:#fff">0/0</b></p></div>
+    <div class="pista" style="top:864px"><p style="color:var(--acc2)">Sala<b id="i-sala" style="color:#fff">0/0</b></p></div>
+    <div id="piesa"><div id="lumina"></div><svg class="lacat"></svg><p id="pi-text">Două treimi dintre voi deschid piesa.</p><div id="unda"></div><b><span id="pi-nr">0</span> <small id="pi-din">din 0</small></b></div>
+    <div id="poarta"><span id="po-juriu" style="top:-42px">×2</span><span id="po-sala" style="top:182px">×2</span></div>
+  </section>
+
+  <section class="ecran" id="e-pronostic">
+    <div class="et" style="left:90px;top:100px;font-size:38px">Pronostic</div>
+    <h1 id="p-text" style="left:90px;top:156px;width:1400px;height:190px"></h1>
+    <div id="p-var"></div>
+    <div class="jos-nava" style="left:385px"><span class="aur">Juriul</span><b id="p-juriu">0/0</b></div>
+    <div class="jos-nava" style="left:960px"><span style="color:var(--acc2)">Sala</span><b id="p-sala">0/0</b></div>
+    <p style="left:1400px;top:800px;width:440px;font-size:38px;font-weight:700;line-height:1.35"><span class="aur" id="p-nr"></span><br>Greșești? Nu pierzi nimic.</p>
+  </section>
+
+  <section class="ecran" id="e-rezultat">
+    <div class="sir" style="left:90px;top:84px;width:1120px;gap:40px;flex-wrap:nowrap"><b class="cifra aur" style="font-size:230px" id="r-proc">0%</b><h1 id="r-titlu" style="font-size:66px">din sală au ghicit</h1></div>
+    <div class="et" style="left:90px;top:352px;font-size:36px;width:1120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3" id="r-intreb"></div>
+    <div id="r-bare"></div>
+    <p id="r-pron" style="left:90px;top:888px;width:1120px;font-size:42px;font-weight:800"></p>
+    <div class="panou fisa" style="top:90px"><p class="aur">Juriul</p><b id="r-juriu">0</b><small id="r-m-juriu"></small></div>
+    <div class="panou fisa" style="top:490px"><p style="color:var(--acc2)">Sala</p><b id="r-sala">0</b><small id="r-m-sala"></small></div>
+    <div class="semn-piesa" id="r-piesa" style="right:90px;top:890px;font-size:44px"><svg class="lacat"></svg><span id="r-piesa-t">Se deschide la stand.</span></div>
+  </section>
+
+  <section class="ecran" id="e-aterizare">
+    <div id="a-mesaj"><div class="et" style="font-size:42px" id="a-cine"></div><h1 id="a-titlu"></h1><p id="a-text"></p></div>
+    <div class="medalie" id="a-x3">×3</div>
+    <div class="semn-piesa" id="a-piesa" style="left:90px;top:690px;font-size:60px"><svg class="lacat"></svg><span>Piesa e deschisă.</span></div>
+    <div id="a-resp"><h2>Cod respins</h2><p id="a-r-text"></p></div>
+  </section>
+
+  <section class="ecran" id="e-raport">
+    <h1 style="left:90px;top:80px;font-size:76px">Raportul, cu cifre reale</h1>
+    <div class="panou col" style="left:90px"><h2 id="f-h">Piesa</h2><div class="tot"><b class="cifra" id="f-apasari">0</b><span id="f-t-apasari"></span></div><div class="prog"><i id="f-prog"></i></div>
+      <div class="doi"><div><b class="cifra" id="f-jucat">0</b><span id="f-t-jucat">au jucat</span></div><div><b class="cifra" id="f-revenit">0</b><span>au revenit</span></div></div></div>
+    <div class="panou col" style="left:980px"><h2 id="f-h2">Vizitele</h2><div class="tot"><b class="cifra" id="f-vizite">0</b><span id="f-t-vizite"></span></div><div class="prog" id="f-prog2"><i></i></div>
+      <div class="doi" id="f-doi"><div><b class="cifra" id="f-respinse">0</b><span id="f-t-respinse">coduri respinse</span></div><div><b class="cifra" id="f-premii">0</b><span id="f-t-premii">premii rămase</span></div></div></div>
+    <p class="slab" style="left:90px;top:978px;font-size:34px;font-weight:700" id="f-jos"></p>
+    <div class="panou" id="f-noapte" hidden><p id="f-n-text"></p><b class="aur" id="f-n-verdict"></b></div>
+  </section>
+
+  <section class="ecran" id="e-construit">
+    <div class="panou col" style="left:90px;top:170px;height:700px"><h2 class="slab">Aveam</h2><ul class="lista"><li>Jocurile</li><li>Aspectul</li></ul></div>
+    <div class="panou col" style="left:980px;top:170px;height:700px;border-color:var(--gold)"><h2 class="aur">Am construit aici</h2><ul class="lista"><li>Punctele și cardul</li><li>Casa partenerului</li><li>Orbita și clanurile</li><li>Campaniile cu AI</li><li>Raportul</li></ul></div>
+  </section>
+
+  <section class="ecran" id="e-cerem">
+    <div class="et" style="left:110px;top:130px;font-size:46px">Cerem un test</div>
+    <div style="left:110px;top:230px"><b class="cifra aur" style="font-size:270px">22.000 €</b><p style="font-size:54px;font-weight:800">cel mult</p></div>
+    <div style="left:110px;top:590px"><b class="cifra" style="font-size:270px">500</b><p style="font-size:54px;font-weight:800">de oameni</p></div>
+    <p style="left:900px;top:650px;width:900px;font-size:50px;font-weight:700;line-height:1.3">Dacă după patru săptămâni nu mai intră nici un sfert, ne oprim.</p>
+  </section>
+
+  <section class="ecran" id="e-album"><div id="album-scena"></div></section>
+  <section class="ecran" id="e-duel"><div id="duel-scena" style="inset:0"></div></section>
+  <section class="ecran" id="e-parteneri"><div id="parteneri-scena"></div><div id="casa-scena"><div class="panou ult"><div class="et">Acum, la casă</div><p id="cs-cine"></p><b id="cs-puncte"></b><p id="cs-suma"></p></div><div id="cs-lista"></div></div></section>
+  <section class="ecran" id="e-orbita">
+    <h1 style="left:90px;top:80px;font-size:104px">Vara e finala</h1><p style="left:96px;top:208px;font-size:44px;font-weight:700;color:#f1e6f6">Restul anului strângi Stardust.</p>
+    <svg id="o-drum" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+    <div id="o-mijloc"><b id="o-zile"></b><span id="o-t-zile"></span></div>
+    <div class="panou clas" style="top:90px"><h2>Primii cinci <small>Stardust</small></h2><div id="o-primii"></div></div>
+    <div class="panou clas" id="o-p-clanuri"><h2>Clanurile <small>Stardust</small></h2><div id="o-clanuri"></div></div>
+    <p class="slab" id="o-nota" style="left:1230px;top:1000px;width:600px;font-size:28px;font-weight:700;text-align:right" hidden>Unele nume sunt exemple.</p>
+  </section>
+  <section class="ecran" id="e-final">
+    <div class="logo3d" style="left:0;right:0;top:90px;text-align:center;font-size:190px">NIBIRU</div>
+    <div style="left:0;right:0;top:284px;text-align:center"><span class="plaque">365</span></div>
+    <h1 style="left:0;right:0;top:968px;text-align:center;font-size:62px">Restul anului îl construim cu voi.</h1>
+  </section>
+  <div id="stare-retea"></div>
+</main>
+
+<script src="/ui/api.js"></script>
+<script>
+(() => {
+const $ = i => document.getElementById(i), par = new URLSearchParams(location.search);
+const PREVIZ = par.has('previz');            // fereastra mică din /organizator: fără sunet, animație rară
+const DOAR_QR = par.get('cod');              // /scena?cod=juriu: doar codul mare, pentru nava juriului
+const PIESA = par.get('piesa') !== '0' && !DOAR_QR; // /scena?piesa=0: fără „Piesa încuiată”
+const LIN = !matchMedia('(prefers-reduced-motion:reduce)').matches;
+const acum = () => Date.now() + decalaj, rnd = (a, b) => a + Math.random() * (b - a);
+let S = null, decalaj = 0, ultimulSemn = Date.now();
+
+/* ---------- texte ---------- */
+const txt = (el, v) => { v = String(v ?? ''); if (el.textContent !== v) el.textContent = v; };
+const el = (tag, cls, t) => { const e = document.createElement(tag); if (cls) e.className = cls; if (t != null) e.textContent = t; return e; };
+const deCe = (n, unu, multe) => n === 1 ? unu : (n >= 20 && (n % 100 === 0 || n % 100 >= 20)) ? 'de ' + multe : multe;
+const fmt = n => Math.round(n || 0).toLocaleString('ro-RO');
+/* micșorează litera până încape textul în cutia lui */
+function potriveste(e, max, min = 28) {
+  const q = document.createRange(); q.selectNodeContents(e); const cutie = e.getBoundingClientRect(), k = cutie.height / (e.offsetHeight || 1) || 1; let f = max; e.style.fontSize = f + 'px';
+  while (f > min && (q.getBoundingClientRect().height > cutie.height + f * .24 * k || e.scrollWidth > e.clientWidth + 2)) { f = Math.max(min, f * .95); e.style.fontSize = f + 'px'; }
+}
+function numara(e, la) { // cifra urcă scurt până la valoarea reală
+  la = +la || 0; if (e._la === la) return; const de = e._la || 0; e._la = la; const t0 = performance.now(), d = PREVIZ || !LIN ? 1 : 800;
+  const p = t => { if (e._la !== la) return; const k = Math.min(1, (t - t0) / d); e.textContent = fmt(de + (la - de) * (1 - (1 - k) ** 3)) + (e._suf || ''); if (k < 1) requestAnimationFrame(p); }; p(t0 + (d === 1 ? 2 : 0)); if (d > 1) setTimeout(() => { if (e._la === la) e.textContent = fmt(la) + (e._suf || ''); }, d + 100);
+}
+/* text care se scrie singur; locul e rezervat de la început, deci nimic nu sare */
+let scrieri = 0;
+async function scrie(lista) {
+  const id = ++scrieri; lista.forEach(([e, t]) => { e.textContent = ''; e.append(el('span'), el('span', 'nescris', t)); });
+  const total = lista.reduce((s, x) => s + x[1].length, 0), pas = Math.max(1, total / (PREVIZ || !LIN ? 1 : 130)); let caret = el('i', 'caret');
+  for (const [e, t] of lista) { const [a, b] = e.childNodes; a.after(caret); for (let i = 0; i < t.length;) { if (id !== scrieri) return; i = Math.min(t.length, i + pas); a.textContent = t.slice(0, Math.floor(i)); b.textContent = t.slice(Math.floor(i)); await new Promise(r => setTimeout(r, 26)); } e.textContent = t; }
+}
+const opresteScrisul = () => scrieri++;
+
+/* ---------- cod QR făcut pe loc (octeți, corecție M, versiunile 1–10) ---------- */
+function codQR(text) {
+  const date = [...new TextEncoder().encode(text)], EC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26], BL = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+  const brut = v => { let r = (16 * v + 128) * v + 64; if (v > 1) { const n = (v / 7 | 0) + 2; r -= (25 * n - 10) * n - 55; if (v > 6) r -= 36; } return r; };
+  let v = 1; const cap = v => (brut(v) >> 3) - EC[v] * BL[v]; while (v < 11 && date.length * 8 + 4 + (v < 10 ? 8 : 16) > cap(v) * 8) v++; if (v > 10) throw Error('adresă prea lungă');
+  const biti = [], pune = (x, n) => { while (n--) biti.push(x >> n & 1); }; pune(4, 4); pune(date.length, v < 10 ? 8 : 16); date.forEach(b => pune(b, 8)); pune(0, Math.min(4, cap(v) * 8 - biti.length)); while (biti.length % 8) biti.push(0);
+  const oct = []; for (let i = 0; i < biti.length; i += 8) oct.push(parseInt(biti.slice(i, i + 8).join(''), 2)); for (let p = 236; oct.length < cap(v); p ^= 236 ^ 17) oct.push(p);
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = z << 1 ^ (z >> 7) * 285; z ^= (y >> i & 1) * x; } return z; };
+  const div = Array(EC[v]).fill(0); div[EC[v] - 1] = 1; for (let i = 0, r = 1; i < EC[v]; i++, r = mul(r, 2)) for (let j = 0; j < EC[v]; j++) { div[j] = mul(div[j], r); if (j + 1 < EC[v]) div[j] ^= div[j + 1]; }
+  const tot = brut(v) >> 3, scurte = BL[v] - tot % BL[v], lung = tot / BL[v] | 0, bl = []; for (let i = 0, k = 0; i < BL[v]; i++) { const d = oct.slice(k, k += lung - EC[v] + (i < scurte ? 0 : 1)), r = Array(EC[v]).fill(0); d.forEach(b => { const f = b ^ r.shift(); r.push(0); div.forEach((c, j) => r[j] ^= mul(c, f)); }); bl.push([d, r]); }
+  const fin = []; for (let i = 0; i <= lung; i++) bl.forEach(b => i < b[0].length && fin.push(b[0][i])); for (let i = 0; i < EC[v]; i++) bl.forEach(b => fin.push(b[1][i]));
+  const N = v * 4 + 17, M = Array.from({ length: N }, () => Array(N).fill(0)), F = M.map(r => r.slice()), set = (x, y, b) => { if (x >= 0 && y >= 0 && x < N && y < N) { M[y][x] = +b; F[y][x] = 1; } };
+  for (let i = 0; i < N; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  [[3, 3], [N - 4, 3], [3, N - 4]].forEach(([cx, cy]) => { for (let y = -4; y < 5; y++) for (let x = -4; x < 5; x++) { const d = Math.max(Math.abs(x), Math.abs(y)); set(cx + x, cy + y, d !== 2 && d !== 4); } });
+  if (v > 1) { const n = (v / 7 | 0) + 2, st = Math.ceil((v * 4 + 4) / (n * 2 - 2)) * 2, po = [6]; for (let p = N - 7; po.length < n; p -= st) po.splice(1, 0, p); po.forEach((a, i) => po.forEach((b, j) => { if (!(i === 0 && j === 0 || i === 0 && j === n - 1 || i === n - 1 && j === 0)) for (let y = -2; y < 3; y++) for (let x = -2; x < 3; x++) set(a + x, b + y, Math.max(Math.abs(x), Math.abs(y)) !== 1); })); }
+  const format = m => { let r = m; for (let i = 0; i < 10; i++) r = r << 1 ^ (r >> 9) * 1335; const b = (m << 10 | r) ^ 21522, g = i => b >> i & 1; for (let i = 0; i < 6; i++) set(8, i, g(i)); set(8, 7, g(6)); set(8, 8, g(7)); set(7, 8, g(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, g(i)); for (let i = 0; i < 8; i++) set(N - 1 - i, 8, g(i)); for (let i = 8; i < 15; i++) set(8, N - 15 + i, g(i)); set(8, N - 8, 1); };
+  format(0); if (v > 6) { let r = v; for (let i = 0; i < 12; i++) r = r << 1 ^ (r >> 11) * 7973; const b = v << 12 | r; for (let i = 0; i < 18; i++) { const a = N - 11 + i % 3, c = i / 3 | 0; set(a, c, b >> i & 1); set(c, a, b >> i & 1); } }
+  let k = 0; for (let dr = N - 1; dr > 0; dr -= 2) { if (dr === 6) dr = 5; for (let q = 0; q < N; q++) for (let j = 0; j < 2; j++) { const x = dr - j, y = (dr + 1 & 2) === 0 ? N - 1 - q : q; if (!F[y][x] && k < fin.length * 8) { M[y][x] = fin[k >> 3] >> 7 - (k & 7) & 1; k++; } } }
+  const MA = [(x, y) => (x + y) % 2, (x, y) => y % 2, x => x % 3, (x, y) => (x + y) % 3, (x, y) => ((x / 3 | 0) + (y / 2 | 0)) % 2, (x, y) => x * y % 2 + x * y % 3, (x, y) => (x * y % 2 + x * y % 3) % 2, (x, y) => ((x + y) % 2 + x * y % 3) % 2];
+  const aplica = m => { for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!F[y][x] && !MA[m](x, y)) M[y][x] ^= 1; };
+  const nota = () => { let s = 0, n = 0; for (let y = 0; y < N; y++) { let a = 0, b = 0; for (let x = 0; x < N; x++) { n += M[y][x]; a = x && M[y][x] === M[y][x - 1] ? a + 1 : 1; b = x && M[x][y] === M[x - 1][y] ? b + 1 : 1; s += (a === 5 ? 3 : a > 5) + (b === 5 ? 3 : b > 5); if (x && y && M[y][x] === M[y][x - 1] && M[y][x] === M[y - 1][x] && M[y][x] === M[y - 1][x - 1]) s += 3; } } return s + Math.abs(n * 20 / N / N - 10) * 10; };
+  let bun = 0, min = 1e9; for (let m = 0; m < 8; m++) { format(m); aplica(m); const s = nota(); if (s < min) { min = s; bun = m; } aplica(m); } format(bun); aplica(bun);
+  let d = ''; M.forEach((r, y) => r.forEach((b, x) => { if (b) d += `M${x} ${y}h1v1h-1z`; }));
+  return `<svg viewBox="-2 -2 ${N + 4} ${N + 4}" shape-rendering="crispEdges" role="img" aria-label="Cod QR"><path fill="#14061f" d="${d}"/></svg>`;
+}
+
+/* ---------- navele ---------- */
+const navaSVG = (k, a, b, c) => { const becuri = [...Array(13)].map((_, i) => { const u = (-78 + i * 13) * Math.PI / 180; return `<circle class="bec" cx="${(240 + 216 * Math.sin(u)).toFixed(1)}" cy="${(163 + 51 * Math.cos(u)).toFixed(1)}" r="8"/>`; }).join('');
+  return `<svg viewBox="0 -10 480 320"><defs>
+<linearGradient id="s${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#d3cddf"/><stop offset="1" stop-color="#857c98"/></linearGradient>
+<linearGradient id="j${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5169"/><stop offset="1" stop-color="#17101f"/></linearGradient>
+<radialGradient id="v${k}" cx=".68" cy=".3" r=".85"><stop offset="0" stop-color="#ffb0e2"/><stop offset=".1" stop-color="#e0359b"/><stop offset=".34" stop-color="#3a1a5c"/><stop offset=".7" stop-color="#0c1226"/><stop offset="1" stop-color="#04050c"/></radialGradient>
+<linearGradient id="c${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>
+<linearGradient id="r${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}" stop-opacity=".75"/><stop offset="1" stop-color="${a}" stop-opacity="0"/></linearGradient>
+<clipPath id="q${k}"><ellipse cx="240" cy="150" rx="222" ry="50"/></clipPath></defs>
+<path class="raza" d="M190 232H290L420 470H60Z" fill="url(#r${k})"/>
+<g class="picior" stroke="#8b829c" stroke-width="10" stroke-linecap="round"><path d="M150 215 118 270M330 215 362 270M240 225V276"/><path d="M96 272h44M340 272h44M218 278h44" stroke="${a}"/></g>
+<ellipse cx="240" cy="236" rx="96" ry="26" fill="${a}" opacity=".35"/><ellipse cx="240" cy="206" rx="130" ry="36" fill="url(#j${k})"/><ellipse cx="240" cy="229" rx="66" ry="11" fill="${c}"/>
+<ellipse cx="240" cy="165" rx="226" ry="59" fill="#17101f"/><ellipse cx="240" cy="165" rx="226" ry="59" fill="none" stroke="#7a7189" stroke-width="3"/>${becuri}
+<ellipse cx="240" cy="150" rx="222" ry="50" fill="url(#s${k})"/><g clip-path="url(#q${k})"><path d="M-6 96H74L40 210H-40ZM406 96h80l34 114h-80Z" fill="url(#c${k})"/><path d="M92 96h16L76 210H60ZM372 96h16l32 114h-16Z" fill="${b}"/><ellipse cx="240" cy="147" rx="168" ry="33" fill="none" stroke="#6b6280" stroke-width="3" opacity=".6"/></g>
+<ellipse cx="240" cy="134" rx="130" ry="26" fill="#241a30"/><path d="M122 130C122 52 178 14 240 14s118 38 118 116c0 16-53 24-118 24s-118-8-118-24Z" fill="url(#v${k})" stroke="#e8e3f1" stroke-width="10"/>
+<path d="M150 112c2-44 30-70 64-78-26 18-42 44-44 80Z" fill="#fff" opacity=".2"/><path d="M302 40l6 18 18 6-18 6-6 18-6-18-18-6 18-6Z" fill="#fff"/>
+<path d="M206 2h68l10 18h-88Z" fill="url(#c${k})" stroke="#e8e3f1" stroke-width="3"/></svg><div class="medalie">×2</div>`; };
+$('n-juriu').innerHTML = navaSVG('j', '#ffd36b', '#d98a0c', '#fff0b0'); $('n-sala').innerHTML = navaSVG('l', '#ff4db5', '#b30d63', '#ffc2e6');
+const STEA = '<svg viewBox="0 0 24 24" fill="#ffd36b" stroke="#8a5208" stroke-width=".6"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.2L12 18l-6.3 3.5L7 14.3 1.8 9.3l7.1-.9Z"/></svg>';
+
+/* ---------- planeta neagră cu inel de sclipici, ca în arhivă ---------- */
+(() => { const c = $('planeta').getContext('2d'), R = 900, o = 1000, pal = ['#ff2fa8', '#ff7cc8', '#ffd1ec', '#c8106f', '#fff', '#8a0a4c'];
+  let g = c.createRadialGradient(o - 200, o - 300, 60, o, o, R); g.addColorStop(0, '#1c0a20'); g.addColorStop(.6, '#0a0410'); g.addColorStop(1, '#050207'); c.fillStyle = g; c.beginPath(); c.arc(o, o, R, 0, 7); c.fill();
+  g = c.createRadialGradient(o, o, R * .82, o, o, R); g.addColorStop(0, 'rgba(255,47,168,0)'); g.addColorStop(1, 'rgba(255,47,168,.62)'); c.fillStyle = g; c.beginPath(); c.arc(o, o, R, 0, 7); c.fill();
+  for (let i = 0; i < (PREVIZ ? 4000 : 12000); i++) { const a = rnd(0, 6.283), r = R + rnd(-13, 10) * (Math.random() < .7 ? 1 : 2.4), s = rnd(1.6, 6), k = 3 + (Math.random() * 3 | 0), x = o + Math.cos(a) * r, y = o + Math.sin(a) * r, r0 = rnd(0, 6);
+    c.fillStyle = pal[Math.random() * 6 | 0]; c.globalAlpha = rnd(.55, 1); c.beginPath(); for (let j = 0; j < k; j++) { const q = r0 + j / k * 6.283, z = s * rnd(.5, 1.1); c.lineTo(x + Math.cos(q) * z, y + Math.sin(q) * z); } c.fill(); } })();
+
+/* ---------- cerul și mărimea scenei ---------- */
+function asaza() { const w = innerWidth, h = innerHeight, k = Math.min(w / 1920, h / 1080), c = $('cer'); $('scena').style.transform = `scale(${k})`; c.width = w; c.height = h; const x = c.getContext('2d'); for (let i = 0; i < w * h / 5200; i++) { x.globalAlpha = rnd(.1, .85); x.fillStyle = Math.random() < .12 ? '#ffb3dd' : '#fff'; const s = rnd(.6, 2.2) * Math.max(.5, k); x.fillRect(rnd(0, w), rnd(0, h), s, s); } }
+addEventListener('resize', asaza); asaza();
+/* literele se încarcă din prima, ca mărimile să fie măsurate corect */
+if (document.fonts) Promise.all(['900 20px Unbounded', '700 20px Antonio', '400 20px Manrope', '600 20px Manrope', '700 20px Manrope', '800 20px Manrope'].map(f => document.fonts.load(f, 'aăț„'))).then(() => { campSemn = ''; $('i-text')._t = null; if (S && ecran) desen[ecran](true); }).catch(() => {});
+
+/* ---------- actorii: merg lin spre țintă, orice s-ar întâmpla între timp ---------- */
+const act = { p: { x: 610, y: 2080, r: 1180 }, juriu: { x: 230, y: -260, s: .7, a: 0 }, sala: { x: 950, y: -260, s: .8, a: 0 }, astro: { x: 610, y: 1300, h: 500, a: 0 } };
+const tin = JSON.parse(JSON.stringify(act)), vit = { p: 2.6, juriu: 2.6, sala: 2.6, astro: 3 };
+const pune = (k, v) => Object.assign(tin[k], v);
+const creste = n => .8 + .45 * Math.min(1, Math.log1p(n || 0) / Math.log(301)); // nava crește cu oamenii din ea
+const nava = id => (S && S.nave || []).find(n => n.id === id) || { id, membri: 0, raspuns: 0, stele: 0, multiplicator: 1 };
+function locuri(e) {
+  const j = nava('juriu'), s = nava('sala'), gj = creste(j.membri), gs = creste(s.membri), mers = n => 420 + 1050 * Math.min(1, n.membri ? n.raspuns / n.membri : 0);
+  const sus = { juriu: { y: -320, a: 0 }, sala: { y: -320, a: 0 } }; let P = { x: 960, y: 2160, r: 1180 }, J = sus.juriu, L = sus.sala, A = { y: 1500, a: 0 };
+  if (e === 'asteptare') { P = { x: 610, y: 2085, r: 1180 }; J = { x: 232, y: 555, s: .68 * gj, a: 1 }; L = { x: 955, y: 555, s: .68 * gs, a: 1 }; A = { x: 596, y: 940, h: 540, a: 1 }; if (DOAR_QR) J = { x: 570, y: 640, s: 1.5, a: 1 }; }
+  if (e === 'campanie' && campMod === 'lucru') A = { x: 1600, y: 1010, h: 760, a: 1 };
+  if (e === 'intrebare') { P = { x: 2350, y: 850, r: 800 }; J = { x: mers(j), y: 728, s: .4 * gj, a: 1 }; L = { x: mers(s), y: 952, s: .4 * gs, a: 1 }; if (PIESA) { J = { x: 225, y: 958, s: .42 * gj, a: 1 }; L = { x: 850, y: 958, s: .42 * gs, a: 1 }; } }
+  if (e === 'pronostic') { J = { x: 225, y: 862, s: .5 * gj, a: 1 }; L = { x: 790, y: 862, s: .5 * gs, a: 1 }; }
+  if (e === 'rezultat') { J = { x: 1430, y: 235, s: .45 * gj, a: 1 }; L = { x: 1430, y: 635, s: .45 * gs, a: 1 }; }
+  if (e === 'aterizare') { P = { x: 1290, y: 1950, r: 1150 }; const v = vizita && vizita.nava || 'sala', jos = { x: 1290, y: 668, s: 1.05, a: 1 }; v === 'juriu' ? J = jos : L = jos; A = { x: 1715, y: 905, h: 330, a: 1 }; }
+  if (e === 'orbita') { const f = peOrbita(1), z = peOrbita(sezonul().t); P = { x: f.x, y: f.y, r: 104 }; L = { x: z.x, y: z.y - 14, s: .46, a: 1 }; }
+  if (e === 'duel') P = { x: 960, y: 2700, r: 1180 };
+  if (e === 'final') { P = { x: 960, y: 2510, r: 1700 }; J = { x: 440, y: 790, s: .85, a: 1 }; L = { x: 1480, y: 790, s: .85, a: 1 }; A = { x: 960, y: 838, h: 450, a: 1 }; }
+  pune('p', P); pune('juriu', J); pune('sala', L); pune('astro', A);
+}
+
+/* ---------- pictura mică: scântei, lumini pentru fiecare jucător, ploaie ---------- */
+const fx = $('fx').getContext('2d'), scl = [...Array(46)].map(() => ({ a: rnd(0, 6.283), d: rnd(-8, 12), s: rnd(.7, 2), p: rnd(0, 6) })), pic = [], stropi = [...Array(150)].map(() => ({ x: rnd(-200, 1920), y: rnd(0, 1080), v: rnd(900, 1500), l: rnd(26, 60) }));
+let ploua = 0, plouaT = 0, t0 = performance.now();
+function scantei(x, y, n, f) { if (PREVIZ || !LIN) return; for (let i = 0; i < n; i++) { const a = rnd(0, 6.283), v = rnd(80, 520); pic.push(Object.assign({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 240, t: 0, d: rnd(.6, 1.5), r: rnd(3, 8), c: ['#ffd36b', '#ff7cc8', '#fff', '#ff2fa8'][i & 3] }, f ? f(i) : 0)); } if (pic.length > 700) pic.splice(0, pic.length - 700); }
+function stea(x, y, r, a) { fx.globalAlpha = a; fx.fillStyle = '#fff'; fx.beginPath(); fx.moveTo(x, y - r); fx.quadraticCurveTo(x, y, x + r, y); fx.quadraticCurveTo(x, y, x, y + r); fx.quadraticCurveTo(x, y, x - r, y); fx.quadraticCurveTo(x, y, x, y - r); fx.fill(); }
+function cadru(t) {
+  const dt = Math.min(.15, (t - t0) / 1000); t0 = t; const T = t / 1000;
+  for (const k in act) { const q = LIN ? 1 - Math.exp(-dt * vit[k]) : 1; for (const z in act[k]) act[k][z] += (tin[k][z] - act[k][z]) * q; }
+  const p = act.p, rot = LIN ? T * .006 : 0; $('planeta').style.transform = `translate(${p.x}px,${p.y}px) rotate(${rot}rad) scale(${p.r / 900})`; $('aura').style.transform = `translate(${p.x}px,${p.y}px) scale(${p.r / 900})`;
+  ['juriu', 'sala'].forEach((id, i) => { const a = act[id], fug = tin[id].x - a.x, e = $('n-' + id), pl = e.classList.contains('jos') ? 0 : Math.sin(T * 1.3 + i * 2) * 12 * a.s; e.style.transform = `translate(${a.x}px,${a.y + pl}px) rotate(${Math.max(-9, Math.min(9, fug * .05))}deg) scale(${a.s})`; e.style.opacity = a.a; e.style.visibility = a.a < .02 ? 'hidden' : ''; a.pl = pl; });
+  const as = act.astro, k = as.h / 1000; $('astro').style.transform = `translate(${as.x - 319 * k}px,${as.y - as.h + Math.sin(T * .9) * 5}px) scale(${k})`; $('astro').style.opacity = as.a; $('astro').style.visibility = as.a < .02 ? 'hidden' : '';
+  if (PREVIZ) return;
+  fx.clearRect(0, 0, 1920, 1080);
+  for (const s of scl) { const x = p.x + Math.cos(s.a + rot) * (p.r + s.d), y = p.y + Math.sin(s.a + rot) * (p.r + s.d); if (x > -20 && y > -20 && x < 1940 && y < 1100) stea(x, y, 13 * s.s, .35 + .65 * Math.abs(Math.sin(T * 1.4 + s.p))); }
+  for (const id of ['juriu', 'sala']) { const n = nava(id), a = act[id]; if (DOAR_QR || a.a < .3 || ecran !== 'asteptare' && ecran !== 'intrebare') continue; const N = Math.min(300, n.membri), rasp = ecran === 'asteptare' ? N : n.raspuns;
+    for (let i = 0; i < N; i++) { const u = i * 2.39996 + T * (.22 + (i % 5) * .03), st = PIESA && ecran === 'intrebare' ? .92 + (i % 9) * .01 : 1 + (i % 9) * .07, x = a.x + Math.cos(u) * 268 * a.s * st, y = a.y + a.pl + Math.sin(u) * 92 * a.s * st; fx.globalAlpha = a.a * (Math.sin(u) < 0 ? .4 : .95); fx.fillStyle = i < rasp ? (id === 'juriu' ? '#ffe9a0' : '#ff9ad6') : '#6a5a7c'; fx.beginPath(); fx.arc(x, y, i < rasp ? 4.2 : 3, 0, 7); fx.fill(); }
+    const fug = tin[id].x - a.x; if (ecran === 'intrebare' && fug > 12) scantei(a.x - 90 * a.s, a.y + a.pl + 10, 2, () => ({ vx: rnd(-420, -160), vy: rnd(-40, 40), g: 0, d: rnd(.3, .8) })); }
+  for (let i = pic.length; i--;) { const q = pic[i]; q.t += dt; if (q.t > q.d) { pic.splice(i, 1); continue; } if (q.la) { const z = q.t / q.d, e = z * z * (3 - 2 * z); fx.globalAlpha = 1; fx.fillStyle = q.c; fx.beginPath(); fx.arc(q.x + (act[q.la].x - q.x) * e, q.y + (act[q.la].y - q.y) * e - Math.sin(z * 3.14) * 120, q.r, 0, 7); fx.fill(); continue; } q.vy += q.g * dt; q.x += q.vx * dt; q.y += q.vy * dt; fx.globalAlpha = 1 - q.t / q.d; fx.fillStyle = q.c; fx.fillRect(q.x, q.y, q.r, q.r); }
+  plouaT += (ploua - plouaT) * Math.min(1, dt * 2); if (plouaT > .02 && LIN) { fx.strokeStyle = '#a9c8ff'; fx.lineWidth = 2; fx.globalAlpha = .34 * plouaT; fx.beginPath(); for (const s of stropi) { s.y += s.v * dt; s.x += s.v * dt * .16; if (s.y > 1080) { s.y = -60; s.x = rnd(-200, 1920); } fx.moveTo(s.x, s.y); fx.lineTo(s.x + s.l * .16, s.y + s.l); } fx.stroke(); }
+  fx.globalAlpha = 1;
+}
+if (PREVIZ) setInterval(() => cadru(performance.now()), 90); else { const b = t => { cadru(t); bate(); requestAnimationFrame(b); }; requestAnimationFrame(b); }
+
+/* ---------- sunetul: fișierul întrebării sau o bătaie făcută aici, din oscilatoare ---------- */
+let ac = null, iesire, analiza, piesa = null, oprire = null, bari = [], date8, filtru, volum, tinta = 250, nivel = 1, tare = false, tareCeas;
+function deschideSunet() { if (PREVIZ || DOAR_QR) return; if (!ac) { ac = new (window.AudioContext || webkitAudioContext)(); iesire = ac.createGain(); analiza = ac.createAnalyser(); analiza.fftSize = 64; date8 = new Uint8Array(32); filtru = ac.createBiquadFilter(); filtru.type = 'lowpass'; filtru.frequency.value = tinta; volum = ac.createGain(); volum.connect(filtru).connect(iesire); const lim = ac.createDynamicsCompressor(); lim.threshold.value = -8; lim.ratio.value = 12; iesire.connect(analiza); analiza.connect(lim).connect(ac.destination); } ac.resume().then(() => { hint(); if ((ecran === 'intrebare' || tare) && !oprire) porneste(); }); }
+function nota(f, t, d, v, tip = 'triangle', spre = iesire) { const o = ac.createOscillator(), g = ac.createGain(); o.type = tip; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g).connect(spre); o.start(t); o.stop(t + d + .02); return o; }
+let zgomot; function fosnet(t, d, v, f, spre = iesire) { if (!zgomot) { zgomot = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const x = zgomot.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = Math.random() * 2 - 1; } const s = ac.createBufferSource(), g = ac.createGain(), h = ac.createBiquadFilter(); s.buffer = zgomot; h.type = 'highpass'; h.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0008, t + d); s.connect(h).connect(g).connect(spre); s.start(t, Math.random() * .5, d + .05); }
+function bataie() { // 140 pe minut, la minor; linie originală, scrisă aici
+  const m = ac.createGain(); m.gain.value = .75; m.connect(PIESA ? volum : iesire); const p = 60 / 140 / 4, t = ac.currentTime + .05, mel = [0, , , 7, , 3, , , 10, , 7, , 3, , 2, , 0, , , 7, , 12, , , 10, , 8, , 7, , 3, ,], bas = [0, 0, -4, -2];
+  let i = 0; const inainte = () => { for (; i < 224 || PIESA && t + i * p < ac.currentTime + 4; i++) { const s = t + i * p, b = i % 16, ac4 = bas[(i / 16 | 0) % 4], z = 2 ** (ac4 / 12);
+    if (b === 0 || b === 7 || b === 10) { const o = nota(110 * z, s, .5, .95, 'sine', m); o.frequency.setValueAtTime(150 * z, s); o.frequency.exponentialRampToValueAtTime(55 * z, s + .09); }
+    if (b === 8) { fosnet(s, .18, .5, 1200, m); fosnet(s + .012, .12, .35, 1800, m); }
+    if (i % 2 === 0 || (i % 32 > 27)) fosnet(s, .045, b % 4 ? .13 : .2, 7500, m);
+    if (i >= 16 && mel[i % 32] != null) { nota(440 * 2 ** (mel[i % 32] / 12), s, .42, .2, 'triangle', m); nota(880 * 2 ** (mel[i % 32] / 12), s, .2, .06, 'sine', m); } } }; inainte(); const ceas = setInterval(inainte, 1000); // cu piesa încuiată, bătaia ține până la aterizare
+  return () => { clearInterval(ceas); m.gain.setTargetAtTime(0, ac.currentTime, .15); setTimeout(() => m.disconnect(), 900); };
+}
+function porneste() {
+  if (PREVIZ || !ac || ac.state !== 'running' || oprire) return; const src = S && S.runda && S.runda.intrebare ? S.runda.intrebare.audio : PIESA && piesa, deRezerva = () => { if (ecran === 'intrebare' || PIESA) oprire = bataie(); };
+  if (PIESA) { const t = ac.currentTime; filtru.frequency.cancelScheduledValues(t); filtru.frequency.setValueAtTime(tinta, t); volum.gain.cancelScheduledValues(t); volum.gain.setValueAtTime(nivel, t); }
+  oprire = () => {}; if (!src) return deRezerva();
+  const a = new Audio(src), g = ac.createGain(); a.crossOrigin = 'anonymous'; a.preload = 'auto'; a.loop = PIESA; ac.createMediaElementSource(a).connect(g).connect(PIESA ? volum : iesire); let gata = false;
+  const cade = () => { if (gata) return; gata = true; a.src = ''; if (oprire === stop) { oprire = null; deRezerva(); } }, stop = () => { gata = true; g.gain.setTargetAtTime(0, ac.currentTime, .15); setTimeout(() => a.pause(), 800); };
+  oprire = stop; a.onerror = cade; a.onended = () => { if (oprire === stop && ecran === 'intrebare') { a.currentTime = 0; a.play().catch(() => {}); } }; a.play().then(() => { gata = true; }, cade); setTimeout(() => { if (!gata && a.currentTime === 0) cade(); }, 2500);
+}
+const taci = () => { if (oprire) { oprire(); oprire = null; } };
+/* „Piesa încuiată”: un filtru trece-jos ține piesa înfundată, ca din fața clubului. Se deschide după răspunsuri/membri: 250 Hz la început, 18.000 Hz la două treimi din sală. Rămasă încuiată, la rezultat coboară la cel mult 900 Hz */
+const NIVEL = { intrebare: .85, pronostic: .35, rezultat: .35 }, lacate = () => document.querySelectorAll('.lacat');
+let descuiata = null, intreaga = null, cheieP = '', undaK = 0;
+function potrivesteSunet() { if (!ac) return; const t = ac.currentTime; filtru.frequency.setTargetAtTime(tinta, t, .6); volum.gain.setTargetAtTime(nivel, t, .5); }
+function gataTare() { clearTimeout(tareCeas); tare = false; $('a-piesa').classList.remove('on'); }
+function masoara(e, nou) {
+  const r = S.runda, n = S.nave || [], a = n.reduce((t, x) => t + x.raspuns, 0), b = n.reduce((t, x) => t + x.membri, 0);
+  if (r && r.id) { cheieP = S.sesiune + r.id; piesa = r.intrebare && r.intrebare.audio || null; }
+  if (nou && e === 'intrebare') { gataTare(); taci(); } else if (nou && !tare && !NIVEL[e] && e !== 'aterizare') taci();
+  if (!NIVEL[e]) return;
+  const era = descuiata === cheieP; if (b > 0 && a * 3 >= b * 2) descuiata = cheieP; const da = descuiata === cheieP; undaK = da ? 1 : b ? a / b * 1.5 : 0; // odată deschisă, rămâne deschisă toată runda
+  txt($('pi-nr'), a); txt($('pi-din'), 'din ' + b); $('pi-nr').style.fontSize = a > 99 ? '112px' : ''; txt($('pi-text'), da ? 'Piesa e deschisă.' : 'Două treimi dintre voi deschid piesa.'); txt($('r-piesa-t'), da ? 'Piesa e deschisă.' : 'Se deschide la stand.');
+  $('piesa').classList.toggle('on', da); $('r-piesa').classList.toggle('on', da); lacate().forEach(x => x.classList.toggle('on', da || !!x.closest('#a-piesa')));
+  [...$('unda').children].forEach((x, i, l) => x.classList.toggle('on', i < Math.round(undaK * l.length)));
+  if (da && !era && !nou && e === 'intrebare') { $('lumina').classList.remove('da'); void $('lumina').offsetWidth; $('lumina').classList.add('da'); scantei(190, 720, 110); }
+  const hz = Math.min(Math.round(250 * 72 ** undaK), da || e !== 'rezultat' ? 18000 : 900); if (!tare && (hz !== tinta || nivel !== NIVEL[e])) { tinta = hz; nivel = NIVEL[e]; if (!nou || e !== 'intrebare') potrivesteSunet(); }
+}
+function piesaIntreaga() { // prima scanare validă a rundei: piesa, întreagă și tare, 15 secunde, apoi scade
+  if (!PIESA || intreaga === S.sesiune + cheieP) return; intreaga = S.sesiune + cheieP; descuiata = cheieP; gataTare(); tare = true; $('a-piesa').classList.add('on'); tinta = 18000; nivel = 1.1;
+  if (ac && ac.state === 'running') oprire ? potrivesteSunet() : porneste();
+  tareCeas = setTimeout(() => { if (ac) volum.gain.setTargetAtTime(0, ac.currentTime, 1.3); tareCeas = setTimeout(() => { gataTare(); taci(); }, 5500); }, 15000);
+}
+function misca(T) { const puls = ac && oprire ? date8[1] / 255 : .55 + .45 * Math.exp(-(T * 140 / 60 % 1) * 3), l = $('unda').children; for (let i = 0; i < l.length; i++) { const pe = i < undaK * l.length, f = LIN ? Math.abs(Math.sin(i * .9 + T * 3.1) * .6 + Math.sin(i * .37 - T * 2.3) * .4) : Math.abs(Math.sin(i * .9)); l[i].style.transform = `scaleY(${(pe ? .16 + (.3 + .54 * undaK) * f * (.45 + .55 * puls) : .06 + .05 * f * puls).toFixed(3)})`; } }
+if (PIESA) { document.body.classList.add('piesa'); lacate().forEach(x => { x.setAttribute('viewBox', '0 0 100 120'); x.innerHTML = '<path class="toarta" d="M27 60V36a23 23 0 0 1 46 0v24" fill="none" stroke="currentColor" stroke-width="12"/><rect x="8" y="54" width="84" height="64" rx="16" fill="currentColor"/><path d="M50 76v20" stroke="#1a0a28" stroke-width="12" stroke-linecap="round"/>'; }); for (let i = 0; i < 40; i++) $('unda').append(el('i')); }
+const sunet = { tic: () => nota(1250, ac.currentTime, .09, .16, 'square'), rezultat: () => [0, 4, 7, 12].forEach((n, i) => nota(440 * 2 ** (n / 12), ac.currentTime + i * .09, .7, .3)), aterizare: () => { const o = nota(700, ac.currentTime, 1.5, .25, 'sine'); o.frequency.exponentialRampToValueAtTime(90, ac.currentTime + 1.4); fosnet(ac.currentTime + 1.25, .5, .4, 300); [0, 7, 12, 16].forEach((n, i) => nota(523 * 2 ** (n / 12), ac.currentTime + 1.5 + i * .08, .9, .25)); }, respins: () => { nota(170, ac.currentTime, .3, .35, 'sawtooth'); nota(120, ac.currentTime + .18, .45, .35, 'sawtooth'); }, stampila: () => { nota(75, ac.currentTime, .35, .9, 'sine'); fosnet(ac.currentTime, .12, .5, 500); } };
+const canta = n => { if (ac && ac.state === 'running') sunet[n](); };
+for (let i = 0; i < 16; i++) { const b = el('i'); $('egal').append(b); bari.push(b); }
+
+/* ---------- cronometrul ---------- */
+const ARC = 2 * Math.PI * 126; $('ceas-arc').style.strokeDasharray = ARC; let ultimaSec = -1, durata = 20;
+function bate() {
+  const r = S && S.runda; if (ecran !== 'intrebare' && ecran !== 'pronostic' || !r) return; const ram = Math.max(0, (r.seTerminaLa - acum()) / 1000), sec = Math.ceil(ram);
+  if (ram > durata) durata = ram; $('ceas-arc').style.strokeDashoffset = ARC * (1 - Math.min(1, ram / durata));
+  if (sec !== ultimaSec) { ultimaSec = sec; txt($('ceas-nr'), sec); $('ceas').classList.toggle('grab', sec <= 5); if (sec <= 5 && sec > 0) canta('tic'); }
+  if (ecran === 'intrebare') { let v = null; if (ac && oprire) { analiza.getByteFrequencyData(date8); v = date8; } bari.forEach((b, i) => b.style.transform = `scaleY(${v ? Math.max(.1, v[i + 1] / 255) : .1})`); if (PIESA) misca(performance.now() / 1000); }
+}
+if (PREVIZ) setInterval(bate, 200);
+
+/* ---------- ce se vede acum ---------- */
+let ecran = null, cmd = 'auto', cmdServer, lucru = null, comp = null, vazuta = null, campMod = null, campSemn = '', campVeche = null, rundaVeche = null, vizita = null, vizLa = null, respVechi = null, sesiune = null, coada = null, ceasViz;
+const local = () => { try { return JSON.parse(localStorage.getItem('np_scena') || '{}'); } catch (e) { return {}; } };
+const ACTIVE = { intrebare: 1, pronostic: 1, rezultat: 1 };
+function alege() {
+  const r = S.runda, c = S.campanie, f = r && ACTIVE[r.faza] ? r.faza : null, plina = cmd === 'raport' || cmd === 'construit' || cmd === 'cerem' || cmd === 'final' || cmd === 'album' || cmd === 'parteneri' || cmd === 'orbita' || cmd === 'duel';
+  if (DOAR_QR) return 'asteptare';
+  if (vizita && !plina && cmd !== 'campanie' && f !== 'intrebare' && f !== 'pronostic') return 'aterizare';
+  if (plina) return cmd;
+  if (cmd === 'campanie' && (c || lucru)) return 'campanie';
+  if (f && !(cmd === 'auto' && f === 'rezultat' && (lucru || c && c.stare === 'propusa'))) return f;
+  if (cmd === 'auto' && (lucru || c && (c.stare === 'propusa' || c.stare === 'aprobata' && vazuta === c.id))) return 'campanie';
+  return 'asteptare';
+}
+let programat = false; const deseneaza = () => { if (!programat) { programat = true; setTimeout(() => { programat = false; arata(); }, 30); } }; // 300 de intrări deodată = un singur desen
+function arata() {
+  if (!S) return; const e = alege(), nou = e !== ecran; ecran = e;
+  if (nou) { document.querySelectorAll('.ecran').forEach(x => x.classList.toggle('on', x.id === 'e-' + e)); $('ceas').classList.toggle('on', e === 'intrebare' || e === 'pronostic'); if (!PIESA && e !== 'intrebare') taci(); if (e === 'rezultat') canta('rezultat'); if (e !== 'campanie') ploua = 0;
+    document.querySelectorAll('.nava').forEach(x => x.classList.remove('jos', 'coboara')); vit.juriu = vit.sala = 2.6; if (e === 'final') setTimeout(() => ecran === 'final' && document.querySelectorAll('.nava').forEach(x => x.classList.add('jos')), 1500);
+    if (e === 'intrebare' || e === 'pronostic') { durata = e === 'intrebare' ? 20 : 12; ultimaSec = -1; } if (e === 'intrebare') setTimeout(porneste, 150); if (e !== 'campanie') { opresteScrisul(); campSemn = ''; } }
+  if (PIESA) masoara(e, nou); desen[e] && desen[e](nou); navele(e); locuri(e); if (nou) { if (e === 'aterizare') coborare(); }
+  hint();
+}
+function navele(e) { for (const id of ['juriu', 'sala']) { const n = nava(id), x = $('n-' + id), p = e === 'asteptare' || e === 'aterizare' || e === 'final' ? (n.membri || e !== 'asteptare' || DOAR_QR ? 1 : 0) : n.membri ? n.raspuns / n.membri : 0, bec = x.querySelectorAll('.bec'), nr = Math.round(p * bec.length); bec.forEach((b, i) => b.classList.toggle('on', i < nr)); x.querySelector('.medalie').classList.toggle('on', e === 'rezultat' && n.multiplicator >= 2); } }
+const rap = n => `${n.raspuns}/${n.membri}`;
+const scriePeste = (x, lista, f) => { const s = JSON.stringify(lista); if (x._s === s) return false; x._s = s; x.textContent = ''; lista.forEach((v, i) => x.append(f(v, i))); return true; };
+
+/* ---------- orbita sezonului: elipsă, în sensul acelor de ceas, de la septembrie până la finală ---------- */
+const ORB = { x: 550, y: 630, a: 460, b: 305, de: 15, pana: 338 }, ZI_MS = 864e5; let orbita = null, vanz = null;
+const peOrbita = t => { const u = (ORB.de + (ORB.pana - ORB.de) * t) * Math.PI / 180; return { x: ORB.x + ORB.a * Math.cos(u), y: ORB.y + ORB.b * Math.sin(u) }; };
+const lungime = t => { let a = 0, tot = 0, v = peOrbita(0); for (let i = 1; i <= 400; i++) { const p = peOrbita(i / 400), d = Math.hypot(p.x - v.x, p.y - v.y); tot += d; if (i / 400 <= t) a = tot; v = p; } return a / tot; }; // cât din drum, măsurat pe linie
+const ziua = (la = acum()) => { const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Bucharest' }).format(la); return Date.parse(p + 'T00:00:00Z'); };
+function sezonul() { const s = orbita && orbita.sezon || {}, fin = s.finala || '2027-06-24', inc = s.inceput || '2026-09-01', a = Date.parse(inc), b = Date.parse(fin); return { finala: fin, inceput: inc, zile: s.zile ?? Math.max(0, Math.round((b - ziua()) / ZI_MS)), t: Math.max(.04, Math.min(.93, (ziua() - a) / (b - a || 1))) }; } // marginile: nava nu acoperă nici plecarea, nici planeta
+const trage = (cat, cale, gata, ritm) => { let viu = false; const pas = async () => { if (ecran !== cat) { viu = false; return; } try { const r = await (await fetch(cale, { cache: 'no-store' })).json(); if (r.ok !== false) gata(r); } catch (e) {} setTimeout(pas, ritm); }; return () => { if (!viu) { viu = true; pas(); } }; };
+const rand = (...b) => { const d = el('div', 'rd'); d.append(...b); return d; };
+const trageVanzari = trage('raport', '/api/parteneri/scena', r => { vanz = r.total || null; if (r.total) deseneaza(); }, 4000);
+const trageOrbita = trage('orbita', '/api/orbita/scena', r => { orbita = r; deseneaza(); }, 4000);
+
+/* ---------- cumpărările trecute la casă: ultima, mare; celelalte, pe rânduri ---------- */
+let laCasa = [], casaUlt = null;
+const platit = u => { if (!u || u.citit) return 0; if (u.suma > 0) return +u.suma; const m = /^La casă, ([\d.]+)(?:,(\d+))? (?:de )?le[ui]/.exec(u.ce || ''); return m ? +(m[1].replace(/\./g, '') + '.' + (m[2] || 0)) : 0; }; // suma, oricum ar scrie-o serverul
+const tragereCasa = trage('parteneri', '/api/parteneri/scena', D => {
+  const nume = id => ((D.pePartener || []).find(p => p.id === id) || { nume: id }).nume, u = D.ultima && { ...D.ultima, suma: platit(D.ultima) }, eCasa = !!u && u.suma > 0, k = x => [x.la || x.ora, x.porecla, x.partener, x.suma].join('|');
+  if (Array.isArray(D.ultimele)) laCasa = D.ultimele.filter(x => x.suma > 0 && !x.citit); else if (eCasa && !laCasa.some(x => k(x) === k(u))) laCasa.unshift(u); if (!u) laCasa = [];
+  $('e-parteneri').classList.toggle('la-casa', eCasa); if (!eCasa) { casaUlt = null; return; } if (casaUlt === k(u)) return; const prima = casaUlt === null; casaUlt = k(u);
+  const lei = n => Number(n).toLocaleString('ro-RO', { minimumFractionDigits: Number.isInteger(+n) ? 0 : 2, maximumFractionDigits: 2 }) + (n === 1 ? ' leu' : ' lei');
+  txt($('cs-cine'), u.porecla); $('cs-puncte').textContent = '+' + fmt(u.puncte); $('cs-puncte').append(el('small', '', 'Coin')); txt($('cs-suma'), `${lei(u.suma)} la ${nume(u.partener)}`);
+  $('cs-lista').textContent = ''; laCasa.filter(x => k(x) !== k(u)).slice(0, 5).forEach(x => $('cs-lista').append(rand(el('span', '', x.porecla), el('em', '', `${lei(x.suma)}, ${nume(x.partener)}`), el('b', '', '+' + fmt(x.puncte)))));
+  const c = $('casa-scena'); c.classList.remove('nou'); void c.offsetWidth; c.classList.add('nou'); if (!prima) { scantei(1480, 330, 90); canta('rezultat'); }
+}, 1500);
+
+const desen = {
+  parteneri() { const x = $('parteneri-scena'); if (!x._p) { x._p = 1; import('/nibiru/parteneri/ecran.js').then(m => m.scena(x)); } tragereCasa(); },
+  orbita(nou) {
+    trageOrbita(); const z = sezonul(), D = orbita || {}, linie = (a, b) => { let d = ''; for (let i = 0; i <= 90; i++) { const p = peOrbita(a + (b - a) * i / 90); d += (i ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); } return d; }, sv = $('o-drum'), data = d => new Date(d + 'T12:00:00Z').toLocaleDateString('ro-RO', { day: 'numeric', month: 'long' });
+    if (sv._t !== z.finala + z.inceput) { sv._t = z.finala + z.inceput; const i = peOrbita(0), luni = []; for (let d = new Date(z.inceput), b = Date.parse(z.finala), a = +d; +d < b; d.setUTCMonth(d.getUTCMonth() + 1)) { const p = peOrbita((+d - a) / (b - a)); luni.push(`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7" fill="#c9a9dd"/>`); }
+      sv.innerHTML = `<defs><linearGradient id="o-g" x1="1" x2="0"><stop offset="0" stop-color="#c8106f"/><stop offset="1" stop-color="#ff7cc8"/></linearGradient></defs><path d="${linie(0, .945)}" stroke="rgba(255,255,255,.2)" stroke-width="5"/>${luni.join('')}<path id="o-facut" d="${linie(0, 1)}" stroke="url(#o-g)" stroke-width="16" pathLength="1" stroke-dasharray="1 2" stroke-dashoffset="1"/><text class="sl" x="${i.x + 26}" y="${i.y + 16}">${new Date(z.inceput).toLocaleDateString('ro-RO', { month: 'long', timeZone: 'UTC' })}</text><text x="${peOrbita(1).x + 20}" y="${peOrbita(1).y - 158}" text-anchor="middle">Finala, ${data(z.finala)}</text>`; nou = true; }
+    const f = $('o-facut'), la = String(1 - lungime(z.t)); if (nou && LIN && !PREVIZ) { f.style.transition = 'none'; f.style.strokeDashoffset = 1; void f.getBoundingClientRect(); f.style.transition = ''; requestAnimationFrame(() => { f.style.strokeDashoffset = la; }); } else if (!nou) f.style.strokeDashoffset = la; else f.style.strokeDashoffset = la;
+    txt($('o-zile'), z.zile || 'Azi'); $('o-zile').style.fontSize = z.zile ? '' : '150px'; txt($('o-t-zile'), z.zile ? (z.zile === 1 ? 'zi' : deCe(z.zile, '', 'zile')) + ' până la finală' : 'e finala');
+    const umple = (x, l, n, gol) => scriePeste(x, l && l.length ? l.slice(0, n).map(r => ({ loc: r.loc, nume: r.nume, p: r.puncte })) : [{ gol }], r => r.gol ? el('p', 'nimeni', r.gol) : rand(el('i', '', r.loc), el('span', '', r.nume), el('b', '', fmt(r.p))));
+    $('e-orbita').classList.toggle('fara', !orbita); // până răspunde serverul nu spunem că nu a jucat nimeni
+    umple($('o-primii'), D.primii, 5, 'Primul care joacă apare aici.'); umple($('o-clanuri'), D.clanuri, 4, 'Primul clan apare aici.'); $('o-p-clanuri').style.top = 90 + $('o-primii').parentNode.offsetHeight + 30 + 'px';
+    $('o-nota').hidden = ![...(D.primii || []), ...(D.clanuri || [])].some(r => r.exemplu);
+  },
+  album() { const x = $('album-scena'); if (!x._a) { x._a = 1; import('/nibiru/album/joc.js').then(m => m.scena(x)); } },
+  duel(nou) { if (nou) { gataTare(); taci(); } const x = $('duel-scena'); if (x._d) x._d.then(d => d.trage()); else x._d = import('/nibiru/duel/scena.js').then(m => m.scena(x, { mut: PREVIZ || DOAR_QR })); },
+  asteptare() {
+    const j = nava('juriu'), s = nava('sala'); numara($('w-juriu'), j.membri); numara($('w-sala'), s.membri);
+    const baza = (par.get('adresa') || S.adresa || S.setari && S.setari.adresa || local().adresa || location.origin).replace(/\/+$/, '').replace(/^(?!https?:)/, 'https://'), url = baza + '/live' + (DOAR_QR ? '?nava=' + encodeURIComponent(DOAR_QR) : '');
+    if ($('qr')._u !== url) { $('qr')._u = url; try { $('qr').innerHTML = codQR(url); } catch (e) { txt($('qr'), 'Adresa e prea lungă.'); } txt($('adresa'), url.replace(/^https?:\/\//, '')); }
+    potriveste($('adresa'), 44, 28); if (DOAR_QR) txt($('w-cum'), DOAR_QR === 'juriu' ? 'Codul juriului' : 'Îndreaptă camera aici');
+  },
+  campanie() {
+    const c = S.campanie, mod = lucru ? 'lucru' : c ? (comp && comp.id === c.id && c.stare === 'propusa' ? 'doua' : 'una') : 'lucru'; ploua = !lucru && c && c.ploaie ? 1 : 0;
+    const semn = mod + '|' + (lucru ? lucru.la : JSON.stringify(c)) + (mod === 'doua' ? comp.la : ''); if (semn === campSemn) return; const altMod = mod !== campMod || campSemn === '', altaCamp = !vazuta || vazuta !== (c && c.id); campSemn = semn; campMod = mod;
+    document.querySelectorAll('.sub').forEach(x => x.classList.toggle('on', x.id === 'c-' + mod)); $('c-semn').hidden = mod === 'lucru';
+    if (mod === 'lucru') { const t = lucru && (lucru.conditie || lucru.cerere) || ''; const dinSala = !!(lucru && lucru.lectie); txt($('l-et'), dinSala ? 'Ce a răspuns sala' : lucru && lucru.conditie ? 'S-a schimbat ceva' : 'Cererea din sală'); txt($('l-ce'), dinSala ? 'AI-ul caută o singură schimbare' : lucru && lucru.conditie ? 'AI-ul schimbă campania' : 'AI-ul caută locul și ora potrivite'); txt($('l-text'), dinSala ? t : t ? `„${t.replace(/[„”"]/g, '')}”` : ''); potriveste($('l-text'), 92, 40); return; }
+    const aprob = c.stare !== 'propusa';
+    scriePeste($('c-semn'), [c.rezerva || !c.textAI ? 'Text scris de organizator' : aprob ? 'Text propus de AI, aprobat de organizator' : 'Text propus de AI'], t => el('span', 'tag', t));
+    const st = $('stampila'); if (aprob && !st.classList.contains('on') && mod === 'una') setTimeout(() => { if (S.campanie && S.campanie.stare !== 'propusa') { st.classList.add('on'); canta('stampila'); } }, altMod ? 700 : 60); if (!aprob) st.classList.remove('on');
+    const cand = x => [x.zi, x.ora && 'ora ' + x.ora].filter(Boolean).join(', '), stoc = x => x.stoc ? `${x.stoc} ${deCe(x.stoc, 'premiu', 'premii')}`.replace(/ /g, '\u00a0') : '';
+    if (mod === 'una') {
+      scriePeste($('c-taguri'), [c.reclama && ['tag ad', 'Reclamă'], c.sponsor && ['tag', c.sponsor], c.varstaMin >= 18 && ['tag', 'Peste 18 ani'], c.ploaie && ['tag demo', 'Plouă']].filter(Boolean), t => el('span', ...t));
+      const fapte = [['Locul', c.loc], ['Când', cand(c)], ['Misiunea', c.misiune], ['Premiul', [c.premiu, stoc(c)].filter(Boolean).join(' · ')]].filter(f => f[1]); $('c-fapte').textContent = ''; const ps = fapte.map(([k, v]) => { const f = el('div', 'fapt'), p = el('p', '', v); f.append(el('div', 'et', k), p); $('c-fapte').append(f); return [p, v]; });
+      const ti = $('c-titlu'), sl = $('c-slogan'), pi = $('c-piesa'), tPi = [c.artist, c.piesa && `„${c.piesa.replace(/[„”"]/g, '')}”`].filter(Boolean).join(' · '); ti.textContent = c.titlu; potriveste(ti, 112, 48); const span = el('span'); ti.textContent = ''; ti.append(span); sl.textContent = c.slogan; potriveste(sl, 46, 30); pi.textContent = tPi; potriveste(pi, 46, 30); potriveste4($('c-fapte'), ps.map(x => x[0]), 40);
+      if (altaCamp && !aprob) scrie([[span, c.titlu || ''], [sl, c.slogan || ''], [pi, tPi], ...ps].filter(x => x[1])); else { opresteScrisul(); span.textContent = c.titlu; }
+    } else {
+      const a = comp.inainte, lectie = comp.lectie, linii = x => ({ titlu: ['Titlul', x.titlu], ...(lectie && a.slogan !== c.slogan && { slogan: ['Sloganul', x.slogan] }), loc: ['Locul', x.loc], cand: ['Când', cand(x)], misiune: ['Misiunea', x.misiune], premiu: ['Premiul', [x.premiu, stoc(x)].filter(Boolean).join(' · ')] }), A = linii(a), B = linii(c), chei = Object.keys(A), sch = chei.filter(k => A[k][1] !== B[k][1]), alese = chei.filter(k => sch.includes(k)).concat(chei.filter(k => !sch.includes(k))).slice(0, 4).sort((x, y) => chei.indexOf(x) - chei.indexOf(y));
+      $('d-cifra').hidden = !lectie; if (lectie) { txt($('d-cifra'), lectie.cifra); potriveste1($('d-cifra'), 46); } // cifra o scrie serverul, nu AI-ul
+      txt($('d-titlu'), lectie ? 'Ce am învățat din sală' : comp.conditie ? comp.conditie[0].toUpperCase() + comp.conditie.slice(1).replace(/\.$/, '') : c.ploaie && !a.ploaie ? 'Acum plouă' : 'Campania s-a schimbat');
+      const umple = (x, nume, L) => { x.textContent = ''; x.append(el('h2', x.id === 'd-acum' ? 'aur' : '', nume)); const ps = alese.map(k => { const f = el('div', 'fapt' + (sch.includes(k) ? ' sch' : '')), p = el('p', '', L[k][1] || '–'); f.append(el('div', 'et', L[k][0]), p); x.append(f); return p; }); potriveste4(x, ps, 36); return ps.map((p, i) => [p, p.textContent, alese[i]]); };
+      umple($('d-inainte'), 'Înainte', A); const ps = umple($('d-acum'), 'Acum', B);
+      $('d-lista').textContent = ''; (comp.schimbari || []).slice(0, 3).forEach(t => $('d-lista').append(el('li', '', t))); $('d-lista').parentNode.style.visibility = $('d-lista').children.length ? '' : 'hidden'; txt($('d-motiv'), comp.motiv || ''); $('d-motiv').parentNode.style.visibility = comp.motiv ? '' : 'hidden'; potrivesteJos();
+      if (altMod && !aprob) scrie(ps.filter(p => sch.includes(p[2])).map(p => [p[0], p[1]])); else opresteScrisul();
+    }
+    vazuta = c.id;
+  },
+  intrebare() {
+    const r = S.runda, q = r.intrebare || { text: '', variante: [] }, j = nava('juriu'), s = nava('sala'); txt($('i-nr'), `Runda ${r.nr || 1}` + (q.audio ? ' · ascultă' : '')); $('egal').style.left = 130 + $('i-nr').offsetWidth + 'px';
+    if ($('i-text')._t !== q.text) { $('i-text')._t = q.text; $('i-text').textContent = q.text; potriveste($('i-text'), 76, 40); }
+    if (scriePeste($('i-var'), q.variante, (v, i) => { const d = el('div', 'panou vr'); d.append(el('i', '', 'ABCDEF'[i]), el('span', '', v.text)); return d; })) $('i-var').querySelectorAll('span').forEach(x => { let f = 46; while (f > 30 && x.scrollHeight > 108) x.style.fontSize = (f -= 2) + 'px'; });
+    txt($('i-juriu'), rap(j)); txt($('i-sala'), rap(s)); $('po-juriu').classList.toggle('on', j.membri > 0 && j.raspuns * 3 >= j.membri * 2); $('po-sala').classList.toggle('on', s.membri > 0 && s.raspuns * 3 >= s.membri * 2);
+  },
+  pronostic(nou) {
+    const p = S.runda.pronostic || { text: '', variante: [] }; if (nou) { txt($('p-text'), p.text); potriveste($('p-text'), 88, 44); }
+    scriePeste($('p-var'), p.variante, v => { const d = el('div', 'panou pr'), b = el('b', '', '+' + v.stele); b.insertAdjacentHTML('beforeend', STEA); d.append(el('span', '', v.text), b); return d; });
+    const np = S.runda.pronosticuri || 0; txt($('p-nr'), `${np} ${deCe(np, 'pronostic', 'pronosticuri')}`); txt($('p-juriu'), rap(nava('juriu'))); txt($('p-sala'), rap(nava('sala')));
+  },
+  rezultat(nou) {
+    const r = S.runda, z = r.rezultat; if (!z) return; const V = r.intrebare.variante, tot = V.reduce((t, v) => t + (z.distributie && z.distributie[v.id] || 0), 0), pr = (r.pronostic && r.pronostic.variante || []).find(v => v.id === z.pronosticCorect);
+    $('r-proc')._suf = '%'; numara($('r-proc'), z.procentCorect || 0); txt($('r-intreb'), r.intrebare.text); potriveste1($('r-intreb'), 36);
+    scriePeste($('r-bare'), V.map((v, i) => ({ t: v.text, l: 'ABCDEF'[i], bun: v.id === z.corect, p: v.id === z.corect ? z.procentCorect || 0 : tot ? Math.round(100 * (z.distributie[v.id] || 0) / tot) : 0 })), v => { const d = el('div', 'bara' + (v.bun ? v.p >= 50 ? ' bun plin' : ' bun' : '')); d.append(el('i', 'lit', v.l), el('span', '', v.t), el('b', '', v.p + '%')); if (v.bun && v.p > 88) d.lastChild.style.color = '#2a1500'; requestAnimationFrame(() => requestAnimationFrame(() => d.style.setProperty('--p', v.p / 100))); return d; });
+    $('r-pron').innerHTML = ''; if (pr) { $('r-pron').append('Pronosticul bun: ', el('span', 'aur', pr.text), `, +${pr.stele} ${deCe(pr.stele, 'stea', 'stele')}`); }
+    for (const id of ['juriu', 'sala']) { const n = nava(id), b = $('r-' + id); b._suf = ' ★'; numara(b, n.stele); b.style.fontSize = [62, 62, 62, 62, 48, 42][String(n.stele).length] + 'px'; txt($('r-m-' + id), `Au răspuns ${n.raspuns} din ${n.membri}` + (n.multiplicator >= 2 ? '\nStelele se dublează' : '')); }
+    if (nou && !PREVIZ) setTimeout(() => ecran === 'rezultat' && ['juriu', 'sala'].forEach(id => nava(id).multiplicator >= 2 && scantei(act[id].x, act[id].y, 60)), 900);
+  },
+  aterizare() { const v = vizita; const t = $('a-titlu'), viz = S.cifre && S.cifre.vizite || 0; t.textContent = v.doarRespins ? 'Un cod, o singură vizită' : 'Vizite dovedite: '; if (!v.doarRespins) t.append(el('span', 'aur', '+1')); txt($('a-cine'), v.doarRespins ? 'La stand' : (v.nava === 'juriu' ? 'Juriul' : 'Sala') + ' a aterizat'); txt($('a-r-text'), `Nu se mai numără. Vizite: ${viz}.`); txt($('a-text'), v.doarRespins ? '' : v.porecla + ' a ajuns la Nibiru' + (v.ori !== 1 ? ' și are ×3.' : v.puncte ? ` și are +${v.puncte} ${deCe(v.puncte, 'punct', 'puncte')}.` : '.')); txt($('a-x3'), v.ori !== 1 ? '×3' : v.puncte ? '+' + v.puncte : '✓'); $('a-x3').style.fontSize = v.ori !== 1 || !v.puncte ? '' : '76px'; $('a-resp').classList.toggle('on', !!v.respins); $('a-piesa').style.visibility = v.respins ? 'hidden' : ''; },
+  raport(nou) {
+    trageVanzari();
+    // fără link spre piesă nu se poate apăsa nimic, deci prima fișă vorbește despre joc
+    const c = S.cifre || {}, k = S.campanie, areLink = !!(k && k.linkPiesa) || c.apasariPiesa > 0, mare = areLink ? c.apasariPiesa : c.auJucat; txt($('f-h'), areLink ? 'Piesa' : 'Jocul'); [['f-apasari', mare], ['f-vizite', c.vizite]].forEach(([i, n]) => $(i).style.fontSize = [230, 230, 230, 168, 118][String(n || 0).length] + 'px'); numara($('f-apasari'), mare); txt($('f-t-apasari'), `${areLink ? 'au apăsat spre piesă' : 'au jucat'}, din ${c.jucatori || 0} ${deCe(c.jucatori || 0, 'jucător', 'jucători')}`); $('f-prog').style.transform = `scaleX(${c.jucatori ? Math.min(1, mare / c.jucatori) : 0})`; const runde = (S.runda && S.runda.nr || 0) + (c.dueluri || 0); numara($('f-jucat'), areLink ? c.auJucat : runde); txt($('f-t-jucat'), areLink ? 'au jucat' : runde === 1 ? 'rundă' : 'runde'); numara($('f-revenit'), c.auRevenit);
+    numara($('f-vizite'), c.vizite); txt($('f-t-vizite'), c.vizite === 1 ? 'vizită dovedită, cu cod scanat' : `${deCe(c.vizite || 0, '', 'vizite dovedite')}, cu cod scanat`.replace(/^, /, '')); $('f-prog2').firstChild.style.transform = `scaleX(${c.jucatori ? Math.min(1, c.vizite / c.jucatori) : 0})`; numara($('f-respinse'), c.respinse); txt($('f-t-respinse'), deCe(c.respinse || 0, 'cod respins', 'coduri respinse'));
+    $('f-premii').parentNode.hidden = !k; if (k) { numara($('f-premii'), k.ramase); txt($('f-t-premii'), k.ramase === 1 ? 'premiu rămas' : deCe(k.ramase || 0, '', 'premii rămase') + `, din ${k.stoc}`); }
+    txt($('f-jos'), 'Numărate de server, ora ' + new Date(acum()).toLocaleTimeString('ro-RO', { hour: '2-digit', minute: '2-digit' }) + '.');
+    if (vanz && vanz.cumparari && !c.vizite) { // în sală nu se scanează vizite, ci carduri: fișa a doua arată ce s-a cumpărat la parteneri
+      txt($('f-h2'), 'La parteneri'); $('f-vizite').style.fontSize = [230, 230, 230, 168, 118][String(vanz.cumparari).length] + 'px'; numara($('f-vizite'), vanz.cumparari); txt($('f-t-vizite'), vanz.cumparari === 1 ? 'cumpărare dovedită' : deCe(vanz.cumparari, '', 'cumpărări dovedite').replace(/^, /, '')); $('f-prog2').firstChild.style.transform = 'scaleX(1)';
+      numara($('f-respinse'), vanz.puncte); txt($('f-t-respinse'), deCe(vanz.puncte, 'punct dat', 'puncte date')); $('f-premii').parentNode.hidden = true;
+    } else txt($('f-h2'), 'Vizitele');
+    noaptea(S.noapte);
+    if (nou && !S.noapte) fetch('/api/org/raport', { cache: 'no-store' }).then(r => r.json()).then(r => { const m = r.ok && r.peVizite && r.peVizite.martor; if (m && m.oameni) { const x = r.peVizite.misiune; txt($('f-jos'), `Cu misiune au venit ${x.veniti} din ${x.oameni}. Fără misiune, ${m.veniti} din ${m.oameni}.`); } }).catch(() => {});
+  }
+};
+/* fotografia nopții, făcută de organizator: aceleași cifre și după „Pregătește scena” */
+function noaptea(n) {
+  $('e-raport').classList.toggle('cu-noapte', !!n); $('f-noapte').hidden = !n; if (!n) return;
+  const a = n.chemati, b = n.nechemati, data = new Date(n.la).toLocaleDateString('ro-RO', { day: 'numeric', month: 'long' }), cand = acum() - n.la < 864e5 ? 'Azi-noapte' : `Noaptea de ${data}`;
+  txt($('f-n-text'), `${cand}: ${a.veniti} din ${a.oameni} chemați au venit` + (b.oameni ? `, ${b.veniti} din ${b.oameni} nechemați.` : '. Nu am avut un grup nechemat.')); txt($('f-n-verdict'), n.verdict);
+  txt($('f-jos'), $('f-jos').textContent + `\nNoaptea înghețată: ${data}, ${n.ora}.`); let f = 38; const pune = () => ['f-n-text', 'f-n-verdict'].forEach(i => $(i).style.fontSize = f + 'px'); pune(); while (f > 28 && $('f-noapte').scrollWidth > 1742) { f--; pune(); }
+}
+function potriveste1(x, max) { let f = max; x.style.fontSize = f + 'px'; while (f > 28 && x.scrollWidth > x.clientWidth + 1) x.style.fontSize = (f -= 1) + 'px'; }
+/* rândurile unui panou primesc aceeași literă, cea mai mare care încape peste tot */
+function potriveste4(cutie, ps, max) { let f = max; const prea = () => cutie.scrollHeight > cutie.clientHeight + 2 || ps.some(p => p.scrollHeight > p.clientHeight + 4); ps.forEach(p => p.style.fontSize = f + 'px'); while (f > 28 && prea()) { f--; ps.forEach(p => p.style.fontSize = f + 'px'); } }
+function potrivesteJos() { const ul = $('d-lista'), m = $('d-motiv'); let f = 34; const pune = () => [...ul.children, m].forEach(p => p.style.fontSize = f + 'px'), prea = () => [ul, m].some(x => x.offsetTop + x.offsetHeight > 186); pune(); while (prea() && (f > 28 || ul.children.length > 1)) { if (f > 28) { f--; pune(); } else ul.lastChild.remove(); } }
+
+/* ---------- aterizarea: nava coboară, apoi ×3; al doilea scan arată „Cod respins” ---------- */
+function coborare() { const id = vizita.nava === 'juriu' ? 'juriu' : 'sala', n = $('n-' + id), x3 = $('a-x3'); x3.classList.remove('on'); if (vizita.doarRespins) { Object.assign(act[id], { x: 1290, y: 668, s: 1.05, a: 1 }); n.classList.add('jos'); return; }
+  Object.assign(act[id], { x: 1290, y: -420, s: 1.05, a: 1 }); vit[id] = 1.9; n.classList.add('coboara'); canta('aterizare'); piesaIntreaga(); setTimeout(() => { if (ecran !== 'aterizare') return; n.classList.replace('coboara', 'jos'); x3.classList.add('on'); scantei(1290, 790, 130, () => { const a = rnd(-3.2, .06); return { vx: Math.cos(a) * rnd(200, 800), vy: Math.sin(a) * rnd(60, 380), d: rnd(.7, 1.8) }; }); }, 1700); }
+function arataVizita(v, ms) { vizita = v; clearTimeout(ceasViz); ceasViz = setTimeout(() => { vizita = null; deseneaza(); }, ms); }
+function urmareste(s) { // ce e nou față de starea dinainte
+  const u = s.ultimaVizita, la = u && u.la || 0, resp = s.cifre && s.cifre.respinse || 0, r = s.runda;
+  if (sesiune !== s.sesiune) { if (tare) { gataTare(); taci(); } sesiune = s.sesiune; vizLa = la; respVechi = resp; vizita = null; rundaVeche = r && r.id + r.faza; campVeche = null; comp = null; vazuta = null; }
+  if (la > vizLa) { vizLa = la; arataVizita({ porecla: u.porecla || 'Un jucător', nava: u.nava, ori: u.ori, puncte: u.puncte }, 11000); if (ecran === 'aterizare') setTimeout(coborare, 60); }
+  if (resp > respVechi) { respVechi = resp; arataVizita(vizita ? Object.assign(vizita, { respins: true }) : { nava: u && u.nava || 'sala', respins: true, doarRespins: true }, 8000); canta('respins'); } else respVechi = resp;
+  const rk = r && r.id + r.faza; if (rk !== rundaVeche) { if (r && r.faza === 'intrebare') { cmd = 'auto'; vizita = null; } rundaVeche = rk; }
+  (s.nave || []).forEach(n => { const v = S && nava(n.id); if (v && n.membri > v.membri && ecran === 'asteptare') for (let i = 0; i < Math.min(14, n.membri - v.membri); i++) scantei(rnd(1230, 1760), rnd(300, 760), 1, () => ({ la: n.id, d: rnd(.8, 1.5), r: 9, c: n.id === 'juriu' ? '#ffd36b' : '#ff7cc8' })); });
+  if (s.lucreaza && s.lucreaza.conditie) condNoua = { t: s.lucreaza.conditie, la: Date.now() };
+  const c = s.campanie, v = campVeche; if (c && c.inainte && c.schimbari && c.schimbari.length) { if (!comp || comp.id !== c.id || comp.semn !== c.schimbari.join()) comp = { id: c.id, inainte: c.inainte, schimbari: c.schimbari, motiv: c.motiv, conditie: c.conditie, lectie: c.lectie, semn: c.schimbari.join(), la: 1 }; }
+  else if (c && v && v.id === c.id && c.stare === 'propusa' && !(comp && comp.la > Date.now() - 5000) && diferite(v, c).length) {
+    const t = condNoua && Date.now() - condNoua.la < 4000 ? condNoua.t : c.ploaie && !v.ploaie ? 'acum plouă' : c.stoc < v.stoc && c.stoc === Math.max(1, Math.floor(v.stoc / 2)) ? 'am jumătate din buget' : '';
+    if (t || c.ploaie !== v.ploaie) comp = { id: c.id, inainte: v, schimbari: diferite(v, c), conditie: t, la: 2 };
+  }
+  if (!c || comp && comp.id !== c.id) comp = null; campVeche = c && { ...c };
+}
+/* pe alt calculator decât organizatorul, lista schimbărilor se scrie din cele două variante */
+let condNoua = null;
+const SCHIMB = [['loc', 'Locul'], ['zi', 'Ziua'], ['ora', 'Ora'], ['stoc', 'Numărul de premii'], ['premiu', 'Premiul'], ['misiune', 'Misiunea']];
+const diferite = (a, b) => SCHIMB.filter(([k]) => String(a[k] ?? '') !== String(b[k] ?? '')).map(([k, n]) => k === 'misiune' ? 'Misiunea e rescrisă.' : `${n}: ${a[k] || 'gol'} → ${b[k] || 'gol'}.`);
+/* comenzile din /organizator: de la server (câmpul `scena`) și direct, când e același calculator. Ultima venită câștigă. */
+function dinLocal(prima) { const l = local(), proaspat = Date.now() - (l.la || 0) < 6e5; lucru = l.lucru && Date.now() - l.lucru.la < 45000 ? l.lucru : null; if (l.comp && S && S.campanie && l.comp.id === S.campanie.id) comp = l.comp; else if (l.comp === null && proaspat && !prima) comp = null; if (l.ecran && proaspat && (!prima || !S || S.scena == null)) cmd = l.ecran; }
+addEventListener('storage', e => { if (e.key === 'np_scena') { dinLocal(); deseneaza(); } });
+NP.asculta(s => {
+  ultimulSemn = Date.now(); decalaj = (s.acum || Date.now()) - Date.now(); const prima = !S; urmareste(s); S = s; if (prima) dinLocal(true);
+  if (s.lucreaza !== undefined) lucru = s.lucreaza; if (s.scena != null && s.scena !== cmdServer) { cmdServer = s.scena; cmd = typeof s.scena === 'object' ? s.scena.ecran : s.scena; }
+  const l = local(); if (l.comp && s.campanie && l.comp.id === s.campanie.id && (!comp || comp.la < 3)) comp = l.comp; deseneaza();
+}, { marca: true });
+
+/* ---------- tasta F, cursorul, semnele mici pentru noi ---------- */
+function hint() { const x = $('stare-retea'), fara = Date.now() - ultimulSemn > 25000, t = PREVIZ || DOAR_QR ? '' : fara ? 'Refac legătura cu serverul…' : ecran === 'asteptare' && !(ac && ac.state === 'running') ? 'Apasă F: ecran întreg și sunet' : ''; if (!PREVIZ && !DOAR_QR) try { localStorage.setItem('np_sunet', JSON.stringify({ la: Date.now(), da: !!ac && ac.state === 'running' })); } catch (e) {} if (t) txt(x, t); x.classList.toggle('on', !!t); }
+setInterval(hint, 3000); hint();
+addEventListener('keydown', e => { deschideSunet(); if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); });
+addEventListener('pointerdown', deschideSunet); let cur; addEventListener('pointermove', () => { document.body.classList.remove('liniste'); clearTimeout(cur); cur = setTimeout(() => document.body.classList.add('liniste'), 2000); });
+if (DOAR_QR) document.body.classList.add('doar-qr'); deschideSunet(); // merge fără apăsare doar dacă browserul permite
+navigator.wakeLock && !PREVIZ && navigator.wakeLock.request('screen').catch(() => {});
+})();
+</script>
+</body>
+</html>

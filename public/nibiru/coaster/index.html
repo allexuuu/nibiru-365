@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><base href="/nibiru/coaster/"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Astro Coaster</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body data-st="load"><script>function host(){try{return parent!==window&&parent.CoasterHost||null}catch(e){return null}}if(host())document.body.classList.add("emb")</script>
+<canvas id="c"></canvas>
+<section class="s" id="hud"><div class="tl"><span id="score">0</span><span id="mul"></span><div id="lives"><i></i><i></i><i></i></div></div>
+<div class="tc"><div id="wname"></div><div id="prog"><i></i></div></div>
+<div class="tr"><span class="sp"><span id="kmh">0</span><small>km/h</small></span><div class="btns"><button data-a="cam" aria-label="Schimbă camera"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button data-a="pause" aria-label="Pauză"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div></div>
+<div id="tip" role="status"></div><div id="toast"></div><div class="bc"><button data-a="hyper">Turbo</button><div id="en"><i></i></div></div></section>
+<section class="s" id="menu"><p id="nb"></p><h1>Astro<br>Coaster</h1><p class="lead">Conduci un roller coaster prin spațiu. Prinde obiectele, ferește-te de stânci și alege portalul.</p><div class="row"><button class="go" data-a="go">Urcă în tren</button><button data-a="dex">Colecția<span id="nd"></span></button><button data-a="mus">Muzica</button><button class="exit" type="button" onclick="host().exit()">Înapoi la jocuri</button></div><div id="keys"><span><kbd>← →</kbd>schimbi linia</span><span><kbd>↑</kbd>sari</span><span><kbd>Spațiu</kbd>turbo</span><span><kbd>C</kbd>camera</span><span><kbd>N</kbd>altă piesă</span></div></section>
+<section class="s" id="pause"><div><h2>Pauză</h2><div class="row"><button class="go" data-a="pause">Continuă</button><button data-a="mus">Muzica</button><button data-a="menu">Meniu</button><button class="exit" type="button" onclick="host().exit()">Înapoi la jocuri</button></div></div></section>
+<section class="s" id="overw"><div id="over"></div></section>
+<aside id="radio"><div class="v"><div id="yt"></div></div><div class="b"><span id="song"></span><button data-a="next" aria-label="Piesa următoare"><svg viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM16 5h3v14h-3z"/></svg></button></div></aside>
+<section class="panel" id="dex"></section><section class="panel" id="mus"></section><input id="file" type="file" accept="audio/*" multiple hidden>
+<section class="s" id="load"><b>Astro Coaster</b><div id="bar"><i></i></div><p></p><button class="exit" type="button" onclick="host().exit()">Înapoi la jocuri</button></section>
+<script type="module" src="joc.js"></script></body></html>

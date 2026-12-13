@@ -1,0 +1,171 @@
+/* A doua piesă: telefonul (#/piesa), duelul din sală și ecranul mare. Două discuri, A roz și B albastru; restul tace. */
+:is(.du,.du-sala,.du-mare){--a:#e5108a;--b:#3566f5;--du-stins:#b9abc6;--du-fund:#150a1e}
+:is(.du,.du-sala,.du-mare) [hidden]{display:none!important}
+
+/* ---------- discul ---------- */
+.du-disc{--c:var(--a);position:absolute;display:block;width:var(--d,56vw);height:var(--d,56vw);padding:0;border:0;border-radius:50%;color:#fff;background:var(--c);font-family:'Manrope',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;transition:transform .42s cubic-bezier(.2,1.3,.4,1),opacity .3s,left .5s cubic-bezier(.3,1,.4,1),top .5s cubic-bezier(.3,1,.4,1)}
+.du-disc.du-b{--c:var(--b)}
+.du-vin{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,rgba(255,255,255,.26),transparent 14% 42%,rgba(255,255,255,.2) 51%,transparent 64% 90%,rgba(255,255,255,.26)),repeating-radial-gradient(circle,transparent 0 3.2%,rgba(0,0,0,.14) 3.2% 3.9%)}
+.du-disc>b{position:absolute;inset:0;display:grid;place-items:center;font:800 calc(var(--d,56vw)*.5)/1 'Manrope',system-ui,sans-serif;letter-spacing:-.04em}
+.du-inel{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.du-inel circle{fill:none;stroke:rgba(255,255,255,.22);stroke-width:7}
+.du-inel .du-in{stroke:#fff;stroke-linecap:butt;stroke-dasharray:100.5 110;stroke-dashoffset:101;transition:stroke-dashoffset .12s linear}
+.du-disc.canta{z-index:2;transform:scale(1.05)}
+.du-disc.canta .du-vin{animation:duRot 2.6s linear infinite}
+.du-disc.canta:before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--c);z-index:-1;animation:duVal var(--bt,1.2s) ease-out infinite}
+.du-disc.tace{transform:scale(.86);opacity:.42}
+@keyframes duRot{to{transform:rotate(1turn)}}
+@keyframes duVal{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.24);opacity:0}}
+
+/* ---------- telefonul ---------- */
+html.L .view:has(>#v-piesa){padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+html.L #v-piesa{gap:12px}
+html.L #v-piesa .du{display:flex;flex-direction:column}
+html.L #v-piesa.du-plin .du{height:calc(100vh - 208px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px));height:calc(100dvh - 208px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px));min-height:350px;max-height:680px}
+html.L .du-nota{font-size:15px;line-height:1.45;color:var(--du-stins)}
+html.L .du-q{margin-top:4px;font:800 27px/1.14 var(--fb);letter-spacing:-.025em;text-wrap:balance}
+html.L .du-intro{font-size:17px;line-height:1.4;color:var(--du-stins);text-wrap:balance}
+html.L .du-ring{position:relative;flex:1;min-height:0;margin:14px 0}
+html.L .du-ring .du-a{left:0;top:0}
+html.L .du-ring .du-b{left:calc(100% - var(--d));top:calc(100% - var(--d))}
+html.L .du-disc .du-buton{position:absolute;left:50%;bottom:9%;display:grid;place-items:center;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#fff;color:var(--c)}
+html.L .du-disc .du-buton .ic{width:22px;height:22px}
+html.L .du-ring.viu .du-disc>b{inset:0 0 15%;font-size:calc(var(--d)*.46)}
+html.L .du-ring.viu:not(.inceput,.ales) .du-disc,html.L .du-ring.viu .du-disc.urmeaza{animation:duJoc .62s ease-in-out infinite alternate}
+html.L .du-ring.viu:not(.inceput,.ales) .du-b{animation-delay:-.62s}
+/* cine n-a fost încă ascultat rămâne aprins, ca să se vadă unde apeși */
+html.L .du-ring .du-disc.urmeaza{opacity:1}
+/* la întrebare discurile sunt doar desen: fără litere și pe jumătate unul peste altul, ca să nu pară butoane */
+html.L .du-ring.gand{--d:min(52vw,28vh,230px)!important;flex:none;height:var(--d);margin:auto 0}
+html.L .du-ring.gand .du-a{left:calc(50% - var(--d)*.86)}
+html.L .du-ring.gand .du-b{left:calc(50% - var(--d)*.14);top:0}
+html.L .du-ring.gand .du-disc>b{display:none}
+@keyframes duJoc{from{transform:translate(-2px,3px)}to{transform:translate(3px,-4px)}}
+html.L .du-ring.auzite .tace{transform:scale(.94);opacity:.85}
+html.L .du-ring.ales~.du-jos{visibility:hidden}
+html.L .du-jos{display:grid;align-items:center;min-height:56px}
+html.L .du-jos p{font-size:16px;font-weight:600;text-align:center;color:#fff}
+html.L .du-doua{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html.L .du-jos .du-doua{animation:duUrca .34s cubic-bezier(.2,1.2,.4,1)}
+@keyframes duUrca{from{transform:translateY(16px);opacity:0}}
+html.L .du-q+.du-doua{margin-top:16px}
+html.L .du-doua .btn{min-height:56px;font-size:18px}
+html.L .btn.du-a{background:var(--a)}html.L .btn.du-b{background:var(--b)}
+html.L .du-doua+.du-nota{margin-top:14px}
+html.L #v-piesa:not(.du-plin) .du>.du-nota{margin-top:18px}
+/* alegerea: discul tău vine în mijloc, celălalt iese din ring */
+html.L .du-ring.ales-a .du-a,html.L .du-ring.ales-b .du-b{z-index:2;left:calc(50% - var(--d)/2);top:calc(50% - var(--d)/2);opacity:1;transform:scale(1.14)}
+html.L .du-ring.ales-a .du-b{transform:translate(70%,50%) rotate(24deg) scale(.8);opacity:0}
+html.L .du-ring.ales-b .du-a{transform:translate(-70%,-50%) rotate(-24deg) scale(.8);opacity:0}
+html.L .du-ring.ales .du-buton{opacity:0}
+/* rezultatul și sfârșitul zilei */
+html.L .du-rez{text-align:center;padding-bottom:26px}
+html.L .du-rez .du-ring.unu{--d:min(58vw,30vh,250px);flex:none;height:var(--d);margin:10px 0 26px}
+html.L .du-rez .unu .du-disc{left:calc(50% - var(--d)/2);top:0;animation:duAsaza .5s cubic-bezier(.2,1.2,.4,1)}
+@keyframes duAsaza{from{transform:scale(1.14)}}
+html.L .du-rez .du-in{transition:stroke-dashoffset .9s .15s cubic-bezier(.2,.8,.2,1)}
+html.L .du-rez h2{font:800 33px/1.12 var(--fb);letter-spacing:-.03em;text-wrap:balance;overflow-wrap:anywhere}
+html.L .du-rez p{margin-top:8px;font-size:17px;line-height:1.4;color:var(--du-stins)}
+html.L .du-rez p.al{margin-top:14px;font-weight:600;color:#fff}
+html.L .du-rez p.al+p{margin-top:4px}
+html.L .du-drum{position:relative;display:grid;align-content:center;width:150px;height:150px;margin:18px auto 28px}
+html.L .du-drum .du-inel circle{stroke-width:11}
+html.L .du-drum .du-inel .du-in{stroke-linecap:round}
+html.L .du-drum b{font:800 54px/1 var(--fb);letter-spacing:-.04em}
+html.L .du-drum span{margin-top:2px;font-size:16px;font-weight:600;color:var(--du-stins)}
+html.L .du-rez.gata h2{font-size:clamp(28px,8.2vw,33px)}
+html.L .du-rez~.du-nota{text-align:center;text-wrap:balance}
+html.L .du-leg{display:grid;gap:4px}
+@media(max-height:700px){html.L .du-drum{width:132px;height:132px;margin:2px auto 14px}html.L .du-drum b{font-size:44px}html.L .du-drum span{font-size:14px}html.L .du-rez{padding-bottom:18px}html.L .du-rez .du-ring.unu{--d:min(54vw,27vh);margin-bottom:20px}}
+html.L .du-link{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:48px;font-size:16px;font-weight:600;color:#fff}
+html.L .du-link .ic{width:18px;height:18px;color:var(--du-stins)}
+html.L .du-gol{padding:72px 0;text-align:center}
+html.L .du-gol h2{font:800 27px/1.2 var(--fb)}
+html.L .du-gol p{margin:8px auto 22px;max-width:30ch;font-size:17px;line-height:1.4;color:var(--du-stins)}
+
+/* ---------- ecranul mare: se citește din spatele sălii ---------- */
+.du-mare{position:absolute;inset:0;overflow:hidden;color:#fff;background:var(--du-fund);font-family:'Manrope',system-ui,sans-serif;text-align:center}
+.du-mare>*{position:absolute;inset:0}
+.du-mare :is(h1,h2,p){margin:0;font-family:'Manrope',system-ui,sans-serif;text-transform:none;text-shadow:none}
+.du-mare h1{font-weight:800;letter-spacing:-.035em;line-height:1.06}
+.dm-duel h1{position:absolute;z-index:3;left:0;right:0;top:64px;font-size:96px}
+.dm-duel .du-disc{--d:640px;top:236px;transition:transform .6s cubic-bezier(.2,1.2,.4,1),opacity .5s}
+.dm-duel .du-a{left:150px}.dm-duel .du-b{left:1130px}
+.dm-duel .du-disc>b{font-size:360px}
+.dm-duel .du-disc.canta{transform:scale(1.1)}
+.dm-duel .du-disc.tace{transform:scale(.82);opacity:.35}
+.dm-duel.alegi .du-disc{animation:duMare .7s ease-in-out infinite alternate}
+.dm-duel.alegi .du-b{animation-delay:-.7s}
+@keyframes duMare{from{transform:translateY(10px)}to{transform:translateY(-14px)}}
+.dm-sec{position:absolute;left:790px;width:340px;top:446px;font-size:220px;font-weight:800;line-height:1;letter-spacing:-.06em;transition:transform .5s}
+.dm-duel:not(.alegi) .dm-sec{transform:translateX(-46px) scale(.86)}
+.dm-duel .dm-jos{position:absolute;left:0;right:0;bottom:52px;font-size:64px;font-weight:700;line-height:1.2}
+.dm-duel .dm-fara{position:absolute;left:0;right:0;bottom:14px;font-size:28px;color:var(--du-stins)}
+.dm-rez h1{position:absolute;left:100px;right:100px;top:96px;font-size:120px;white-space:nowrap}
+.dm-linie{position:absolute;left:110px;right:110px;height:250px;display:flex;align-items:center;gap:44px;text-align:left}
+.dm-linie.a{top:360px}.dm-linie.b{top:680px}
+.dm-linie .du-disc{--d:230px;position:relative;flex:none}
+.dm-linie .dm-b{position:relative;flex:1;height:210px;border-radius:32px;background:rgba(255,255,255,.08);overflow:hidden}
+.dm-linie .dm-b i{position:absolute;inset:0;border-radius:32px;background:var(--a);transform-origin:0 50%;animation:dmBara 1s .15s cubic-bezier(.2,.8,.2,1) backwards}
+.dm-linie.b .dm-b i{background:var(--b)}
+@keyframes dmBara{from{transform:scaleX(0)}}
+.dm-linie .dm-b span{position:absolute;left:44px;right:250px;top:0;bottom:0;display:flex;align-items:center;font-size:88px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.dm-linie .dm-b b{position:absolute;right:44px;top:0;bottom:0;display:flex;align-items:center;font-size:130px;font-weight:800;letter-spacing:-.04em}
+.dm-linie.pierde{opacity:.5}
+.dm-clas{text-align:left}
+.dm-clas .st{position:absolute;left:110px;top:150px;width:800px}
+.dm-clas .st .q{font-size:50px;font-weight:700;line-height:1.2;color:var(--du-stins)}
+.dm-clas .st h1{margin-top:34px;font-size:190px;overflow-wrap:anywhere}
+.dm-clas .st h1.lung{font-size:112px}
+.dm-clas .st :is(h1,.p,.f){text-wrap:balance}
+.dm-clas .st .p{margin-top:38px;font-size:56px;font-weight:700;line-height:1.24}
+.dm-clas .st .f{margin-top:40px;font-size:44px;font-weight:600;line-height:1.25;color:var(--du-stins)}
+.dm-clas ol{position:absolute;left:1010px;top:140px;width:800px;margin:0;padding:0;list-style:none;display:grid;gap:26px}
+.dm-clas li{position:relative;height:134px;border-radius:26px;background:rgba(255,255,255,.07);overflow:hidden;font-size:54px;font-weight:700}
+.dm-clas li i{position:absolute;inset:0;border-radius:26px;background:#4a3360;transform-origin:0 50%;animation:dmBara .9s cubic-bezier(.2,.8,.2,1) backwards}
+.dm-clas li.unu i{background:var(--a)}
+.dm-clas li span{position:absolute;left:34px;right:210px;top:0;bottom:0;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+.dm-clas li b{position:absolute;right:34px;top:0;bottom:0;display:flex;align-items:center;font-size:64px;font-weight:800;letter-spacing:-.03em}
+.dm-clas .nota{position:absolute;left:110px;right:110px;bottom:56px;font-size:42px;font-weight:600;color:var(--du-stins)}
+.dm-clas.putine{text-align:center}
+.dm-clas.putine .st{right:110px;top:236px;width:auto}
+.dm-clas.putine .st h1{font-size:200px}
+.dm-prog{width:900px;height:30px;margin:70px auto 0;border-radius:15px;background:rgba(255,255,255,.12);overflow:hidden}
+.dm-prog i{display:block;height:100%;border-radius:15px;background:#fff;transform-origin:0 50%;animation:dmBara .9s cubic-bezier(.2,.8,.2,1) backwards}
+.dm-gol{display:grid;place-items:center}
+.dm-gol h1{font-size:120px}
+
+/* ---------- duelul din sală, peste tot telefonul ---------- */
+.du-sala{position:fixed;z-index:95;inset:0;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top,0px)) 18px max(20px,env(safe-area-inset-bottom,0px));color:#fff;background:var(--du-fund);font-family:'Manrope',system-ui,sans-serif;text-align:center;-webkit-user-select:none;user-select:none;animation:duVine .22s ease-out}
+@keyframes duVine{from{opacity:0}}
+.du-sala *{box-sizing:border-box;margin:0}
+.du-sala .ds-x{position:absolute;z-index:3;right:10px;top:max(8px,env(safe-area-inset-top,0px));display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--du-stins)}
+.du-sala .ds-x svg{width:24px;height:24px}
+.du-sala .ds-timp{flex:none;height:4px;margin:8px 52px 0 0;border-radius:2px;background:#38254a;overflow:hidden}
+.du-sala .ds-timp i{display:block;height:100%;border-radius:2px;background:#fff;transform-origin:0 50%}
+.du-sala .ds-corp{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;max-width:520px;width:100%;margin:0 auto}
+.du-sala h2{font:800 30px/1.14 'Manrope',system-ui,sans-serif;letter-spacing:-.025em;text-transform:none;text-wrap:balance;overflow-wrap:anywhere}
+.du-sala p{margin-top:10px;font-size:18px;font-weight:500;line-height:1.4;color:var(--du-stins)}
+.du-sala .ds-intreb{margin-top:26px}
+.du-sala .ds-intreb h3{font:700 20px/1.25 'Manrope',system-ui,sans-serif;letter-spacing:-.01em;text-transform:none}
+.du-sala .ds-but{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.du-sala .ds-btn{display:block;width:100%;min-height:58px;padding:0 16px;border:0;border-radius:16px;font:700 18px/1.2 'Manrope',system-ui,sans-serif;color:#fff;background:#38254a}
+.du-sala .ds-btn.roz{background:var(--a)}
+.du-sala .ds-btn:active{transform:scale(.98)}
+.du-sala .ds-jos{display:grid;gap:10px;width:100%;max-width:520px;margin:0 auto}
+.du-sala .ds-unu{position:relative;flex:none;--d:min(58vw,32vh,260px);width:var(--d);height:var(--d);margin:0 auto 30px}
+.du-sala .ds-doua{position:relative;flex:1;min-height:0;max-height:132vw;margin:18px 0 0}
+.du-sala .ds-doua .du-a{left:0;top:0}
+.du-sala .ds-doua .du-b{left:calc(100% - var(--d));top:calc(100% - var(--d))}
+.du-sala .ds-doua .du-disc:active{transform:scale(.95)}
+.du-sala .ds-doua .du-disc{animation:duJoc .62s ease-in-out infinite alternate}
+.du-sala .ds-doua .du-b{animation-delay:-.62s}
+.du-sala .ds-rau{min-height:26px;font-size:16px;color:#ffb3c1}
+
+@media(prefers-reduced-motion:reduce){.du-disc,.du-disc *,.du-disc:before,.du-sala,.du-mare i,html.L .du-jos .du-doua{animation:none!important;transition:none!important}}
+
+/* coperta albumului pe disc, după alegere: rămâne marginea colorată a piesei */
+.du-cop{position:absolute;inset:7%;width:86%;height:86%;border-radius:50%;object-fit:cover;animation:duCop .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes duCop{from{opacity:0;transform:scale(.86) rotate(-14deg)}}
+@media (prefers-reduced-motion:reduce){.du-cop{animation:none}}
+.dm-clas .nota{display:flex;align-items:center;gap:28px}.dm-clas .nota img{width:132px;height:132px;border-radius:14px;object-fit:cover;flex:none}

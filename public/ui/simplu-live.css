@@ -1,0 +1,67 @@
+/* Haina simplă a telefonului din sală (/live), aceeași ca în public/nibiru/simplu.css. Se scoate ștergând legătura din live.html. */
+html.L{--fund:#150a1e;--plan:#24152f;--plan2:#38254a;--stins:#b9abc6;--roz:#e5108a;--linie:rgba(255,255,255,.1);--bg0:#150a1e;--muted:#b9abc6;--gold:#fff;--fd:'Manrope',system-ui,sans-serif;--fu:var(--fd);--fb:var(--fd)}
+html.L body{background:var(--fund)}
+html.L .cer{display:none}
+html.L :is(h1,h2){font-weight:800;letter-spacing:-.025em;text-transform:none;text-shadow:none;text-wrap:balance}
+html.L .stea{filter:none}
+html.L .btn{min-height:56px;border-radius:16px;font:700 18px/1.2 var(--fd);letter-spacing:0;text-transform:none;color:#fff;background:var(--roz);box-shadow:none;text-shadow:none}
+html.L .btn::before{display:none}
+html.L .btn:active{transform:scale(.98);box-shadow:none}
+html.L .btn.gold{color:#fff;background:var(--roz)}
+html.L .btn.ghost,html.L .butoane .ghost{background:var(--plan2)}
+html.L .card{background:var(--plan);border:0;border-radius:18px}
+html.L .leg{font-weight:600;text-decoration:none}
+html.L .orb{display:none}
+html.L .cine{padding-left:0}
+html.L .cine b{font-weight:700;font-size:16px}
+html.L .cine span{font-weight:500}
+html.L .pastila{padding:0;border:0;background:none;font-weight:800}
+html.L .cip{font:700 15px/1 var(--fd);letter-spacing:0;text-transform:none;color:#fff;background:var(--roz);box-shadow:none;border-radius:22px;padding:0 16px}
+html.L .marca{font-weight:700;font-size:18px;letter-spacing:0;text-indent:0;text-transform:none;color:#fff}
+html.L .erou .planeta{box-shadow:none;filter:none}
+html.L .varsta h1{font-size:29px}
+html.L .alege-varsta{gap:10px}
+html.L .alege-varsta .btn,html.L .alege-varsta .ghost{flex-direction:row;justify-content:space-between;min-height:62px;padding:0 20px;font-size:18px;letter-spacing:0;border-radius:16px;background:var(--plan);box-shadow:none}
+html.L .alege-varsta small{font-weight:500;color:var(--stins);opacity:1}
+html.L .radar::before{display:none}
+html.L .radar i{border-width:1px;border-color:rgba(255,255,255,.28)}
+html.L .nava,html.L .nava.mea{border:0;background:var(--plan)}
+html.L .nava.mea{background:var(--plan2)}
+html.L .nava b{font-weight:700;font-size:16px}
+html.L .timp .bara{height:4px;background:var(--plan2)}
+html.L .timp .bara i{background:#fff}
+html.L .timp b{font-weight:800;font-size:20px}
+html.L .joc h1{font-size:26px;line-height:1.18}
+html.L .joc h1.lung{font-size:22px}
+html.L .asculta{border:0;background:var(--plan2);color:#fff;font-weight:600}
+html.L .variante{gap:10px}
+html.L .v{padding:8px 18px;gap:14px;border:0;border-radius:16px;background:var(--plan);box-shadow:none;font-weight:600;font-size:18px}
+html.L .v:active{transform:scale(.985);background:var(--plan2)}
+html.L .v .lit{width:auto;min-width:18px;height:auto;font:600 16px/1 var(--fd);color:var(--stins);background:none;box-shadow:none}
+html.L .blocat .v.ales{color:#fff;background:var(--plan2);box-shadow:inset 0 0 0 2px #fff}
+html.L .v .gata{width:26px;height:26px;color:#fff}
+html.L .v.ales .lit{color:#fff}
+html.L .stare p{font-weight:700}
+html.L .grup{height:4px;background:var(--plan2)}
+html.L .grup i,html.L .grup.plin i{background:var(--roz)}
+html.L .nimic{padding:0;border:0;background:none;font-weight:500;font-size:16px;color:var(--stins)}
+html.L .pron .v{font:700 20px/1.2 var(--fd)}
+html.L .pron .s{font:700 20px/1 var(--fd);color:var(--stins)}
+html.L .pron .ales :is(.s,.stea){color:#fff}
+html.L .suma{font-weight:800;text-shadow:none;letter-spacing:-.03em}
+html.L .suma em,html.L .suma em.trei{transform:none;color:#fff;background:var(--plan2);border-radius:12px}
+html.L .desc{padding:0;border:0;border-radius:0;background:none}
+html.L .desc li{font-weight:500}
+html.L .desc li>b{font-weight:700;font-size:17px}
+html.L .clas p{font-weight:500;color:var(--stins)}
+html.L .butoane{gap:10px}
+html.L .butoane small{color:rgba(255,255,255,.8)}
+html.L .bon,html.L .bon.folosit{border:0;background:var(--plan)}
+html.L .bon .arata{font-weight:500;color:var(--stins)}
+html.L .bon .unde,html.L .bon .rest{font-weight:600}
+html.L .cod{font-weight:800;letter-spacing:.02em;font-size:clamp(28px,8.6vw,36px)}
+html.L .peste{background:var(--fund)}
+html.L .ater .x3{font-weight:800;text-shadow:none}
+html.L .ater .castig span{background:var(--plan);font-weight:700}
+html.L .bon .cap>:first-child{padding:0;font:600 15px/1.2 var(--fd);letter-spacing:0;text-transform:none;color:var(--stins);background:none;box-shadow:none}
+html.L .qr .inel .p,html.L .qr.scurt .inel .p{stroke:var(--roz)}

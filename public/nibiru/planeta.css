@@ -1,0 +1,254 @@
+/* „Planeta ta”: testul, dezvăluirea, prietenii prin cod, zodiacul. Se sprijină pe simplu.css; planetele sunt singurul lucru colorat. */
+html.L .screen[data-screen=planeta]{overflow-x:clip}
+html.L #v-planeta{gap:22px}
+html.L .pl-g{position:relative;display:block;flex:none;aspect-ratio:1}
+html.L .pl-g :is(img,canvas){display:block;position:absolute;inset:0;width:100%;height:100%;-webkit-user-drag:none;user-select:none}
+html.L .pl-g.vie img{visibility:hidden}
+html.L .pl-mare{font:800 34px/1.1 var(--fb);letter-spacing:-.03em;text-wrap:balance}
+html.L .pl-link{min-height:44px;padding:0 12px;font:600 15px/1.2 var(--fb);color:var(--stins)}
+html.L .pl-tr{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+html.L .pl-tr.st{justify-content:flex-start}
+html.L .pl-tr span{padding:8px 13px;border-radius:99px;background:rgba(255,255,255,.1);font-size:15px;font-weight:600;line-height:1.2}
+html.L .pl-h2{margin-bottom:12px;font-size:20px}
+html.L .pl-ric{width:48px;height:48px}
+html.L .rand .pl-ric.r-ic{background:none}
+html.L .pl-ric :is(img,canvas){inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px)}
+html.L .pl-acasa .pl-ric{width:44px;height:44px;margin-right:2px}
+
+/* ---------- prima pagină ---------- */
+html.L #v-planeta[data-z=inceput]{gap:0}
+html.L .pl-cer{position:relative;height:clamp(250px,47vh,420px);margin:-30px calc(-1*var(--gutterR)) 0 calc(-1*var(--gutter));overflow:hidden;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
+html.L .pl-cer:before{content:"";position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 12% 34%,#fff,transparent 60%),radial-gradient(1px 1px at 44% 8%,#fff,transparent 60%),radial-gradient(1px 1px at 36% 30%,#fff,transparent 60%),radial-gradient(1.5px 1.5px at 64% 88%,#fff,transparent 60%),radial-gradient(1px 1px at 92% 70%,#fff,transparent 60%),radial-gradient(1.5px 1.5px at 4% 12%,#fff,transparent 60%),radial-gradient(1px 1px at 70% 4%,#fff,transparent 60%);opacity:.7}
+html.L .pl-cer i{position:absolute;display:block;animation:plPluteste calc(7s + var(--i)*1.3s) ease-in-out calc(var(--i)*-2.1s) infinite alternate}
+@keyframes plPluteste{from{transform:translate3d(0,-7px,0) rotate(-2deg)}to{transform:translate3d(6px,9px,0) rotate(3deg)}}
+html.L .pl-jos{position:relative;display:grid;gap:12px;margin-top:6px}
+html.L .pl-jos .pl-mare{font-size:40px}
+html.L .pl-jos p:not(.ac-nota){font-size:17px;line-height:1.45;color:var(--stins)}
+html.L .pl-jos .btn{margin-top:10px}
+html.L .pl-jos .ac-nota{text-align:center}
+
+/* ---------- pe tot ecranul: testul și dezvăluirea ---------- */
+html.L .pl-plin :is(.topbar,.tabbar,.fara,.host){display:none!important}
+html.L .pl-plin .view{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+html.L .pl-t{position:relative;z-index:1;display:grid;grid-template-rows:auto 1fr auto;min-height:calc(100dvh - 28px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+html.L .pl-t header{display:flex;align-items:center;gap:10px;height:48px}
+html.L .pl-t .iconbtn{flex:none;width:44px;height:44px;margin-left:-12px;border:0;background:none;box-shadow:none}
+html.L .pl-t .iconbtn .ic{width:24px;height:24px}
+html.L .pl-bara{flex:1;height:6px;border-radius:3px;background:var(--plan2);overflow:hidden}
+html.L .pl-bara i{display:block;height:100%;border-radius:3px;background:#fff;transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+html.L .pl-nr{min-width:58px;text-align:right;font-size:15px;font-weight:600;color:var(--stins);font-variant-numeric:tabular-nums}
+html.L .pl-q{padding-top:clamp(14px,4.4vh,40px)}
+html.L .pl-q h1{font:800 clamp(25px,7.2vw,31px)/1.18 var(--fb);letter-spacing:-.028em;text-wrap:balance;min-height:2.36em;display:flex;align-items:flex-end;animation:plIntra .38s cubic-bezier(.16,1,.3,1) backwards}
+html.L .pl-mic2{margin-top:6px;font-size:16px;color:var(--stins)}
+html.L .pl-r{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+html.L .pl-r button{display:flex;align-items:flex-end;min-height:clamp(104px,16.5vh,140px);padding:16px;border-radius:20px;background:rgba(64,42,84,.86);color:#fff;font:700 17px/1.28 var(--fb);letter-spacing:-.01em;text-align:left;text-wrap:pretty;transition:background .16s,color .16s,transform .16s,opacity .25s;animation:plIntra .42s cubic-bezier(.16,1,.3,1) calc(50ms + var(--i,0)*45ms) backwards}
+html.L .pl-r.muz button{min-height:clamp(84px,12vh,104px)}
+html.L .pl-r button:active{transform:scale(.97)}
+html.L .pl-r button.da{background:#fff;color:var(--fund)}
+html.L .pl-r.ales button:not(.da){opacity:.35}
+html.L .pl-r.ales button.da{transform:scale(1.03)}
+@keyframes plIntra{from{opacity:0;transform:translate3d(0,18px,0)}}
+html.L .pl-sari{justify-self:center;min-height:48px;padding:0 24px;font:600 16px/1 var(--fb);color:#fff}
+/* planeta necunoscută crește la orizont cu fiecare răspuns */
+html.L .pl-zare{position:fixed;z-index:0;inset:0;overflow:hidden;pointer-events:none}
+html.L .pl-zare:before{content:"";position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 12% 74%,#fff,transparent 60%),radial-gradient(1px 1px at 44% 70%,#fff,transparent 60%),radial-gradient(1px 1px at 86% 66%,#fff,transparent 60%),radial-gradient(1.5px 1.5px at 74% 79%,#fff,transparent 60%),radial-gradient(1px 1px at 30% 82%,#fff,transparent 60%);opacity:calc(.25 + var(--p)*.6)}
+html.L .pl-zare i{position:absolute;left:50%;top:100%;width:max(150vw,900px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 0,#2b1140,#0c0512 42%);box-shadow:0 -1px 0 1px rgba(255,190,235,.75),0 -8px 50px 4px rgba(229,16,138,.5),0 -30px 150px 20px rgba(160,60,255,.42);transform:translate(-50%,calc(var(--p)*-24vh)) scale(calc(.72 + var(--p)*.28));transform-origin:50% 0;opacity:calc(.45 + var(--p)*.55);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s}
+
+/* ---------- dezvăluirea ---------- */
+html.L .pl-dez{position:fixed;inset:0;display:grid;grid-template:1fr auto auto/minmax(0,1fr);justify-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));overflow:hidden auto;text-align:center;--t:1.35s}
+html.L .pl-dez.fe{--t:.12s}
+html.L .pl-lumina{position:absolute;inset:0;background:radial-gradient(75% 52% at 50% 33%,color-mix(in srgb,var(--a) 62%,transparent),transparent),radial-gradient(120% 60% at 50% 110%,color-mix(in srgb,var(--a) 26%,transparent),transparent);animation:plLumina 1.5s ease-out var(--t) backwards}
+@keyframes plLumina{0%{opacity:0}18%{opacity:1;filter:brightness(2.4)}100%{opacity:1;filter:none}}
+html.L .pl-stele{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+html.L .pl-scena{position:relative;isolation:isolate;display:grid;place-items:center;width:min(112vw,52vh,520px);aspect-ratio:1;justify-self:center}
+html.L .pl-scena .mare{position:relative;z-index:1;width:100%}
+html.L .pl-dez .pl-scena{align-self:center;margin:0 -20px}
+html.L .pl-dez .mare{animation:plRasare 1.5s cubic-bezier(.17,1.25,.32,1) var(--t) backwards}
+@keyframes plRasare{0%{opacity:0;transform:scale(.02) rotate(-70deg);filter:brightness(6)}14%{opacity:1;filter:brightness(4)}60%{filter:brightness(1.25)}100%{transform:none;filter:none}}
+html.L .pl-dez.fe .mare{animation:plVine 1.2s cubic-bezier(.16,1.1,.3,1) var(--t) backwards,plBate .5s ease-in-out 1.5s 4 alternate}
+@keyframes plVine{0%{opacity:0;transform:translateX(110vw) scale(.5) rotate(120deg)}30%{opacity:1}100%{transform:none}}
+@keyframes plBate{to{transform:scale(1.035)}}
+html.L .pl-dez:not(.fe) .pl-scena:before{content:"";position:absolute;width:30%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#fff 8%,color-mix(in srgb,var(--a) 70%,transparent) 30%,transparent);opacity:0;animation:plPunctul 1.5s cubic-bezier(.7,0,.9,.5)}
+@keyframes plPunctul{0%{opacity:0;transform:scale(.05)}85%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
+html.L .pl-unda{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;border:3px solid color-mix(in srgb,var(--a) 55%,#fff);opacity:0;animation:plUnda 1.3s cubic-bezier(.1,.7,.3,1) calc(var(--t) + .05s)}
+html.L .pl-unda.b{animation-delay:calc(var(--t) + .22s);border-width:1.5px}
+@keyframes plUnda{0%{opacity:.95;transform:scale(.05)}100%{opacity:0;transform:scale(3.4)}}
+html.L .pl-spus{position:relative;display:grid;justify-items:center;gap:10px;width:min(100%,520px);margin-top:-12px}
+html.L .pl-spus small{font-size:18px;font-weight:700;color:#fff;opacity:.85;animation:plIntra .5s ease-out calc(var(--t) + .75s) backwards}
+html.L .pl-spus h1{font:800 clamp(56px,18vw,84px)/.95 var(--fb);letter-spacing:-.055em;white-space:nowrap}
+html.L .pl-spus h1 b{display:inline-block;animation:plLitera .62s cubic-bezier(.16,1.3,.3,1) calc(var(--t) + .85s + var(--i)*55ms) backwards}
+@keyframes plLitera{from{opacity:0;transform:translateY(.55em) scale(.7) rotate(8deg)}}
+html.L .pl-ora{font-size:17px;font-weight:700}
+html.L .pl-fraza{max-width:22em;font-size:19px;font-weight:600;line-height:1.35;text-wrap:balance}
+html.L .pl-spus :is(.pl-fraza,.pl-ora){animation:plIntra .55s ease-out calc(var(--t) + 1.45s) backwards}
+html.L .pl-spus .pl-tr{margin-top:6px}
+html.L .pl-spus .pl-tr span{animation:plIntra .5s cubic-bezier(.16,1,.3,1) calc(var(--t) + 1.8s + var(--i)*90ms) backwards}
+html.L .pl-dez .pl-mai{position:relative;width:min(100%,520px);margin-top:clamp(18px,4vh,34px);animation:plIntra .5s ease-out calc(var(--t) + 2.3s) backwards}
+
+/* ---------- interesele ---------- */
+html.L .pl-int{display:flex;flex-direction:column;gap:12px;min-height:calc(100dvh - 28px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding-top:clamp(28px,8vh,72px)}
+html.L .pl-int>p{font-size:17px;line-height:1.4;color:var(--stins)}
+html.L .pl-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+html.L .pl-chips button{min-height:50px;padding:0 18px;border-radius:25px;background:var(--plan2);font:700 17px/1.2 var(--fb);color:#fff;transition:background .15s,color .15s,transform .15s}
+html.L .pl-chips button:active{transform:scale(.95)}
+html.L .pl-chips button.da{background:#fff;color:var(--fund)}
+html.L .pl-fund{margin-top:auto;padding-top:24px}
+
+/* ---------- planeta ta ---------- */
+html.L .pl-eu{position:relative;display:grid;justify-items:center;gap:12px;text-align:center}
+html.L .pl-fete{width:min(100%,280px);z-index:2}
+html.L .pl-eu .pl-scena{pointer-events:none;width:min(100vw,35vh,400px);width:min(100vw,35svh,400px);margin:-22px calc(-1*var(--gutterR)) -34px calc(-1*var(--gutter))}
+html.L .pl-aura{position:absolute;z-index:-1;inset:-12%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--a) 42%,transparent),transparent)}
+html.L .pl-luna{position:absolute!important;left:50%;top:50%;width:19%;margin:-9.5% 0 0 -9.5%;transform:translate(215%,-95%)}
+html.L .pl-eu h2{display:flex;align-items:baseline;gap:12px;font:800 48px/1 var(--fb);letter-spacing:-.045em}
+html.L .pl-eu h2 span{font-size:24px;letter-spacing:-.02em;font-weight:700;color:var(--stins);font-variant-numeric:tabular-nums}
+html.L .pl-eu .btn-lg{margin-top:10px}
+html.L .pl-eu .btn-lg+.btn-lg{margin-top:-2px}
+html.L .pl-zi{display:grid;gap:8px;padding:18px;border-radius:22px;background:var(--plan)}
+html.L .pl-zi small{font-size:15px;color:var(--stins)}
+html.L .pl-zi h2{font-size:21px;line-height:1.2}
+html.L .pl-zi .pl-r{margin-top:8px;gap:8px}
+html.L .pl-zi .pl-r button{min-height:60px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--plan2);font-size:16px;animation:none}
+html.L .pl-zi .pl-link{justify-self:center;margin-bottom:-10px}
+html.L .pl-ok{display:flex;gap:10px;font-size:16px;line-height:1.4}
+html.L .pl-ok .ic{flex:none;width:20px;height:20px;margin-top:1px;color:#3ddc84}
+html.L .pl-liste{display:grid}
+html.L .pl-liste .rand+.rand{border-top:1px solid var(--linie)}
+html.L .pl-liste .rand{min-height:72px}
+html.L .pl-subsol{display:flex;flex-wrap:wrap;justify-content:center;gap:0 8px}
+
+/* ---------- cardul de trimis, cererea ---------- */
+html.L :is(.pl-card,.pl-cerere,.pl-alege){display:grid;gap:14px}
+html.L .pl-card .ac-nota{text-align:center}
+html.L .pl-prev{width:min(100%,290px,34vh);aspect-ratio:9/16;margin:0 auto;border-radius:20px;overflow:hidden;background:var(--plan2)}
+html.L .pl-prev img{display:block;width:100%;height:100%}
+html.L .pl-cerere{text-align:center}
+html.L .pl-cerere h3{padding:0 8px;text-wrap:balance}
+html.L .pl-cerere p{font-size:16px;line-height:1.45;color:var(--stins)}
+html.L .pl-cerere .btn+.btn{margin-top:-4px}
+html.L .pl-doi{display:flex;justify-content:center;margin:0 auto}
+html.L .pl-doi .pl-g{width:132px}
+html.L .pl-doi>*+*{margin-left:-26px}
+html.L .pl-doi.mari{width:100%}
+html.L .pl-doi.mari .pl-g{width:min(52vw,230px)}
+html.L .pl-doi.mari>*+*{margin-left:-34px}
+html.L .pl-doi.asteapta .pl-g{animation:plPluteste 1.8s ease-in-out infinite alternate}
+html.L .pl-doi.asteapta .pl-g+.pl-g{animation-delay:-1.8s}
+
+/* ---------- pagini cu un singur lucru de făcut ---------- */
+html.L :is(.pl-form,.pl-potr,.pl-cerere,.pl-eu){grid-template-columns:minmax(0,1fr)}
+html.L .pl-form{display:grid;justify-items:center;gap:14px;text-align:center}
+html.L .pl-form>p{max-width:24em;font-size:17px;line-height:1.45;color:var(--stins)}
+html.L .pl-form .btn-lg{margin-top:12px}
+html.L .pl-form .pl-camp{width:100%;text-align:left}
+html.L .pl-stinsa{display:block;width:200px;aspect-ratio:1;margin:8px 0;border-radius:50%;transform:scale(.72);background:radial-gradient(circle at 34% 28%,#3a2450,#160a20 60%);box-shadow:inset 6px 8px 24px -8px rgba(255,190,235,.5),0 0 60px -6px rgba(160,60,255,.45)}
+html.L .pl-plin .pl-form{min-height:calc(100dvh - 60px);align-content:center}
+html.L .pl-puncte{display:flex;gap:8px;margin:10px 0}
+html.L .pl-puncte i{width:10px;height:10px;border-radius:50%;background:#fff;animation:plPunct 1.1s ease-in-out infinite alternate}
+html.L .pl-puncte i:nth-child(2){animation-delay:.25s}
+html.L .pl-puncte i:nth-child(3){animation-delay:.5s}
+@keyframes plPunct{from{opacity:.2;transform:scale(.7)}}
+
+/* ---------- codul ---------- */
+html.L .pl-bilet{display:grid;justify-items:center;padding:20px 20px 18px;border-radius:26px;background:#fff;color:#150a1e;text-align:center}
+html.L .pl-bilet>p{font-size:18px;font-weight:800;letter-spacing:-.01em}
+html.L .pl-qr{display:grid;place-content:center;justify-items:center;gap:14px;width:min(100%,264px,38vh);aspect-ratio:1;margin:12px 0 10px}
+html.L .pl-qr :is(svg,img){display:block;width:min(264px,38vh,66vw);height:auto}
+html.L .pl-qr.gol{border-radius:18px;background:#efe9f3;font-weight:600}
+html.L .pl-qr.gol span{max-width:15em;font-size:16px;line-height:1.35}
+html.L .pl-cod{font:800 44px/1.1 var(--fb);letter-spacing:.03em;font-variant-numeric:tabular-nums}
+html.L .pl-cod.gol{color:#cfc3d8}
+html.L .pl-bilet small{margin-top:6px;font-size:15px;font-weight:500;color:#5f4f6c;font-variant-numeric:tabular-nums}
+html.L .pl-nota{font-size:15px;line-height:1.45;color:var(--stins)}
+html.L .pl-camp{display:grid;gap:10px}
+html.L .pl-camp label{font-size:17px;font-weight:700}
+html.L .pl-camp div{display:flex;gap:10px}
+html.L .pl-camp input{flex:1;min-width:0;padding:0 16px;color:#fff;font-size:19px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:0;outline:0}
+html.L .pl-camp input::placeholder{color:#77658a;letter-spacing:.06em}
+html.L #plEx{display:grid;gap:22px}
+html.L #plEx:empty{display:none}
+html.L .pl-ex{display:grid}
+html.L .pl-ex h2{font-size:20px}
+html.L .pl-ex>p{margin:6px 0 8px;font-size:15px;line-height:1.4;color:var(--stins)}
+html.L .pl-om{min-height:72px}
+html.L .pl-om+.pl-om,html.L .pl-duel+.pl-duel,html.L .pl-lacat{border-top:1px solid var(--linie)}
+html.L .pl-om strong{flex:none;font-size:22px;font-weight:800;letter-spacing:-.03em}
+html.L .pl-lacat{min-height:72px;color:var(--stins)}
+
+/* ---------- cât vă potriviți ---------- */
+html.L .pl-potr{position:relative;display:grid;justify-items:center;gap:10px;margin-top:-44px;text-align:center}
+html.L .pl-potr:before{content:"";position:absolute;z-index:-1;inset:-60px calc(-1*var(--gutterR)) 10% calc(-1*var(--gutter));background:radial-gradient(48% 44% at 22% 38%,color-mix(in srgb,var(--b) 46%,transparent),transparent),radial-gradient(48% 44% at 78% 38%,color-mix(in srgb,var(--a) 46%,transparent),transparent)}
+html.L .pl-nume{display:grid;justify-items:center;position:relative}
+html.L .pl-nume small{margin-top:-18px;font-size:16px;font-weight:700;color:#fff}
+html.L .pl-proc{margin-top:2px;font:800 104px/.95 var(--fb);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+html.L .pl-proc sup{margin-left:.1em;font-size:.42em;letter-spacing:0;vertical-align:.86em}
+html.L .pl-potr h2{font-size:22px;line-height:1.2}
+html.L .pl-expl{max-width:24em;font-size:16px;line-height:1.45;color:var(--stins);text-wrap:pretty}
+html.L .pl-potr .btn-lg{margin-top:10px}
+html.L .pl-bare{display:grid;gap:15px}
+html.L .pl-b{display:grid;grid-template-columns:1fr auto;gap:8px 12px;font-size:16px;font-weight:700}
+html.L .pl-b b{font-weight:600;color:var(--stins);font-variant-numeric:tabular-nums}
+html.L .pl-b i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--plan2);overflow:hidden}
+html.L .pl-b u{display:block;height:100%;border-radius:4px;background:#fff;transform:scaleX(var(--l));transform-origin:left}
+html.L .pl-potr.nou .pl-nume{animation:plDinSt 1.5s cubic-bezier(.16,1,.3,1) backwards}
+html.L .pl-potr.nou .pl-nume+.pl-nume{animation-name:plDinDr}
+@keyframes plDinSt{from{opacity:0;transform:translateX(-70vw) rotate(-50deg) scale(.6)}}
+@keyframes plDinDr{from{opacity:0;transform:translateX(70vw) rotate(50deg) scale(.6)}}
+html.L .pl-potr.nou .pl-proc{animation:plRasarit .7s cubic-bezier(.16,1.3,.3,1) .65s backwards}
+@keyframes plRasarit{from{opacity:0;transform:scale(.4)}}
+html.L .pl-potr.nou :is(h2,.pl-expl,.btn){animation:plIntra .5s ease-out 2.1s backwards}
+html.L .pl-potr.nou~.pl-bare u{animation:plCreste .9s cubic-bezier(.2,.8,.2,1) 2.1s backwards}
+@keyframes plCreste{from{transform:scaleX(0)}}
+html.L .pl-duel .r-ic{overflow:hidden}
+html.L .pl-duel .r-ic img{width:100%;height:100%;object-fit:cover}
+html.L .pl-alege>p{margin-top:-6px;font-size:16px;color:var(--stins)}
+html.L .pl-alege>div{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px}
+html.L .pl-alege button{display:grid;align-content:start;gap:7px;text-align:left;font:600 14px/1.25 var(--fb)}
+html.L .pl-alege button b{font-weight:600;overflow-wrap:anywhere}
+html.L .pl-alege img{width:100%;aspect-ratio:1;border-radius:14px;object-fit:cover;background:var(--plan2)}
+
+/* ---------- zodiacul: altă lume, bleumarin cu linii aurii ---------- */
+html.L body.pl-noapte:not([data-mode=play]){--fund:#0b1530;--plan:#132145;--plan2:#1b2c58;--stins:#b3b89f}
+html.L .pl-zod{display:grid;gap:20px;color:#f2e6bf}
+html.L .pl-zod h1,html.L .pl-zod h2{color:#f2e6bf}
+html.L .pl-zod svg:not(.ic){display:block;fill:#f2e6bf;stroke:none}
+html.L .pl-zod svg:not(.ic) path{fill:none;stroke:#c9a94f;stroke-width:1.5;stroke-linejoin:round}
+html.L .pl-sub{margin-top:-8px;font-size:17px;color:var(--stins)}
+html.L .pl-semne{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+html.L .pl-semne button{display:grid;justify-items:center;align-content:start;gap:6px;padding:14px 6px 12px;border-radius:18px;background:var(--plan);color:#f2e6bf;font:600 15px/1.2 var(--fb);text-align:center}
+html.L .pl-semne button svg{width:58px;height:58px}
+html.L .pl-semne small{font-size:12.5px;line-height:1.3;font-weight:500;color:var(--stins);text-wrap:balance}
+html.L .pl-semne.mic{grid-template-columns:repeat(4,1fr);gap:8px}
+html.L .pl-semne.mic button{padding:10px 2px;font-size:13px;border-radius:14px}
+html.L .pl-semne.mic button svg{width:38px;height:38px}
+html.L .pl-semne button.da{background:#f2e6bf;color:#0b1530}
+html.L .pl-semne button.da svg{fill:#0b1530}
+html.L .pl-semne button.da path{stroke:#7a6426}
+html.L .pl-semn{display:grid;justify-items:center;gap:10px;text-align:center}
+html.L .pl-semn .mare{width:min(64vw,250px);margin:-6px 0 4px}
+html.L .pl-semn .mare path{stroke-width:.7;stroke-dasharray:400;animation:plTrage 2.4s ease-out backwards}
+@keyframes plTrage{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
+html.L .pl-semn .mare circle{transform-box:fill-box;transform-origin:center;transform:scale(.72)}
+html.L .pl-semn h2{font-size:32px}
+html.L .pl-gand{max-width:19em;font-size:21px;font-weight:600;line-height:1.38;text-wrap:balance}
+html.L .pl-semn small{font-size:15px;color:var(--stins)}
+html.L .pl-cuplu{display:grid;gap:14px}
+html.L .pl-cuplu h2{font-size:20px}
+html.L .pl-gluma{display:grid;gap:6px;padding:18px;border-radius:18px;background:var(--plan)}
+html.L .pl-gluma b{font-size:15px;font-weight:600;color:var(--stins)}
+html.L .pl-gluma p{font-size:19px;font-weight:700;line-height:1.35}
+html.L .pl-gluma small{font-size:15px;line-height:1.4;color:var(--stins)}
+html.L .pl-dist{font-size:14px;text-align:center;color:var(--stins)}
+
+/* ---------- planeta în jurul pozei ---------- */
+html.L .me.cu-pl{position:relative;gap:14px;padding-left:4px}
+html.L .me.cu-pl .me-av{width:26px;height:26px;margin:5px;position:relative}
+html.L .me-pl{position:absolute;left:-9px;top:50%;width:62px;height:62px;margin-top:-31px;pointer-events:none}
+html.L .phero.cu-pl{position:relative;gap:30px;padding:14px 0 10px 14px}
+html.L .phero.cu-pl .ph-av{position:relative;width:62px;height:62px;margin:5px}
+html.L .ph-pl{position:absolute;left:-23px;top:50%;width:146px;height:146px;margin-top:-73px;pointer-events:none}
+html.L .pl-prof{margin:-6px 0}
+
+@media(min-width:700px){html.L .pl-r button{min-height:124px}html.L .pl-q h1{font-size:34px}html.L .pl-scena{width:min(52vh,460px)}html.L .pl-dez .pl-scena{width:min(56vh,560px)}}
+@media(max-height:700px){html.L .pl-spus h1{font-size:54px}html.L .pl-q h1{min-height:0}html.L .pl-r{margin-top:16px}}
+@media(prefers-reduced-motion:reduce){html.L #v-planeta *{animation:none!important;transition:none!important}html.L .pl-unda{display:none}}

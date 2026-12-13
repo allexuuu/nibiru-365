@@ -1,0 +1,77 @@
+/* Grila de pe Acasă și ecranul „Prieteni”: limbajul de pe nibiru.net, adică poze mari rotunjite cu numele alb jos și carduri roz și bleu cu scris negru */
+html.L{--np-roz:#ffa0d1;--np-bleu:#a9e0ff;--np-scris:#17091f}
+html.L .ac-module{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:108px;gap:10px;padding:0;border-radius:0;background:none}
+html.L .ac-module .gr{position:relative;isolation:isolate;display:block;grid-column:span 3;overflow:hidden;border-radius:22px;background:#2b1340;text-align:left;transition:transform .16s}
+html.L .ac-module .gr:active,html.L .ac-module>.gr-pr:active{transform:scale(.975)}
+html.L .ac-module .gr img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover}
+html.L .ac-module .gr:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(transparent 34%,rgba(18,6,28,.82))}
+html.L .ac-module .gr b{position:absolute;left:14px;right:10px;bottom:12px;font:700 18px/1.1 var(--fb);letter-spacing:-.02em;color:#fff}
+html.L .ac-module .gr.mic{grid-column:span 2}
+html.L .ac-module .gr.mic b{left:12px;right:6px;bottom:11px;font-size:15px;letter-spacing:-.01em}
+html.L .ac-module .gr.inalt{grid-row:span 2}
+html.L .ac-module .gr.inalt b{font-size:24px;font-weight:800;left:16px;bottom:15px}
+html.L .ac-module .gr-orbita{background:radial-gradient(circle at 78% 30%,#5b2178,#1c0b2c 72%)}
+html.L .ac-module .gr-orbita img{inset:-14px -22px auto auto;width:132px;height:132px;object-fit:contain}
+html.L .ac-module .gr-clan{background:linear-gradient(#6b2a8c,#2b1040)}
+html.L .ac-module .gr-clan img{inset:8px auto auto 50%;width:74px;height:auto;margin-left:-37px;object-fit:contain}
+html.L .ac-module .gr-clan img:nth-of-type(1){transform:translateX(-31px) scale(.82);filter:brightness(.72)}
+html.L .ac-module .gr-clan img:nth-of-type(2){transform:translateX(31px) scale(.82);filter:brightness(.72)}
+html.L .ac-module .gr-abonament img{object-position:60% 72%}
+html.L .ac-module .gr-experiente img{object-position:68% 40%}
+
+/* cardul „Prieteni” de pe Acasă */
+html.L .ac-module>.gr-pr{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:0 16px 0 18px;border-radius:22px;overflow:hidden;background:var(--np-roz);color:var(--np-scris);text-align:left;transition:transform .16s}
+html.L .gr-pr .pri-t{display:grid;gap:4px;flex:1;width:auto;height:auto;place-items:start;background:none;border-radius:0;min-width:0}
+html.L .gr-pr .pri-t b{font:800 25px/1 var(--fb);letter-spacing:-.03em}
+html.L .gr-pr .pri-t small{font-size:15px;font-weight:500;line-height:1.25;color:#4a1f3c}
+html.L .pri-fete{display:flex;flex:none;width:auto;height:auto;background:none;border-radius:0}
+html.L .pri-fete>*{flex:none;width:52px;height:52px;margin-left:-16px;border-radius:50%;overflow:hidden;background:#2b1340;box-shadow:0 0 0 3px var(--np-roz)}
+html.L .pri-fete>:first-child{margin-left:0}
+html.L .pri-fete img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+html.L .pri-sag{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
+
+/* ecranul cu cele două module */
+html.L #v-prieteni{display:grid;gap:14px;align-content:start}
+html.L #v-prieteni .ac-cap{margin-bottom:2px}
+html.L .pri-mod{position:relative;display:grid;grid-template-rows:1fr auto;gap:14px;min-height:clamp(252px,35.500vh,330px);padding:20px;border-radius:28px;overflow:hidden;background:var(--np-bleu);color:var(--np-scris);cursor:pointer}
+html.L .pri-mod.roz{background:var(--np-roz)}
+html.L .pri-mod h2{margin:0;font:800 29px/1.02 var(--fb);letter-spacing:-.035em;color:inherit}
+html.L .pri-mod p{margin:7px 0 0;max-width:27ch;font-size:16px;font-weight:500;line-height:1.3;color:rgba(23,9,31,.76)}
+html.L .pri-jos{display:flex;flex-wrap:wrap;gap:8px}
+html.L .pri-b{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:24px;font:700 16px/1 var(--fb);background:var(--np-scris);color:#fff;transition:transform .16s}
+html.L .pri-b:active{transform:scale(.97)}
+html.L .pri-b.gol{background:none;color:var(--np-scris);box-shadow:inset 0 0 0 1.500px rgba(23,9,31,.55)}
+html.L .pri-b:focus-visible,html.L .gr:focus-visible,html.L .gr-pr:focus-visible{outline:3px solid #fff;outline-offset:3px}
+html.L .pri-sus{display:grid;align-content:space-between;gap:12px}
+html.L .pri-plan{display:flex;gap:14px;align-items:flex-start}
+html.L .pri-plan>span{display:grid;justify-items:center;gap:6px;width:64px;min-width:0;font-size:14px;font-weight:600;line-height:1.1}
+html.L .pri-plan .pl-g{width:60px;height:60px}
+html.L .pri-plan .pl-g img{width:100%;height:100%;transform:scale(1.28)}
+html.L .pri-plan i{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;border:2px dashed rgba(23,9,31,.42);font:500 26px/1 var(--fb);color:rgba(23,9,31,.6)}
+html.L .pri-plan small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+html.L .pri-teanc{position:relative;height:144px}
+html.L .pri-teanc img{position:absolute;left:0;top:0;width:98px;height:126px;border-radius:16px;object-fit:cover;object-position:50% 20%;box-shadow:0 0 0 3px #fff,0 10px 22px rgba(60,10,45,.28)}
+html.L .pri-teanc img:nth-child(1){transform:translate(6px,6px) rotate(-7deg)}
+html.L .pri-teanc img:nth-child(2){transform:translate(92px,0) rotate(2deg)}
+html.L .pri-teanc img:nth-child(3){transform:translate(178px,8px) rotate(8deg)}
+html.L .pri-echipaj{position:relative;height:132px}
+html.L .pri-echipaj img{position:absolute;left:0;top:0;height:132px;width:auto}
+html.L .pri-echipaj img:nth-child(2){left:64px}html.L .pri-echipaj img:nth-child(3){left:128px}
+html.L #v-prieteni .ac-nota{margin:0 4px}
+@media (max-width:370px){html.L .pri-fete>:nth-child(3){display:none}html.L .pri-mod{padding:18px}}
+@media (min-width:900px){html.L .ac-module{grid-auto-rows:140px}}
+
+/* Stardust: cardul bleu, separat de Nibiru Coin */
+html.L .ac-star{display:flex;align-items:center;gap:14px;width:100%;min-height:84px;padding:14px 14px 14px 18px;border-radius:22px;background:var(--np-bleu);color:var(--np-scris);text-align:left;transition:transform .16s}
+html.L .ac-star:active{transform:scale(.98)}
+html.L .ac-star:focus-visible{outline:3px solid #fff;outline-offset:3px}
+html.L .st-i{flex:none;width:38px;height:38px}
+html.L .st-i svg{width:100%;height:100%;fill:#17091f;display:block}
+html.L .st-t{display:grid;gap:4px;flex:1;min-width:0}
+html.L .st-t b{font:800 23px/1.05 var(--fb);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+html.L .st-t small{font-size:14.500px;font-weight:500;line-height:1.3;color:rgba(23,9,31,.78)}
+html.L .ac-star>.ic{flex:none;width:22px;height:22px;color:inherit}
+html.L .st-joc{width:100%;margin-top:12px}
+html.L #v-castiga .ac-sec>.ac-nota{margin-top:10px}
+html.L #v-games>.ac-star{margin:14px 0 18px}
+html.L #v-castiga .ac-sec>h2+.ac-star{margin-top:12px}

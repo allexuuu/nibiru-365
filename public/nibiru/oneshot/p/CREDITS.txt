@@ -1,0 +1,63 @@
+Models in this folder. All were changed: scaled, simplified, re-textured or re-baked for the game; brand badges removed, number plates are fictional.
+Licences: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ - CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ - CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+
+ac: exterior_aircon_unit - Poly Haven - https://polyhaven.com - CC0
+antenna: "Antenna tv" by 1-3D.com - https://sketchfab.com/3d-models/f81bb451b3024110aeaaecbdd8aca814 - CC-BY-SA-4.0
+barrel: barrel_03 - Poly Haven - https://polyhaven.com - CC0
+barrier: "Simple Metal Fence" by Blender3D - https://sketchfab.com/3d-models/9450c03e6c074982b9f86cd73866b461 - CC-BY-4.0
+bench: "Old Soviet Bench Rework" by MrUnity - https://sketchfab.com/3d-models/ec973b24addb4e738486f4d3fb6d2eb8 - CC-BY-4.0
+bike: "Old red bicycle" by patrakeevasveta - https://sketchfab.com/3d-models/577376dfd2f142359dbac143a49a2489 - CC-BY-4.0
+bin: "Garbage Bin" by Glen Ortiz - https://sketchfab.com/3d-models/fba6b5a8afdd4eb0a43be29aabceb3d6 - CC-BY-4.0
+boom: "Rusty barrier (low poly)" by Mikhail Antonov - https://sketchfab.com/3d-models/5cbeaa12bfa449049bccac85b876df38 - CC-BY-4.0
+booth: "Transformer Booth | LowPoly" by S Λ N D R I K - https://sketchfab.com/3d-models/9d9a74a55f384b6cb80f7453e951f6c8 - CC-BY-4.0
+bus: "Generic Town Bus" by own.guest - https://sketchfab.com/3d-models/14fe03d792914d51b6c6250b393c44fd - CC-BY-4.0
+bush: searsia_lucida - Poly Haven - https://polyhaven.com - CC0
+cabinet: "Electrical box - FREE" by Mathieu Godard - https://sketchfab.com/3d-models/383a234d6d80421fbe67080048cbbc70 - CC-BY-4.0
+cardboard: "Old Paper & Cardboard Boxes" by TooManyDemons - https://sketchfab.com/3d-models/72a4804f8a4d4de18e59abb60b81c54f - CC-BY-4.0
+carousel: "Abandoned Carousel" by sergeilihandristov - https://sketchfab.com/3d-models/f472e10e4ed54bd5a0871da3ec753fcc - CC-BY-4.0
+carport: "Rusty Storage Shed" by Sam Constance - https://sketchfab.com/3d-models/4dd95416d9e84bcd98ad4ea4bca4c9ca - CC-BY-4.0
+chair: plastic_monobloc_chair_01 - Poly Haven - https://polyhaven.com - CC0
+climber: "Abandoned Playground" by sergeilihandristov - https://sketchfab.com/3d-models/fee40d7bf3e24de5b694d7aa3486066a - CC-BY-4.0
+cone: "Traffic cones" by BlackMike - https://sketchfab.com/3d-models/55c4cb3cb6384759808460587a731185 - CC-BY-4.0
+crate: wooden_crate_01 - Poly Haven - https://polyhaven.com - CC0
+dacia1310: "Renault 12" by boitaloran - https://sketchfab.com/3d-models/f8c26a68a3dd45b492d6d9a33cda6fcd - CC-BY-4.0
+dish: "Rusty House Satellite Dish" by TomasKiniulis - https://sketchfab.com/3d-models/929f056abe02416da19d7b1aa805d235 - CC-BY-4.0
+duct: modular_airduct_rectangular_01 - Poly Haven - https://polyhaven.com - CC0
+dumpster: "dumpster" by YJ_ - https://sketchfab.com/3d-models/989ea7f01b924859b3484ee27103e8d9 - CC-BY-4.0
+duster: "Dacia Duster Low Poly" by Danut_Stanciu - https://sketchfab.com/3d-models/ea275644cd634593b6a97eacf0ede405 - CC-BY-4.0
+fence: "USSD  Bench fence flowerbed" by Paule Gennadievich - https://sketchfab.com/3d-models/7835cf980e324633b4a0ae8421b6bb1c - CC-BY-4.0
+fenceconcrete: "Soviet garage with graffiti" by Fruit_Route - https://sketchfab.com/3d-models/d85ccef21f36454487f3639cb10050ab - CC-BY-4.0
+fencehigh: "Old Metal Fence [4K PBR&Low-Poly]" by MrUnity - https://sketchfab.com/3d-models/d195240ca8b14809b0e0f67ca79f01a1 - CC-BY-4.0
+garage: "Double rusty russian garage" by randombug - https://sketchfab.com/3d-models/d062c8bd476c4fb6b92a78ceb2509291 - CC-BY-4.0
+gate: "Rusty gate" by axonite - https://sketchfab.com/3d-models/658e2be775d74bc29e64f7336865013e - CC-BY-4.0
+hatch: "Modern Hatchback - Low Poly model" by Daniel Zhabotinsky - https://sketchfab.com/3d-models/055ff8a21b8d4d279debca089e2fafcd - CC-BY-4.0
+hydrant: fire_hydrant - Poly Haven - https://polyhaven.com - CC0
+jersey: concrete_road_barrier - Poly Haven - https://polyhaven.com - CC0
+kiosk: "Rusty Kiosk 01" by randombug - https://sketchfab.com/3d-models/882bfc1b677f48eb82d6dc9f7516c299 - CC-BY-4.0
+lamp: "Street light" by thundermind - https://sketchfab.com/3d-models/aa9ee1dba1324584a063a2da00fb71d9 - CC-BY-4.0
+lamp: metal_plate_02 (texture) - Poly Haven - https://polyhaven.com - CC0
+logan: "Dacia Logan Low Poly" by Danut_Stanciu - https://sketchfab.com/3d-models/aedc2d2f43fb40639d17b77f3f5c8d47 - CC-BY-4.0
+pallet: "Low Poly | Pallets" by Den1121 - https://sketchfab.com/3d-models/18fbfb830f294b44aa8dff530cc2ea12 - CC-BY-4.0
+planter: planter_box_01 - Poly Haven - https://polyhaven.com - CC0
+pole: "Rural Area Old Concrete Electric Utility Pole" by Kuutti Siitonen - https://sketchfab.com/3d-models/f8b3249e56484746b193389914df9331 - CC-BY-4.0
+police: "Dacia Duster Low Poly" by Danut_Stanciu - https://sketchfab.com/3d-models/ea275644cd634593b6a97eacf0ede405 - CC-BY-4.0
+police: "lightbar 1" by Lamar.Hegmann - https://sketchfab.com/3d-models/cfde7dcc1d2c46d29bbdb72055f2d4ee - CC-BY-4.0
+scaffold: "Scaffolding" by kubassa - https://sketchfab.com/3d-models/9f1bc274c8c941d091e2331aa07b5f5b - CC-BY-4.0
+scaffold: metal_plate_02, old_planks_02 (textures) - Poly Haven - https://polyhaven.com - CC0
+sedan: "Small price car" by Oliv1e - https://sketchfab.com/3d-models/67c84e4d30ae42fda22c0a0c7526df26 - CC-BY-4.0
+seesaw: "Abandoned Playground" by sergeilihandristov - https://sketchfab.com/3d-models/fee40d7bf3e24de5b694d7aa3486066a - CC-BY-4.0
+shelter: "Bus Stop" by bloooob - https://sketchfab.com/3d-models/367bdb5ca8c745978410c6e3ffd9b910 - CC-BY-4.0
+slide: "Abandoned children's slide" by sergeilihandristov - https://sketchfab.com/3d-models/11de2b21ec264c0a814ac024c45ab425 - CC-BY-4.0
+swing: "Abandoned Playground" by sergeilihandristov - https://sketchfab.com/3d-models/fee40d7bf3e24de5b694d7aa3486066a - CC-BY-4.0
+tram: "Tatra T3" by SimonStrikesBack - https://sketchfab.com/3d-models/2c08e2e39ace45569c45a2fdbb4052c0 - CC-BY-4.0
+trashbag: trashbag - Poly Haven - https://polyhaven.com - CC0
+trashcan: metal_trash_can - Poly Haven - https://polyhaven.com - CC0
+tree_a: tree_small_02 - Poly Haven - https://polyhaven.com - CC0
+tree_b: jacaranda_tree - Poly Haven - https://polyhaven.com - CC0
+tree_c: "POPLAR TREE - HIGHT TEXTURE LOW-POLY MODEL" by BlackMonolith - https://sketchfab.com/3d-models/ec7c1d301bbc43dca5fe5f0650148d13 - CC-BY-4.0
+tree_far: tree_small_02 - Poly Haven - https://polyhaven.com - CC0
+tree_small: tree_small_02 - Poly Haven - https://polyhaven.com - CC0
+tyre: old_tyre - Poly Haven - https://polyhaven.com - CC0
+utilbox: utility_box_01 - Poly Haven - https://polyhaven.com - CC0
+van: "Mercedes Benz Sprinter 2006" by Max - https://sketchfab.com/3d-models/f69de1315bb049c8946d57f6006acd73 - CC-BY-4.0
+watertank: "Water Tank" by Francesco Coldesina - https://sketchfab.com/3d-models/a221c6525dc24dd89cf86a2967d65148 - CC-BY-4.0

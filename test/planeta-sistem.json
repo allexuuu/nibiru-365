@@ -1,0 +1,1058 @@
+{
+ "axe": {
+  "L": "lume",
+  "P": "plan",
+  "E": "energie",
+  "N": "nou",
+  "G": "grijă"
+ },
+ "intrebari": [
+  {
+   "t": "Sâmbătă, ora 10. Mesaj în grup: „Hai la mare. Plecăm în 20 de minute.”",
+   "v": [
+    {
+     "t": "„Sunt deja jos.”",
+     "ax": {
+      "P": -2,
+      "E": 1
+     },
+     "f": {}
+    },
+    {
+     "t": "„Cine conduce și unde dormim?”",
+     "ax": {
+      "P": 2,
+      "G": 1
+     },
+     "f": {}
+    },
+    {
+     "t": "„Stați, mai luăm pe cineva.”",
+     "ax": {
+      "L": 2,
+      "P": -1,
+      "G": 1
+     },
+     "f": {}
+    },
+    {
+     "t": "„Mergeți voi. Vreau poze.”",
+     "ax": {
+      "E": -2,
+      "L": -1,
+      "P": 1
+     },
+     "f": {}
+    }
+   ]
+  },
+  {
+   "t": "Coada la apă. 30 de oameni în fața ta.",
+   "v": [
+    {
+     "t": "Până ajung, știu toată coada.",
+     "ax": {
+      "L": 2,
+      "N": 1
+     },
+     "f": {
+      "Bas": 1
+     }
+    },
+    {
+     "t": "Țin rând și pentru ai mei.",
+     "ax": {
+      "G": 2,
+      "P": 1
+     },
+     "f": {
+      "Refren": 1
+     }
+    },
+    {
+     "t": "Căști în urechi. E pauza mea.",
+     "ax": {
+      "L": -2,
+      "E": -1
+     },
+     "f": {
+      "Răsărit": 1
+     }
+    },
+    {
+     "t": "Plec. Sigur e una mai scurtă.",
+     "ax": {
+      "N": 1,
+      "P": -1,
+      "G": -1
+     },
+     "f": {
+      "Cometa": 1
+     }
+    }
+   ]
+  },
+  {
+   "t": "Câți oameni intră în poza perfectă?",
+   "v": [
+    {
+     "t": "Doi",
+     "ax": {
+      "L": -2,
+      "G": 1
+     },
+     "f": {
+      "Răsărit": 1
+     }
+    },
+    {
+     "t": "Cinci",
+     "ax": {
+      "L": -1,
+      "N": -1,
+      "G": 1
+     },
+     "f": {
+      "Avalanșa": 1
+     }
+    },
+    {
+     "t": "Zece",
+     "ax": {
+      "L": 1,
+      "E": 1
+     },
+     "f": {
+      "Bas": 1
+     }
+    },
+    {
+     "t": "Toată plaja",
+     "ax": {
+      "L": 2,
+      "N": 1,
+      "G": -1
+     },
+     "f": {
+      "Refren": 1
+     }
+    }
+   ]
+  },
+  {
+   "t": "Un prieten s-a pierdut și nu răspunde la telefon.",
+   "v": [
+    {
+     "t": "Stau la locul de întâlnire. De-aia avem unul.",
+     "ax": {
+      "P": 2,
+      "E": -1
+     },
+     "f": {}
+    },
+    {
+     "t": "Mă duc după el.",
+     "ax": {
+      "G": 2,
+      "E": 1
+     },
+     "f": {}
+    },
+    {
+     "t": "Întreb lumea din jur.",
+     "ax": {
+      "L": 2,
+      "N": 1
+     },
+     "f": {}
+    },
+    {
+     "t": "Apare el. Apare mereu.",
+     "ax": {
+      "P": -2,
+      "G": -2
+     },
+     "f": {}
+    }
+   ]
+  },
+  {
+   "t": "Mai ai 3 % baterie. Pe ce o dai?",
+   "v": [
+    {
+     "t": "Un mesaj: „ne vedem la ieșire”",
+     "ax": {
+      "P": 2,
+      "G": 1
+     },
+     "f": {}
+    },
+    {
+     "t": "O poză cu ai mei",
+     "ax": {
+      "L": 1,
+      "N": -1,
+      "G": 1
+     },
+     "f": {
+      "Bas": 1
+     }
+    },
+    {
+     "t": "Filmez refrenul",
+     "ax": {
+      "E": 1,
+      "N": -1,
+      "G": -1
+     },
+     "f": {
+      "Refren": 2
+     }
+    },
+    {
+     "t": "Îl închid. În sfârșit.",
+     "ax": {
+      "L": -1,
+      "P": -1,
+      "N": 1
+     },
+     "f": {
+      "Răsărit": 1,
+      "Neon": 1
+     }
+    }
+   ]
+  },
+  {
+   "t": "Începe concertul. Unde ești?",
+   "v": [
+    {
+     "t": "La gard, în față de tot",
+     "ax": {
+      "E": 2,
+      "N": -1,
+      "G": -1
+     },
+     "f": {
+      "Avalanșa": 2,
+      "Refren": 1
+     }
+    },
+    {
+     "t": "La mijloc, unde se sare",
+     "ax": {
+      "E": 1,
+      "L": 1
+     },
+     "f": {
+      "Bas": 1,
+      "Avalanșa": 1
+     }
+    },
+    {
+     "t": "În spate, unde e loc de dans",
+     "ax": {
+      "E": -2,
+      "P": 1
+     },
+     "f": {
+      "Neon": 1,
+      "Răsărit": 1
+     }
+    },
+    {
+     "t": "Între scene. Plec după a doua piesă.",
+     "ax": {
+      "N": 2,
+      "P": -1
+     },
+     "f": {
+      "Cometa": 1
+     }
+    }
+   ]
+  },
+  {
+   "t": "Ce muzică te ridică de pe scaun? Alege două.",
+   "muz": true,
+   "v": [
+    {
+     "t": "Rock",
+     "ax": {
+      "E": 1
+     },
+     "f": {}
+    },
+    {
+     "t": "Electronică",
+     "ax": {
+      "E": 1
+     },
+     "f": {}
+    },
+    {
+     "t": "Hip-hop și trap",
+     "ax": {
+      "L": 1
+     },
+     "f": {}
+    },
+    {
+     "t": "Ceva liniștit",
+     "ax": {
+      "E": -1
+     },
+     "f": {}
+    },
+    {
+     "t": "Pop, cântat în gura mare",
+     "ax": {
+      "N": -1
+     },
+     "f": {}
+    },
+    {
+     "t": "Ceva ce n-am mai auzit",
+     "ax": {
+      "N": 1
+     },
+     "f": {}
+    }
+   ]
+  },
+  {
+   "t": "Răsare soarele pe plajă. Tu ce faci?",
+   "v": [
+    {
+     "t": "Încă dansez.",
+     "ax": {
+      "E": 2,
+      "P": -1
+     },
+     "f": {
+      "Neon": 2
+     }
+    },
+    {
+     "t": "Stau pe pătură cu un om drag.",
+     "ax": {
+      "L": -1,
+      "E": -1,
+      "G": 1
+     },
+     "f": {
+      "Răsărit": 1
+     }
+    },
+    {
+     "t": "Dorm. Mâine am program.",
+     "ax": {
+      "P": 2,
+      "N": -1
+     },
+     "f": {
+      "Avalanșa": 1,
+      "Refren": 1
+     }
+    },
+    {
+     "t": "Râd cu niște oameni cunoscuți azi.",
+     "ax": {
+      "L": 1,
+      "N": 2
+     },
+     "f": {
+      "Cometa": 1,
+      "Bas": 1
+     }
+    }
+   ]
+  },
+  {
+   "t": "Sâmbătă de noiembrie. Plouă. Niciun festival.",
+   "v": [
+    {
+     "t": "Gătesc, desenez, repar ceva.",
+     "ax": {
+      "L": -1,
+      "E": -1,
+      "N": 1
+     },
+     "f": {
+      "Răsărit": 1,
+      "Neon": 1
+     }
+    },
+    {
+     "t": "Sală, fotbal, munte. Orice, dar mă mișc.",
+     "ax": {
+      "E": 2,
+      "P": 1,
+      "G": -1
+     },
+     "f": {
+      "Avalanșa": 1
+     }
+    },
+    {
+     "t": "Iau trenul spre un oraș nou.",
+     "ax": {
+      "N": 2,
+      "P": -1
+     },
+     "f": {
+      "Cometa": 1
+     }
+    },
+    {
+     "t": "Vin toți la mine.",
+     "ax": {
+      "L": 1,
+      "N": -2,
+      "G": 1
+     },
+     "f": {
+      "Refren": 1,
+      "Bas": 1
+     }
+    }
+   ]
+  },
+  {
+   "t": "Șase ore cu autocarul spre casă. Lângă cine stai?",
+   "v": [
+    {
+     "t": "Cine mă face să râd",
+     "ax": {
+      "L": 1,
+      "E": 1
+     },
+     "f": {
+      "Bas": 1,
+      "Refren": 1
+     }
+    },
+    {
+     "t": "Cine știe să tacă",
+     "ax": {
+      "L": -1,
+      "E": -1
+     },
+     "f": {
+      "Răsărit": 1,
+      "Neon": 1
+     }
+    },
+    {
+     "t": "Cine știe ce eu nu știu",
+     "ax": {
+      "N": 1,
+      "G": -1
+     },
+     "f": {
+      "Cometa": 1
+     }
+    },
+    {
+     "t": "Cine nu m-a lăsat baltă niciodată",
+     "ax": {
+      "P": 1,
+      "N": -1,
+      "G": 1
+     },
+     "f": {
+      "Avalanșa": 1
+     }
+    }
+   ]
+  }
+ ],
+ "zilnice": [
+  {
+   "t": "Plouă în mijlocul concertului.",
+   "v": [
+    {
+     "t": "Abia acum dansez",
+     "ax": {
+      "E": 0.1
+     }
+    },
+    {
+     "t": "Am pelerină, normal",
+     "ax": {
+      "P": 0.1
+     }
+    },
+    {
+     "t": "Sub cort, cu oameni noi",
+     "ax": {
+      "L": 0.1
+     }
+    },
+    {
+     "t": "Plec la căldură",
+     "ax": {
+      "E": -0.1
+     }
+    }
+   ]
+  },
+  {
+   "t": "Ce pui primul în rucsac?",
+   "v": [
+    {
+     "t": "Bateria externă",
+     "ax": {
+      "P": 0.1
+     }
+    },
+    {
+     "t": "Apă și plasturi pentru toți",
+     "ax": {
+      "G": 0.1
+     }
+    },
+    {
+     "t": "Un tricou și atât",
+     "ax": {
+      "P": -0.1
+     }
+    },
+    {
+     "t": "O boxă",
+     "ax": {
+      "L": 0.1
+     }
+    }
+   ]
+  },
+  {
+   "t": "Te sună cineva, fără mesaj înainte.",
+   "v": [
+    {
+     "t": "Răspund pe loc",
+     "ax": {
+      "L": 0.1
+     }
+    },
+    {
+     "t": "Îi scriu eu după",
+     "ax": {
+      "L": -0.1
+     }
+    }
+   ]
+  },
+  {
+   "t": "Ai un minut pe scena mare.",
+   "v": [
+    {
+     "t": "Cânt",
+     "ax": {
+      "E": 0.1
+     }
+    },
+    {
+     "t": "Fac lumea să strige",
+     "ax": {
+      "L": 0.1
+     }
+    },
+    {
+     "t": "Îi chem pe ai mei sus",
+     "ax": {
+      "G": 0.1
+     }
+    },
+    {
+     "t": "Nu, mersi",
+     "ax": {
+      "E": -0.1
+     }
+    }
+   ]
+  },
+  {
+   "t": "A zecea oară artistul tău sau unul de care n-ai auzit?",
+   "v": [
+    {
+     "t": "A zecea oară",
+     "ax": {
+      "N": -0.1
+     }
+    },
+    {
+     "t": "Cel nou",
+     "ax": {
+      "N": 0.1
+     }
+    }
+   ]
+  },
+  {
+   "t": "Cine ține banii grupului?",
+   "v": [
+    {
+     "t": "Eu. Am și tabel.",
+     "ax": {
+      "P": 0.1
+     }
+    },
+    {
+     "t": "Oricine, numai eu nu",
+     "ax": {
+      "P": -0.1
+     }
+    },
+    {
+     "t": "Plătesc eu, vedem după",
+     "ax": {
+      "G": 0.1
+     }
+    },
+    {
+     "t": "Fiecare cu ai lui",
+     "ax": {
+      "G": -0.1
+     }
+    }
+   ]
+  },
+  {
+   "t": "Duminică, ora 10.",
+   "v": [
+    {
+     "t": "În pat",
+     "ax": {
+      "E": -0.1
+     }
+    },
+    {
+     "t": "La sport",
+     "ax": {
+      "E": 0.1
+     }
+    },
+    {
+     "t": "La masă, la bunici",
+     "ax": {
+      "G": 0.1
+     }
+    },
+    {
+     "t": "Pe drum spre undeva",
+     "ax": {
+      "N": 0.1
+     }
+    }
+   ]
+  },
+  {
+   "t": "Ultima felie de pizza.",
+   "v": [
+    {
+     "t": "Întreb cine o vrea",
+     "ax": {
+      "G": 0.1
+     }
+    },
+    {
+     "t": "Era a mea din start",
+     "ax": {
+      "G": -0.1
+     }
+    }
+   ]
+  },
+  {
+   "t": "Trei ore singur la festival.",
+   "v": [
+    {
+     "t": "Ce bine",
+     "ax": {
+      "L": -0.1
+     }
+    },
+    {
+     "t": "Îmi fac prieteni în zece minute",
+     "ax": {
+      "L": 0.1
+     }
+    },
+    {
+     "t": "Scena la care nu voia nimeni",
+     "ax": {
+      "N": 0.1
+     }
+    },
+    {
+     "t": "Îi caut pe ai mei",
+     "ax": {
+      "N": -0.1
+     }
+    }
+   ]
+  },
+  {
+   "t": "Vara ta, într-un cuvânt.",
+   "v": [
+    {
+     "t": "Tare",
+     "ax": {
+      "E": 0.1
+     }
+    },
+    {
+     "t": "Liniștită",
+     "ax": {
+      "E": -0.1
+     }
+    },
+    {
+     "t": "Neplanificată",
+     "ax": {
+      "P": -0.1
+     }
+    },
+    {
+     "t": "Împreună",
+     "ax": {
+      "G": 0.1
+     }
+    }
+   ]
+  }
+ ],
+ "planete": {
+  "Zarva": {
+   "fraza": "Te duci după apă și te întorci cu patru oameni.",
+   "trasaturi": [
+    "vorbăreț",
+    "cald",
+    "greu de ignorat"
+   ],
+   "culori": [
+    "#FF2E9A",
+    "#FF8A3D",
+    "#3B0A45"
+   ],
+   "aspect": "Glob roz-portocaliu lucios, cu zeci de luni mici care tresar când îl atingi",
+   "profil": {
+    "L": 2,
+    "E": 1
+   },
+   "corectie": -0.05
+  },
+  "Busola": {
+   "fraza": "Fără tine, grupul era încă în parcare.",
+   "trasaturi": [
+    "organizat",
+    "de încredere",
+    "atent la toți"
+   ],
+   "culori": [
+    "#FFC83D",
+    "#2AD4C8",
+    "#10223F"
+   ],
+   "aspect": "Glob albastru-închis, inel auriu subțire, un vârf de lumină care arată mereu în sus",
+   "profil": {
+    "P": 2,
+    "G": 1.5
+   },
+   "corectie": 0
+  },
+  "Furtuna": {
+   "fraza": "Ai zis da. Abia apoi ai întrebat la ce.",
+   "trasaturi": [
+    "spontan",
+    "rapid",
+    "fără frână"
+   ],
+   "culori": [
+    "#F8FF3D",
+    "#7A3CFF",
+    "#12061F"
+   ],
+   "aspect": "Glob aproape negru cu vine galbene; la câteva secunde îl străbate un fulger",
+   "profil": {
+    "E": 2,
+    "P": -1.5
+   },
+   "corectie": -0.04
+  },
+  "Hoinara": {
+   "fraza": "Te-ai rătăcit și ai găsit cel mai bun loc.",
+   "trasaturi": [
+    "curios",
+    "liber",
+    "mereu în altă parte"
+   ],
+   "culori": [
+    "#2EE6A8",
+    "#1B6BFF",
+    "#0A1B2E"
+   ],
+   "aspect": "Planetă verde-albăstruie cu dâră lungă de praf; alunecă încet prin cadru",
+   "profil": {
+    "N": 2,
+    "P": -1,
+    "G": -1
+   },
+   "corectie": -0.06
+  },
+  "Vatra": {
+   "fraza": "La tine se termină toate serile bune.",
+   "trasaturi": [
+    "grijuliu",
+    "fidel",
+    "gazdă bună"
+   ],
+   "culori": [
+    "#FF6B2C",
+    "#FFB36B",
+    "#3A0F12"
+   ],
+   "aspect": "Glob de jar care respiră, cu lumini mici ca niște ferestre aprinse",
+   "profil": {
+    "G": 2,
+    "N": -1.5,
+    "L": 0.5
+   },
+   "corectie": 0
+  },
+  "Tihna": {
+   "fraza": "Vorbești puțin. Se ține minte tot.",
+   "trasaturi": [
+    "calm",
+    "bun ascultător",
+    "fără grabă"
+   ],
+   "culori": [
+    "#A7C7FF",
+    "#7D6BFF",
+    "#141230"
+   ],
+   "aspect": "Glob mat, albastru-lila; când îl atingi pornesc cercuri, ca pe apă",
+   "profil": {
+    "E": -2,
+    "L": -1,
+    "G": 0.5
+   },
+   "corectie": -0.1
+  },
+  "Taina": {
+   "fraza": "Vezi tot. Spui jumătate.",
+   "trasaturi": [
+    "visător",
+    "independent",
+    "profund"
+   ],
+   "culori": [
+    "#5B2BFF",
+    "#FF5FD2",
+    "#07040F"
+   ],
+   "aspect": "Jumătate întuneric, jumătate auroră mov-roz; când îl rotești apar desene luminoase",
+   "profil": {
+    "L": -1.5,
+    "N": 1.5,
+    "G": -0.5
+   },
+   "corectie": 0.11
+  },
+  "Săgeata": {
+   "fraza": "Știi ce vrei. Restul e zgomot.",
+   "trasaturi": [
+    "clar",
+    "hotărât",
+    "precis"
+   ],
+   "culori": [
+    "#E8F4FF",
+    "#57C7FF",
+    "#1A1F3B"
+   ],
+   "aspect": "Cristal rotund, aproape transparent, tăiat de o singură dungă de lumină",
+   "profil": {
+    "P": 1.5,
+    "G": -1.5,
+    "L": -0.5,
+    "E": 0.5
+   },
+   "corectie": 0.14
+  }
+ },
+ "festival": {
+  "Avalanșa": {
+   "fraza": "Ai venit cu voce. Pleci fără.",
+   "trasaturi": [
+    "la gard",
+    "intens",
+    "până la capăt"
+   ],
+   "culori": [
+    "#FF3B30",
+    "#C9CED6",
+    "#1C0A0E"
+   ],
+   "aspect": "Rocă roșu-închis care se rupe și se strânge la loc pe ritm",
+   "ora": "21:40",
+   "gen": "Rock",
+   "corectie": -0.1
+  },
+  "Neon": {
+   "fraza": "Ultima piesă? Care ultimă piesă?",
+   "trasaturi": [
+    "de cursă lungă",
+    "hipnotic",
+    "fără oboseală"
+   ],
+   "culori": [
+    "#00F0FF",
+    "#8A2BFF",
+    "#05060F"
+   ],
+   "aspect": "Glob din linii luminoase, gol pe dinăuntru; liniile aleargă pe tact",
+   "ora": "02:30",
+   "gen": "Electronică",
+   "corectie": 0.27
+  },
+  "Bas": {
+   "fraza": "Unde ești tu, tremură podeaua.",
+   "trasaturi": [
+    "sigur pe tine",
+    "de gașcă",
+    "greu de oprit"
+   ],
+   "culori": [
+    "#E8108C",
+    "#FFB800",
+    "#160B1F"
+   ],
+   "aspect": "Glob negru lucios cu centură roz; la fiecare bas se adâncește ca o boxă",
+   "ora": "23:50",
+   "gen": "Hip-hop și trap",
+   "corectie": -0.13
+  },
+  "Răsărit": {
+   "fraza": "Cel mai bun moment a fost când s-a făcut liniște.",
+   "trasaturi": [
+    "liniștit",
+    "apropiat",
+    "răbdător"
+   ],
+   "culori": [
+    "#FFB199",
+    "#FFD86B",
+    "#3A1E5C"
+   ],
+   "aspect": "Planetă în fața soarelui ei; un arc de lumină piersică îi crește pe margine",
+   "ora": "05:32",
+   "gen": "Liniștită",
+   "corectie": -0.16
+  },
+  "Refren": {
+   "fraza": "Știi toate versurile. Acum le știe și vecinul.",
+   "trasaturi": [
+    "vocal",
+    "emoție pe față",
+    "pentru toți"
+   ],
+   "culori": [
+    "#FF7AD9",
+    "#FFE45C",
+    "#4A1270"
+   ],
+   "aspect": "Glob roz-galben cu mii de luminițe de telefon care se aprind în val",
+   "ora": "22:30",
+   "gen": "Pop",
+   "corectie": 0.07
+  },
+  "Cometa": {
+   "fraza": "Îl știai când la scenă erați patruzeci.",
+   "trasaturi": [
+    "descoperitor",
+    "neastâmpărat",
+    "cu un pas înainte"
+   ],
+   "culori": [
+    "#7CFFCB",
+    "#4D7CFF",
+    "#0C1030"
+   ],
+   "aspect": "Planetă mică și rapidă, cu coadă verde-albastră; iese din cadru și revine",
+   "ora": "18:20",
+   "gen": "Ceva nou",
+   "corectie": 0.05
+  }
+ },
+ "interese": [
+  "dans",
+  "concerte mici",
+  "film",
+  "gătit",
+  "sport",
+  "munte",
+  "jocuri video",
+  "fotografie",
+  "desen",
+  "cafea bună",
+  "călătorii",
+  "citit",
+  "făcut muzică",
+  "haine și stil",
+  "mașini",
+  "animale"
+ ],
+ "cauta": [
+  {
+   "L": 1,
+   "E": 1
+  },
+  {
+   "L": -1,
+   "E": -1
+  },
+  {
+   "N": 1
+  },
+  {
+   "P": 1,
+   "G": 1
+  }
+ ],
+ "ponderi": {
+  "prieten": {
+   "fire": 40,
+   "muzica": 20,
+   "interese": 20,
+   "cautati": 20
+  },
+  "echipaj": {
+   "ritm": 30,
+   "muzica": 25,
+   "grup": 20,
+   "roluri": 25
+  },
+  "pereche": {
+   "cautati": 35,
+   "fire": 30,
+   "interese": 20,
+   "muzica": 15
+  }
+ },
+ "praguri": {
+  "faraProcent": 5,
+  "cifra": 8,
+  "contrarii": "0.8*completare > asemanare",
+  "energie": "ritm>=0.68 si ritm>asemanare+0.06",
+  "unda": "asemanare>=0.5",
+  "eticheta": "procent>=50"
+ },
+ "etichete": {
+  "unda": "Pe aceeași lungime de undă",
+  "contrarii": "Contrariile se atrag",
+  "energie": "Aceeași energie cosmică"
+ }
+}

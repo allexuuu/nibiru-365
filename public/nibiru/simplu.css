@@ -1,0 +1,351 @@
+/* Haina simplă a aplicației. Se încarcă ultima și bate stilurile vechi prin „html.L”.
+   Reguli: un fundal, o familie de litere (Manrope), rozul doar pe acțiunea principală,
+   fără rame, umbre sau etichete colorate. Planeta de pe Acasă e singurul lucru mare.
+   Se scoate ștergând clasa „L” de pe <html>. Jocurile își păstrează înfățișarea. */
+html.L{--fund:#150a1e;--plan:#24152f;--plan2:#38254a;--linie:rgba(255,255,255,.1);--stins:#b9abc6;--roz:#e5108a}
+html.L body{background:var(--fund)}
+@media(display-mode:standalone){html.L{min-height:100vh}}   /* pusă pe ecranul iPhone-ului, o pagină scurtă pierdea 62 px jos */
+html.L body:not([data-mode=play]){--fd:var(--fb);--fu:var(--fb);--text:#fff;--muted:var(--stins);--gold:#fff;--stroke:transparent;--goldFlat:#fff;color:#fff}
+html.L body:not([data-mode=play]):not([data-varsta=copil]) :is(#sky,#sea,#bg){display:none}
+html.L body:not([data-mode=play]) .host{display:none}
+html.L .screen.view.active{animation:lin .2s ease-out}
+@keyframes lin{from{opacity:0}}
+html.L .view{padding-top:8px;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+html.L .view .wrap{gap:24px;max-width:560px}
+html.L :is(.view,.sheet) :is(h1,h2,h3){font-family:var(--fb);letter-spacing:-.02em;text-transform:none;text-shadow:none}
+
+/* ---------- butoane ---------- */
+html.L .btn{min-height:52px;padding:0 22px;border-radius:14px;font:700 17px/1.2 var(--fb);letter-spacing:0;text-transform:none;text-shadow:none;box-shadow:none;gap:8px}
+html.L .btn:before{display:none}
+html.L .btn:active{transform:scale(.98);box-shadow:none}
+html.L :is(.btn-primary,.btn-gold){color:#fff;background:var(--roz)}
+html.L .btn-ghost{color:#fff;background:var(--plan2)}
+html.L .btn.danger{background:#c81e3f;box-shadow:none}
+html.L .btn-sm{min-height:44px;padding:0 16px;font-size:15px;border-radius:22px}
+html.L .btn-lg,html.L .erou .btn-lg{width:100%;min-height:56px;padding:0 22px;font-size:18px;letter-spacing:0;border-radius:16px}
+html.L .pulse-cta{animation:none}
+
+/* ---------- sus și jos ---------- */
+html.L .topbar{margin-top:env(safe-area-inset-top,0px);min-height:56px;padding-top:6px;padding-bottom:6px;background:var(--fund);border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+html.L .topbar:after{display:none}
+html.L body::before{background:var(--fund)}
+html.L .me{gap:10px;min-height:44px}
+html.L .me-av{width:36px;height:36px;box-shadow:none;background:var(--plan2)}
+html.L .me-txt small{display:none}
+html.L .me-txt b{font:700 16px/1.2 var(--fb);letter-spacing:0}
+html.L .topbar .cap,html.L .ov-sus .ar-cap{height:44px;padding:0;gap:5px;background:none;box-shadow:none}
+html.L .topbar .cap b,html.L .ov-sus .ar-cap b{font:800 17px/1 var(--fb);letter-spacing:0;color:#fff}
+html.L .topbar .cap span{font-size:15px;font-weight:500;color:var(--stins)}
+html.L .topbar .cap svg,html.L .ov-sus .ar-cap svg{width:17px;height:17px;color:#fff;filter:none}
+html.L .topbar .cap-stele,html.L body[data-screen=bets] .topbar .cap-puncte,html.L body[data-screen=premii] .topbar .cap-puncte,html.L body[data-screen=profile] .topbar .cap-puncte{display:none}
+html.L body[data-screen=bets] .topbar .cap-stele:not([hidden]){display:flex}
+html.L .tabbar{left:0;right:0;bottom:0;width:100%;height:calc(60px + env(safe-area-inset-bottom,0px));padding:4px 10px env(safe-area-inset-bottom,0px);transform:none;border:0;border-radius:0;background:var(--fund);box-shadow:0 -1px 0 var(--linie);backdrop-filter:none;-webkit-backdrop-filter:none}
+html.L .tabbar a{gap:4px;border-radius:0;font:600 12px/1 var(--fb);color:var(--stins)}
+html.L .tabbar a.on{color:#fff}
+html.L .tabbar a.on .ic{stroke-width:2.6}
+html.L .tab-ind{display:none}
+html.L .fara{background:var(--plan2);color:#fff;font-weight:600}
+html.L .vezi-ca{display:none}
+html.L body[data-screen=profile] .vezi-ca{display:flex;justify-content:space-between;margin:8px var(--gutterR) 8px var(--gutter);font-size:15px;font-weight:500}
+html.L .vezi-ca div{background:var(--plan);box-shadow:none}
+html.L .vezi-ca button{min-height:36px;font-size:14px;font-weight:600}
+html.L .vezi-ca button.on{background:var(--plan2)}
+
+/* ---------- piese comune ---------- */
+html.L .vhead{margin:4px 0 -4px}
+html.L .vhead h1,html.L .ar-cap-rand h1{font:800 30px/1.1 var(--fb);letter-spacing:-.025em}
+html.L .sh{margin:0 0 -10px}
+html.L .sh h2,html.L .ar-tit h2{font:700 20px/1.2 var(--fb);letter-spacing:-.015em}
+html.L .sh-link{font-weight:600;font-size:15px;color:var(--stins)}
+html.L .card{background:var(--plan);box-shadow:none;border-radius:16px}
+html.L .card.list{padding:0;background:none;border-radius:0}
+html.L .bar{height:4px;background:var(--plan2)}
+html.L .bar i{background:var(--roz);box-shadow:none}
+html.L .rand{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;text-align:left}
+html.L .rand .r-ic{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:12px;background:var(--plan)}
+html.L .rand .r-ic .ic{width:22px;height:22px}
+html.L .rand .r-t{flex:1;min-width:0;display:grid;gap:3px}
+html.L .rand b{font-size:16px;font-weight:700;line-height:1.25}
+html.L .rand small{font-size:14px;line-height:1.35;color:var(--stins)}
+html.L .rand>.ic{width:20px;height:20px;color:var(--stins)}
+html.L .rand:active{opacity:.7}
+html.L :is(.et,.ar-semn){padding:0;font:600 14px/1.3 var(--fb);letter-spacing:0;text-transform:none;color:var(--stins);background:none;box-shadow:none}
+html.L .et-viu{color:#fff}
+html.L .et-sp{font-weight:600;font-size:14px}
+
+/* ---------- Acasă ---------- */
+html.L .zona{gap:20px}
+html.L .erou{display:block;padding:0;overflow:visible;border-radius:0;background:none;box-shadow:none}
+html.L .erou:before{display:none}
+html.L .er-scena{position:relative;height:clamp(190px,32vh,290px);margin:-8px calc(-1*var(--gutterR)) 2px calc(-1*var(--gutter));overflow:hidden}
+html.L .er-scena:after{content:"";position:absolute;inset:auto 0 -1px;height:46%;background:linear-gradient(transparent,var(--fund) 92%)}
+html.L .er-scena img{position:absolute;left:50%;transform:translateX(-50%)}
+html.L .er-scena .pl{top:56%;width:min(150%,620px)}
+html.L .er-scena .as{bottom:33%;height:66%;width:auto}
+html.L .erou .et-r{margin-bottom:6px}
+html.L .erou .cb-title{font:800 29px/1.14 var(--fb);letter-spacing:-.025em;text-transform:none;text-wrap:balance;overflow-wrap:normal}
+html.L .erou p{margin-top:8px;font-size:16px;line-height:1.4;color:var(--stins)}
+html.L .erou .er-fapte{display:grid;gap:4px;margin:10px 0 0;padding:0;list-style:none;background:none;box-shadow:none}
+html.L .erou .er-fapte li{display:block;padding:0;border:0;background:none;box-shadow:none;font-size:15px;font-weight:500;color:#fff}
+html.L .erou .er-fapte .er-n{display:inline;margin-left:8px;color:var(--stins)}
+html.L .erou .er-fapte .er-n b{font-weight:500;color:inherit}
+html.L .erou .btn-lg{margin-top:18px}
+html.L .erou .er-nota{margin-top:10px;font-size:13px;color:var(--stins)}
+html.L .erou.er-gol{min-height:420px}
+
+/* ---------- Jocuri: coperta vorbește ---------- */
+html.L .hscroll{gap:14px;margin-top:4px}
+html.L .gtile{width:142px;border-radius:0;background:none;box-shadow:none;overflow:visible}
+html.L .gtile .gt-art{height:124px;border-radius:14px;overflow:hidden;background-color:var(--plan)}
+html.L .gtile .gt-body{padding:9px 0 0}
+html.L .gtile .gt-body b{font:600 15px/1.25 var(--fb);letter-spacing:0}
+html.L .gtile .gt-body span{font-size:13px;color:var(--stins)}
+html.L .ggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+html.L .ggrid .gtile{width:auto;grid-column:auto}
+html.L .ggrid .gtile .gt-art{height:auto!important;aspect-ratio:1.15}
+html.L .ggrid .gtile:last-child:nth-child(odd) .gt-art{aspect-ratio:1.9}
+html.L .gt-art>img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+html.L .gfeat{border-radius:0;background:none;box-shadow:none;overflow:visible}
+html.L .gfeat .gt-art{height:auto!important;aspect-ratio:1.7;border-radius:16px;overflow:hidden}
+html.L .gfeat .gf-body{padding:12px 0 0}
+html.L .gfeat .gf-body b{font:700 20px/1.2 var(--fb);letter-spacing:-.015em}
+html.L .gfeat .gf-body p{margin-top:4px;font-size:15px;line-height:1.4;color:var(--stins)}
+
+/* ---------- Arena ---------- */
+html.L .ar{gap:20px}
+html.L .ar-cap-rand{margin:4px 0 0}
+html.L .ar-file{display:flex;justify-content:space-between;gap:4px;margin-top:12px;border-bottom:1px solid var(--linie)}
+html.L .ar-file button{min-height:46px;padding:0 2px;font:600 15px/1 var(--fb);color:var(--stins);border-bottom:2px solid transparent;margin-bottom:-1px}
+html.L .ar-file button[aria-selected=true]{color:#fff;border-color:#fff}
+html.L .ar-tit{margin:6px 0 -8px}
+html.L .ar-card{padding:0;border-radius:0;background:none;box-shadow:none}
+html.L .ar-fara{font-size:15px;font-weight:500;line-height:1.4;color:var(--stins)}
+html.L .ar .btn,html.L .ar-ov .btn,html.L .ar-foaie .btn{letter-spacing:0}
+html.L .ar .ar-live{padding:0;border-radius:18px;background:var(--plan);box-shadow:none}
+html.L .ar .ar-live>.gin,html.L .ar .ar-live.cod>.gin{padding:18px;border-radius:18px;background:none;box-shadow:none;min-height:0}
+html.L .ar-live :is(.pl,.bulbs){display:none}
+html.L .ar-live .as{right:12px;top:10px;height:104px;width:auto;animation:none;filter:none}
+html.L .ar-live h2{max-width:68%;font:800 22px/1.15 var(--fb)}
+html.L .ar-live p{max-width:66%;font-size:15px;color:var(--stins)}
+html.L .ar-live .sec b{font-family:var(--fb);text-shadow:none}
+html.L .ar-semnal h3{margin:0 0 16px;font:800 23px/1.2 var(--fb);text-wrap:balance}
+html.L :is(.ar,.ar-ov) .ar-opts{gap:10px}
+html.L .ar-opt,html.L .ar-pv{min-height:56px;padding:10px 16px;border-radius:14px;background:var(--plan);box-shadow:none;text-align:left}
+html.L .ar-opt .lit{width:auto;min-width:18px;height:auto;border-radius:0;background:none;box-shadow:none;font:600 15px/1 var(--fb);color:var(--stins)}
+html.L .ar-opt .tx,html.L .ar-pv .tx{font:600 16px/1.3 var(--fb)}
+html.L .ar-opt:not([disabled]):active,html.L .ar-pv:not([disabled]):active{transform:scale(.985);background:var(--plan2);box-shadow:none}
+html.L .ar-opt.ales{background:var(--plan2);box-shadow:inset 0 0 0 2px #fff}
+html.L .ar-opt.ales .lit{color:#fff}
+html.L .ar-opt.bun{background:#123a2a;box-shadow:inset 0 0 0 2px #3ddc84}
+html.L .ar-opt.bun .lit{color:#3ddc84}
+html.L .ar-verdict{margin-top:14px;padding:0;border:0;background:none;box-shadow:none}
+html.L .ar-verdict .med{display:none}
+html.L .ar-verdict b{font:700 18px/1.25 var(--fb)}
+html.L .ar-verdict span{font-size:15px;color:var(--stins)}
+html.L .ar-pron{padding-bottom:24px;border-bottom:1px solid var(--linie)}
+html.L .ar-pron:last-of-type{border:0;padding-bottom:0}
+html.L .ar-pron .sus{flex-wrap:nowrap;margin-bottom:6px}
+html.L .ar-cronos{font-weight:500;font-size:14px;color:var(--stins)}
+html.L .ar-cronos .ic{display:none}
+html.L .ar-cronos b{font-weight:500}
+html.L .ar-pron h3{font:700 19px/1.25 var(--fb);text-wrap:balance}
+html.L .ar-pron .nota{font-size:14px;color:var(--stins)}
+html.L .ar-cote,html.L .ar-cote.lat{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+html.L .ar-pv,html.L .ar-cote.lat .ar-pv{position:relative;flex-direction:row;align-items:center;justify-content:space-between;min-height:52px;color:#fff}
+html.L .ar-pv .st,html.L .ar-pv.t3 .st{font:600 15px/1 var(--fb);color:var(--stins);background:none;text-shadow:none}
+html.L .ar-pv .st .ar-stea{color:var(--stins);width:.9em;height:.9em;margin-left:3px}
+html.L .ar-pv.ales{background:var(--plan2);box-shadow:inset 0 0 0 2px #fff}
+html.L .ar-pv.ales :is(.st,.ar-stea){color:#fff}
+html.L .ar-pv .bifa{display:none}
+html.L .ar-cote.cu .ar-pv:not(.ales){opacity:.6}
+html.L .ar-bilet{margin-top:12px;padding:0;border:0;background:none;box-shadow:none;font-size:14.5px;color:var(--stins)}
+html.L .ar-bilet:before,html.L .ar-bilet:after{display:none}
+html.L .ar-mai{min-height:48px;background:var(--plan);box-shadow:none;border-radius:14px;font-weight:600}
+html.L .ar .ar-ec{padding:0}
+html.L .ar-ec h3{font:800 23px/1.2 var(--fb)}
+html.L .ar-ec .cap small{font-size:15px;font-weight:500;line-height:1.4;color:var(--stins)}
+html.L .ar-x2,html.L .ar-etape,html.L .ar-dublu{display:none}
+html.L .ar-ec .stare{font-size:16px}
+html.L .ar-om{background:var(--plan);box-shadow:none;font-weight:600}
+html.L .ar-in{min-height:54px;border-radius:14px;background:var(--plan);box-shadow:none;font:600 16px/1.2 var(--fb)}
+html.L .ar-in:focus{box-shadow:inset 0 0 0 2px #fff}
+html.L .ar-zar{border-radius:14px;background:var(--plan);box-shadow:none;color:#fff}
+html.L .ar-link{font-weight:600;color:var(--stins);text-decoration:none}
+html.L .ar-cod-inv{background:none;box-shadow:none;border:0;padding:0}
+html.L .ar-cod-inv b{font-family:var(--fb);color:#fff}
+html.L .ar-lp{padding:0;background:none;box-shadow:none;border-radius:0}
+html.L .ar-r{padding-left:0;padding-right:0;min-height:58px;border-color:var(--linie)}
+html.L .ar-r+.ar-r{border-color:var(--linie)}
+html.L .ar-r :is(.glob,.sag){display:none}
+html.L .ar-r .loc,html.L .ar-r:is(.l1,.l2,.l3) .loc{width:30px;height:auto;background:none;box-shadow:none;color:var(--stins);font:700 16px/1 var(--fb);text-align:left;display:block}
+html.L .ar-r .num{font-size:16px;font-weight:600}
+html.L .ar-r .num small{font-size:13px;font-weight:500;color:var(--stins)}
+html.L .ar-r .ste{font:600 16px/1 var(--fb);color:#fff}
+html.L .ar-r .ste .ar-stea{color:var(--stins)}
+html.L .ar .ar-r.eu{position:static;margin:0 -12px;padding:0 12px;outline:0;border-radius:14px;border-color:transparent;color:#fff;background:var(--plan2);box-shadow:none!important}
+html.L .ar-r.eu .loc{color:#fff}
+html.L .ar-nota{font-size:13px;line-height:1.5;color:var(--stins);text-align:left}
+html.L .ar-schelet i{background:var(--plan);box-shadow:none;border-radius:16px}
+html.L .ar-gol{padding:24px 0;text-align:center}
+html.L .ar-alerta{border-radius:16px;background:#fff;color:var(--fund);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+html.L .ar-alerta :is(b,small,em){color:inherit;font-family:var(--fb);letter-spacing:0;text-transform:none;text-shadow:none}
+html.L .ar-alerta em{color:#fff;background:var(--roz);box-shadow:none;border-radius:20px}
+html.L .ar-alerta .ar-punct{background:var(--roz)!important}
+html.L .ar-toast{background:#fff;color:var(--fund);box-shadow:none;font-weight:600;border-radius:14px}
+
+/* runda, pe tot ecranul */
+html.L .ar-ov{background:var(--fund)}
+html.L .ov-cer{display:none}
+html.L .ov-sus .inch{background:var(--plan);box-shadow:none}
+html.L .ov-sus .tt{font:700 16px/1.2 var(--fb);letter-spacing:0;text-transform:none}
+html.L .ov-sus .tt small{font:500 13px/1.3 var(--fb);letter-spacing:0;text-transform:none;color:var(--stins)}
+html.L .ov-q{font:800 26px/1.18 var(--fb);letter-spacing:-.02em;text-shadow:none}
+html.L .ov-sub{color:var(--stins)}
+html.L .ov-titlu h2,html.L .ov-titlu.bun h2{font:800 32px/1.1 var(--fb);color:#fff;background:none;-webkit-text-fill-color:currentColor;text-shadow:none;filter:none}
+
+/* ---------- Premii ---------- */
+html.L .pr-sus{padding:6px 0 0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+html.L .pr-sus .tot{font:800 48px/1 var(--fb);letter-spacing:-.03em}
+html.L .pr-sus .tot small{font:600 18px/1 var(--fb);letter-spacing:0;color:var(--stins)}
+html.L .pr-sus .txt{margin:10px 0 14px;font-size:16px;line-height:1.4;font-weight:500;color:var(--stins)}
+html.L .pr-l{display:grid}
+html.L .pr-l>*{width:100%;margin:0;padding:14px 0;border:0;border-top:1px solid var(--linie);border-radius:0;background:none;box-shadow:none;text-align:left}
+html.L .pr-l>:first-child{border-top:0}
+html.L .pr-t{display:flex;align-items:center;gap:14px;min-height:76px;overflow:visible}
+html.L .pr-t .st,html.L .pr-b .q{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:12px;background:var(--plan);color:#fff;box-shadow:none}
+html.L .pr-t .st:after{display:none}
+html.L .pr-t .st .ic,html.L .pr-b .q .ic{width:22px;height:22px;filter:none}
+html.L .pr-t .tr{flex:1;min-width:0;padding:0}
+html.L .pr-t h3,html.L .pr-b b{font:700 16px/1.25 var(--fb);letter-spacing:0}
+html.L .pr-t .d,html.L .pr-b small{margin-top:3px;font-size:14px;line-height:1.35;color:var(--stins);text-wrap:pretty}
+html.L .pr-t .pret{flex:none;text-align:right;font:700 17px/1 var(--fb);color:#fff}
+html.L .pr-t .pret small{display:block;margin-top:4px;font:500 13px/1 var(--fb);color:var(--stins)}
+html.L .pr-t .btn{flex:none;min-height:44px}
+html.L .pr-b{display:flex;align-items:center;gap:14px}
+html.L .pr-mis{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;color:#fff;font:600 16px/1.3 var(--fb)}
+html.L .pr-mis .m{flex:1;font:inherit;color:inherit}
+html.L .pr-mis .m small{display:block;margin-top:2px;font-size:14px;font-weight:500;color:var(--stins)}
+html.L .pr-mis .p{font:600 16px/1 var(--fb);color:var(--stins);text-align:right}
+html.L .pr-mis .p .ic{width:20px;height:20px;color:#3ddc84}
+
+/* ---------- Profil ---------- */
+html.L .phero{display:flex;align-items:center;gap:16px;padding:0;background:none}
+html.L .phero .ph-av{width:72px;height:72px;box-shadow:none;background:var(--plan2)}
+html.L .phero h1{font:800 26px/1.15 var(--fb);letter-spacing:-.02em}
+html.L .phero small{font-size:15px;font-weight:500;color:var(--stins)}
+html.L .pstats{display:flex;gap:32px}
+html.L .pstats>div{display:grid;gap:2px}
+html.L .pstats b{font:800 22px/1.1 var(--fb);color:#fff}
+html.L .pstats small{font-size:14px;color:var(--stins)}
+html.L .drum{padding:0;background:none}
+html.L .drum .dr-cap h2{font:700 20px/1.2 var(--fb)}
+html.L .drum .dr-cap span{font:500 14px/1.2 var(--fb);color:var(--stins)}
+html.L .drum p{font-size:15px;color:var(--stins)}
+html.L .badges{display:flex;gap:14px;overflow-x:auto;margin:0 calc(-1*var(--gutterR)) 0 calc(-1*var(--gutter));padding:0 var(--gutter);scrollbar-width:none}
+html.L .badges::-webkit-scrollbar{display:none}
+html.L .badge{flex:none;width:84px;padding:0;background:none;box-shadow:none}
+html.L .badge small{font-size:13px;font-weight:500;color:var(--stins)}
+html.L .srow{padding:12px 0;min-height:56px;border-color:var(--linie)}
+html.L .srow b{font-weight:600;font-size:16px}
+html.L .srow small{font-size:14px;color:var(--stins)}
+html.L .tog i{background:var(--plan2);box-shadow:none}
+html.L .tog input:checked+i{background:var(--roz);box-shadow:none}
+html.L .seg{background:var(--plan);box-shadow:none;border-radius:12px}
+html.L .seg button{min-height:44px;font:600 15px/1 var(--fb);letter-spacing:0;text-transform:none;border-radius:10px;color:var(--stins)}
+html.L .seg button.on{color:#fff;background:var(--plan2);box-shadow:none;text-shadow:none}
+html.L .pliu{border-top:1px solid var(--linie)}
+html.L .pliu+.srow{border-top:1px solid var(--linie)}
+html.L .pliu summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;font-size:16px;font-weight:600;cursor:pointer;list-style:none}
+html.L .pliu summary::-webkit-details-marker{display:none}
+html.L .pliu summary .ic{width:20px;height:20px;color:var(--stins);transform:rotate(90deg);transition:transform .2s}
+html.L .pliu[open] summary .ic{transform:rotate(-90deg)}
+html.L .pliu>div{display:grid;gap:8px;padding-bottom:16px}
+html.L .pliu p{font-size:15px;line-height:1.45;color:var(--stins)}
+html.L .pliu p b{color:#fff}
+html.L .fine{font-size:13px;color:var(--stins);text-align:left}
+
+/* ---------- foaia de jos, vârsta, rezultatul unui joc ---------- */
+html.L .sheet-card{background:var(--plan);border:0;box-shadow:none;border-radius:22px 22px 0 0}
+html.L :is(.slip,.ar-foaie) h3{font:800 23px/1.2 var(--fb)}
+html.L .splash{background:var(--fund)}
+html.L .splash :is(canvas,.rays){display:none}
+html.L .splash-astro{filter:none}
+html.L .splash-logo{font-family:var(--fb)}
+html.L .splash-logo b{text-shadow:none}
+html.L .splash-logo span{color:#fff;letter-spacing:0}
+html.L .splash-bar{height:4px;padding:0;background:var(--plan2);box-shadow:none}
+html.L .splash-bar i{background:var(--roz);box-shadow:none}
+html.L .splash-varsta h1{font:700 20px/1.2 var(--fb)}
+html.L .splash-varsta button{min-height:60px;border-radius:16px;background:var(--plan);box-shadow:none}
+html.L .splash-varsta button:active{transform:scale(.985);background:var(--plan2);box-shadow:none}
+html.L .splash-varsta b{font:700 18px/1 var(--fb)}
+html.L .splash-varsta span{font-size:15px;font-weight:500;color:var(--stins)}
+html.L .splash .splash-varsta small{font-size:14px;color:var(--stins)}
+
+/* ---------- Nibiru tot anul și albumul: aceeași haină ---------- */
+html.L body :is(.pt,.ab){--fd:'Manrope',system-ui,sans-serif;--fu:var(--fd);--fb:var(--fd);--mut:var(--stins);--aur:#fff;--roz:#e5108a;background:var(--fund)}
+html.L body .pt :is(h1,h2),html.L body .ab :is(h1,h2){font-weight:800;letter-spacing:-.02em;text-shadow:none}
+html.L body .pt .pt-btn,html.L body .ab .ab-btn{min-height:56px;border-radius:16px;font:700 18px/1.2 var(--fd)!important;letter-spacing:0;text-transform:none;text-shadow:none;box-shadow:none!important}
+html.L body .pt .pt-btn:is(.aur,.roz),html.L body .ab .ab-btn.aur{color:#fff!important;background:var(--roz)!important}
+html.L body .pt .pt-btn.sters,html.L body .ab .ab-btn:not(.aur){background:var(--plan2)!important}
+html.L body .pt .pt-ecran{background:none}
+html.L body .pt .pt-rotund{background:var(--plan)!important;box-shadow:none}
+html.L body .pt .pt-cap:before{background:var(--fund)}
+html.L body .pt .pt-am{padding:0;background:none;box-shadow:none}
+html.L body .pt .pt-am b{font-weight:800;font-size:17px}
+html.L body .pt .pt-am span{font-weight:500;font-size:15px;color:var(--stins)}
+html.L body .pt .pt-mare{padding:0;overflow:visible;border-radius:0;background:none;box-shadow:none}
+html.L body .pt .pt-mare h2{margin:0;max-width:none;font-size:29px}
+html.L body .pt .pt-mare p{max-width:none;margin:8px 0 18px;font-weight:500;color:var(--stins)}
+html.L body .pt .pt-alt{font-weight:600;color:var(--stins);text-decoration:none}
+html.L body .pt .pt-tit h2,html.L body .pt .pt-ist h2{font-size:20px;font-weight:700}
+html.L body .pt .pt-et{padding:0;font:500 13px/1.2 var(--fd);letter-spacing:0;text-transform:none;color:var(--stins);background:none;box-shadow:none}
+html.L body .pt .pt-lista{gap:0;margin-top:6px}
+html.L body .pt :is(.pt-p,.pt-x){border-radius:0;background:none;box-shadow:none;border-top:1px solid var(--linie)}
+html.L body .pt .pt-lista>:first-child{border-top:0}
+html.L body .pt .pt-p-rand{min-height:72px;padding:12px 0!important}
+html.L body .pt .pt-p-rand span>b{font-weight:700;font-size:16px}
+html.L body .pt .pt-p-rand>em,html.L body .pt .pt-p-rand>em.azi{font-weight:700;font-size:17px}
+html.L body .pt .pt-p-rand>em small{font-weight:500;color:var(--stins)}
+html.L body .pt .pt-sig{border-radius:12px;font-weight:800;background:var(--c);box-shadow:none}
+html.L body .pt .pt-p .pt-cod{padding:0 0 16px}
+html.L body .pt .pt-cod input{background:var(--plan);box-shadow:none}
+html.L body .pt .pt-x{padding:16px 0}
+html.L body .pt .pt-card{background:var(--plan);box-shadow:none;border-radius:18px}
+html.L body .pt .pt-istoric{padding:0;background:none;border-radius:0}
+html.L body .ab .ab-ecran{background:none}
+html.L body .ab .ab-ecran header button{background:var(--plan);box-shadow:none}
+html.L body .ab .ab-e{font-size:29px}
+html.L body .ab .ab-start>p{color:var(--stins)}
+html.L body .ab .ab-ecran section h2{font-size:20px;font-weight:700}
+html.L body .ab .ab-prem{gap:0}
+html.L body .ab .ab-prem li{border-radius:0;background:none;box-shadow:none}
+html.L body .ab .ab-card{border-radius:18px;background:var(--plan);box-shadow:none}
+html.L body .ab .ab-drum i{font-weight:800;color:#fff;background:var(--plan2);box-shadow:none}
+html.L body .ab .ab-loc.sus{background:var(--plan2);box-shadow:none}
+html.L body .ab .ab-rand{font-weight:600}
+html.L body .ab .ab-rand>i{font-weight:700;background:none;color:var(--stins)}
+html.L body .ab .ab-et{padding:0;font:500 13px/1.2 var(--fd);letter-spacing:0;text-transform:none;color:var(--stins);background:none;box-shadow:none}
+
+/* ---------- retușuri: în liste butonul e liniștit, rozul rămâne pe confirmare; runda fără rame și străluciri ---------- */
+html.L .pr-t .btn-gold{background:var(--plan2)}
+html.L #v-bets .ar-ec{padding:0}
+html.L .erou .er-nota{text-align:left}
+html.L .erou .er-nota a{color:#fff;font-weight:600;text-decoration:none}
+html.L .ar-ov :is(.ov-dist,.ov-pr,.ov-nava,.ov-premiu,.ov-asc,.ov-duo div){border:0;background:var(--plan);box-shadow:none;border-radius:16px}
+html.L .ar-ov .ov-dist .v{background:var(--plan2);box-shadow:none;border:0}
+html.L .ar-ov .ov-dist .v i{background:rgba(255,255,255,.16)}
+html.L .ar-ov .ov-dist .v.bun{box-shadow:none}
+html.L .ar-ov .ov-dist .v.bun i{background:#1f9d5c}
+html.L .ar-ov .ov-premiu small{color:var(--stins);font-weight:500}
+html.L .ar-ov .ov-premiu .pi{color:#fff;background:var(--plan2);box-shadow:none}
+html.L .ar-ov .ov-inel,html.L .ar-ov .ov-inel svg{filter:none}
+html.L .ar-ov .ov-inel circle+circle{stroke:#fff;filter:none}
+html.L .ar-ov .ov-inel b{font-weight:800;text-shadow:none}
+html.L .ar-ov .ov-castig .n,html.L .ar-ov .ov-x3{font-weight:800;color:#fff;background:none;-webkit-text-fill-color:currentColor;text-shadow:none;filter:none}
+html.L .ar-ov .ov-castig .x{color:#fff;background:var(--plan2);box-shadow:none;transform:none}
+html.L .ar-ov .ov-bilet{box-shadow:none}
+html.L .ar-ov .ar-prag i{background:var(--roz)}
+html.L .ar-foaie .soc{background:none;box-shadow:none;border:0;padding:0}
+html.L #v-bets .ar-ec>*{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+html.L .ar-ov .ov-dist .v.bun{background:#14402d}

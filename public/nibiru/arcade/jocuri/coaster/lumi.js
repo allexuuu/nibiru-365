@@ -1,0 +1,12 @@
+/* Cele cinci lumi (plus tunelul saltului dintre ele): cer, lumină, ceață, culori și regulile pistei. */
+import { T } from '../../nucleu/lume3d.js';
+const c = (r, g, b) => new T.Color(r, g, b);
+export const LUMI = {
+  orbita: { nume: 'Orbita', cer: 'space', rotit: 2.2, lumina: 'space', putere: .62, ceata: [0x0a0714, 9e-4], soare: [0xffd9b0, 2.6, [-.5, .55, .5]], led: [c(1.3, .5, .08), c(1.2, .1, .55)], spate: 0x8d2f1c, nuanta: [1.04, .98, 1.06], portal: [.6, .2, 1.3], pista: { spatiu: true, start: 60, jos: -110, sus: 190, lung: 2500, feluri: ['viraj', 'viraj', 'deal', 'panta', 'bucla', 'surub'] } },
+  desert: { nume: 'Deșert', cer: 'desert', rotit: 0, lumina: 'desert', putere: .8, ceata: [0x9c7a68, .0012], soare: [0xffdcb4, 4.4, [.55, .42, .5]], led: [c(.1, .55, 1), c(.9, .1, .5)], spate: 0xb5472c, nuanta: [1.03, .99, .99], portal: [1.3, .38, .05], pista: { start: 40, jos: 24, sus: 150, lung: 2400, feluri: ['viraj', 'viraj', 'deal', 'deal', 'panta', 'bucla'] } },
+  luna: { nume: 'Luna', cer: 'moon', rotit: 1.2, lumina: 'moon', putere: .5, ceata: [0x05060a, .0011], soare: [0xfff4e4, 4.6, [.7, .5, .35]], led: [c(.15, .7, 1.3), c(.55, .25, 1.3)], spate: 0xd9d9dd, nuanta: [.98, 1, 1.06], portal: [.15, .7, 1.3], pista: { start: 44, jos: 24, sus: 170, lung: 2400, feluri: ['viraj', 'deal', 'panta', 'bucla', 'surub', 'viraj'] } },
+  apus: { nume: 'Apus', cer: 'sunset', rotit: 1.3, lumina: 'sunset', putere: 1, ceata: [0x9a8ba6, .0016], soare: [0xffc58a, 3.6, [.35, .22, -1]], led: [c(1.2, .6, .25), c(1.1, .25, .5)], spate: 0x3a2a24, nuanta: [1.03, .98, 1.02], portal: [1.2, .75, .25], pista: { start: 50, jos: 16, sus: 170, lung: 2500, feluri: ['viraj', 'viraj', 'deal', 'panta', 'bucla', 'surub'] } },
+  tunel: { nume: 'Tunel', cer: 'space', rotit: 0, lumina: 'neon', putere: .55, ceata: [0x12051c, .0042], soare: [0xff7ad0, .6, [0, 1, 0]], led: [c(1.3, .08, .7), c(.1, .6, 1.4)], spate: 0xb9b4c8, nuanta: [1.04, .96, 1.1], portal: [1.3, .08, .7], pista: { spatiu: true, start: 0, jos: -120, sus: 120, lung: 1700, feluri: ['viraj', 'viraj', 'deal', 'surub'] } },
+};
+export const IDURI = Object.keys(LUMI);
+export const SALT = { nume: 'Salt', cer: 'space', rotit: 0, lumina: 'neon', putere: 1, ceata: [0x0a0312, .0035], soare: [0xff9ad0, 1, [0, 1, .2]], led: [c(1.3, .5, .1), c(1.2, .1, .6)], spate: 0x1c1822, nuanta: [1.04, .97, 1.06], pista: { spatiu: true, start: 0, jos: -9e3, sus: 9e3, lung: 2600, desparte: false } };

@@ -1,0 +1,50 @@
+{
+  "_ajutor": "Tot ce ține de album stă aici. Cum se schimbă în 5 minute: ALBUM.md",
+  "id": "album-exemplu",
+  "exemplu": true,
+  "reclama": false,
+  "artist": "Artistul tău",
+  "titlu": "Albumul",
+  "coperta": null,
+  "linkAlbum": "",
+
+  "inchideLa": "2026-12-20T20:00:00+02:00",
+  "incercariPeZi": 5,
+  "steleInsigna": 10,
+  "insigna": "Am trecut prin tot albumul",
+  "pauzaMaximaSecunde": 20,
+  "varstaPremii": 18,
+  "probaLaStand": 50,
+
+  "duel": {
+    "intrebare": "Asculți des muzică românească?",
+    "da": "cei care ascultă des", "nu": "cei care ascultă rar",
+    "daScurt": "Ascultă des", "nuScurt": "Ascultă rar",
+    "peZi": 3, "puncte": 2, "minim": 20, "sala": [2, 3],
+    "promisiune": "Piesa aleasă se cântă la Nibiru, vara."
+  },
+
+  "unde": "la standul Nibiru Play",
+  "premii": [
+    { "de": 1, "pana": 1, "nume": "Vinil semnat", "desen": "vinil" },
+    { "de": 2, "pana": 3, "nume": "Hanorac", "desen": "hanorac" },
+    { "de": 4, "pana": 10, "nume": "Tricou", "desen": "tricou" }
+  ],
+
+  "piese": [
+    { "nume": "Piesa 1", "hit": true, "bpm": 100, "stil": "pop", "ton": 57, "sunet": null, "culori": ["#ff2fa8", "#ff8ad0", "#3a0b4a"],
+      "ritm": ["........x...x...", "x...x...x...x...", "x...X...x...X...", "x...x...x.x.x...", "x...X...x...S..."] },
+    { "nume": "Piesa 2", "bpm": 112, "stil": "dans", "ton": 53, "sunet": null, "culori": ["#9a5cff", "#cfb0ff", "#1d0c57"],
+      "ritm": ["x.......x...x...", "x...x.x.x...x.x.", "x...x...x.s.x...", "x...x.x.X...x.x.", "x.x.x...x...S..."] },
+    { "nume": "Piesa 3", "bpm": 124, "stil": "latino", "ton": 55, "sunet": null, "culori": ["#ff8a2b", "#ffc27a", "#4a1020"],
+      "ritm": ["x.......x.......", "x..x..x...x.x...", "x..x..X...s.x...", "x..x..x...x.x...", "x..x..x...s.x...", "x..x..X...x.S..."] },
+    { "nume": "Piesa 4", "bpm": 92, "stil": "noapte", "ton": 50, "sunet": null, "culori": ["#3fd2ff", "#a6ecff", "#081f4d"],
+      "ritm": ["x.......x...s...", "x.....x.x.xx....", "X...x...x.xxx...", "x...X...x...S..."] },
+    { "nume": "Piesa 5", "bpm": 132, "stil": "club", "ton": 52, "sunet": null, "culori": ["#ff3f7d", "#ff9fbd", "#470826"],
+      "ritm": ["x.......x...x...", "x.x.X...x.x.s...", "X...x.x.X...x.x.", "x.x.s...x.x.s...", "x.x.x.x.X...X...", "X.x.X...x.x.S..."] },
+    { "nume": "Piesa 6", "bpm": 140, "stil": "final", "ton": 57, "sunet": null, "culori": ["#ffc53d", "#ffe9a8", "#4b0d4f"],
+      "ritm": ["x.......x...s...", "x...x.x.X...x.x.", "x..x..x.s.x.X...", "x.x.x.x.X...X...", "x.x.s...x.x.s...", "x.x.x.x.X...x.x.", "X.s.x...X.s.x...", "x.x.x.x.X.x.S..."] }
+  ],
+
+  "clasamentExemplu": [["Cometa Cluj", 4310], ["Racheta Iași", 3720], ["Luna Plină", 3180], ["Echipa Saturn", 2640], ["Orbita 9", 2210], ["Valul Roz", 1850], ["Praf de Stele", 1490], ["Nava Mamă", 1160], ["Marte Sud", 840], ["Sateliții", 610]]
+}

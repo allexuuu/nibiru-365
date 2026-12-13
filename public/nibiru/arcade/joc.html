@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8">
+<script>
+/* Jocurile cu pariuri sunt doar la 18+. La adresa directă se uită la vârsta aleasă în aplicație, la fel ca YËAT și One Shot. */
+(() => { const j = new URLSearchParams(location.search).get('joc'), v = /copil|14|18/.exec(localStorage.getItem('nbr_varsta') || '')?.[0];
+  if (top === self && (!v || v === 'copil' || ['galaxy', 'racheta', 'escape', 'yeat', 'oneshot'].includes(j) && v !== '18')) location.replace('/nibiru/#/games');
+  else if (top === self && ['galaxy', 'racheta'].includes(j)) location.replace('/nibiru/#/play/' + j); })();   // pariurile se deschid doar din aplicație, care știe dacă sunt ascunse
+</script>
+<title>Nibiru 365</title><link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#06020c">
+<link href="/nibiru/arcade/stil/fonturi.css" rel="stylesheet"><link href="/nibiru/arcade/stil/baza.css" rel="stylesheet"><link href="/nibiru/arcade/stil/ecrane.css" rel="stylesheet"><link href="/nibiru/arcade/stil/joc.css" rel="stylesheet">
+<style>html,body{height:100%;margin:0;background:#0d0710;overflow:hidden;overscroll-behavior:none}</style>
+<script src="/nibiru/arcade/gazda.js" type="module"></script>
+</head><body>
+<div aria-hidden="true" id="simboluri"></div><div hidden id="joc"></div><aside id="gazda" hidden></aside><header id="sus" hidden></header><nav id="jos" hidden></nav><div id="foi"></div><div role="status" id="mesaje"></div><canvas id="scantei"></canvas>
+</body></html>

@@ -1,0 +1,157 @@
+{
+  "_ajutor": "Tot ce ține de album stă aici. Cum se schimbă în 5 minute: ALBUM.md",
+  "id": "aproape-holy-molly",
+  "exemplu": true,
+  "reclama": false,
+  "artist": "Holy Molly",
+  "titlu": "aproape:",
+  "coperta": "/nibiru/album/aproape.jpg",
+  "linkAlbum": "https://music.apple.com/ro/album/aproape-ep/6813603900",
+  "inchideLa": "2026-12-20T20:00:00+02:00",
+  "incercariPeZi": 5,
+  "steleInsigna": 10,
+  "insigna": "Am trecut prin tot albumul",
+  "pauzaMaximaSecunde": 20,
+  "varstaPremii": 18,
+  "probaLaStand": 50,
+  "duel": {
+    "intrebare": "Asculți deja Holy Molly?",
+    "da": "cei care ascultă deja Holy Molly",
+    "nu": "cei care nu ascultă încă Holy Molly",
+    "daScurt": "Ascultă deja",
+    "nuScurt": "Nu ascultă încă",
+    "peZi": 3,
+    "puncte": 2,
+    "minim": 20,
+    "sala": [
+      1,
+      4
+    ],
+    "promisiune": "Piesa aleasă se cântă la Nibiru, vara."
+  },
+  "unde": "la standul Nibiru Play",
+  "premii": [
+    {
+      "de": 1,
+      "pana": 1,
+      "nume": "Vinil semnat",
+      "desen": "vinil"
+    },
+    {
+      "de": 2,
+      "pana": 3,
+      "nume": "Hanorac",
+      "desen": "hanorac"
+    },
+    {
+      "de": 4,
+      "pana": 10,
+      "nume": "Tricou",
+      "desen": "tricou"
+    }
+  ],
+  "piese": [
+    {
+      "nume": "am ajuns",
+      "bpm": 123,
+      "stil": "latino",
+      "ton": 55,
+      "sunet": "/nibiru/duel/sunet/p5.m4a",
+      "culori": [
+        "#ff5a4d",
+        "#ffd0c8",
+        "#3a0a10"
+      ],
+      "ritm": [
+        "........x...x...",
+        "x...x...x...x...",
+        "x...X...x.x.x...",
+        "x...x...X...x...",
+        "x.x.x...x...X...",
+        "x...X...x.x.x...",
+        "x.x.x...x...S..."
+      ]
+    },
+    {
+      "nume": "proastă",
+      "bpm": 138,
+      "stil": "club",
+      "ton": 52,
+      "sunet": "/nibiru/duel/sunet/p3.m4a",
+      "culori": [
+        "#e8202f",
+        "#ff9aa2",
+        "#3d0509"
+      ],
+      "ritm": [
+        "x.......x.......",
+        "x...x...x...x...",
+        "x...X...x...x...",
+        "x...x...x...s...",
+        "x...x.x.X...x...",
+        "x...x...x...X...",
+        "x.x.x...s...x...",
+        "x...X...x...S..."
+      ]
+    },
+    {
+      "nume": "nu ne-am cunoscut",
+      "bpm": 80,
+      "stil": "noapte",
+      "ton": 50,
+      "sunet": "/nibiru/duel/sunet/p2.m4a",
+      "culori": [
+        "#b9c6e8",
+        "#eef2ff",
+        "#141a33"
+      ],
+      "ritm": [
+        "x...x...x...x...",
+        "x...x.x.X...x...",
+        "x.x.x...s...x.x.",
+        "x...X...x.x.x...",
+        "x.x.x...x...S..."
+      ]
+    },
+    {
+      "nume": "5 minute",
+      "hit": true,
+      "bpm": 88,
+      "stil": "pop",
+      "ton": 57,
+      "sunet": "/nibiru/duel/sunet/p1.m4a",
+      "culori": [
+        "#ff2fa8",
+        "#ffb0de",
+        "#3a0b2e"
+      ],
+      "ritm": [
+        "x...x...x...x...",
+        "x...X...x.x.x...",
+        "x.x.x...s...x.x.",
+        "x...X...x.x.X...",
+        "x.x.x...x...S..."
+      ]
+    },
+    {
+      "nume": "paranoia",
+      "bpm": 82,
+      "stil": "final",
+      "ton": 53,
+      "sunet": "/nibiru/duel/sunet/p4.m4a",
+      "culori": [
+        "#ffffff",
+        "#ffd9dc",
+        "#2a0c14"
+      ],
+      "ritm": [
+        "x...x...x.x.x...",
+        "x.x.X...x...x.x.",
+        "x...X...x.x.s...",
+        "x.x.x.x.X...x...",
+        "x.x.X...x.x.S..."
+      ]
+    }
+  ],
+  "clasamentExemplu": []
+}

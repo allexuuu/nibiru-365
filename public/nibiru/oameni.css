@@ -1,0 +1,253 @@
+/* „Cu cine mergi?”: teancul, potrivirea, mesajele. Se sprijină pe simplu.css și planeta.css; culoarea vine doar din planete. */
+@property --a{syntax:'<color>';inherits:true;initial-value:#a03cff}
+html.L .screen[data-screen=oameni]{overflow-x:clip}
+html.L #v-oameni{gap:0}
+html.L .oa-plin :is(.topbar,.tabbar,.fara,.host){display:none!important}
+html.L .oa-plin footer.legal{display:none}
+html.L:has(>.oa-plin){overscroll-behavior-y:none}   /* în Safari, trasul în sus al cartonașului mișca toată pagina */
+html.L .oa-plin .view{min-height:0;padding-top:calc(4px + env(safe-area-inset-top,0px));padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+html.L .oa-plin .ar-toast{bottom:auto;top:calc(58px + env(safe-area-inset-top,0px))}   /* jos sunt butoanele și câmpul de scris */
+html.L .oa-voce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.L .oa-ec{position:relative;display:flex;flex-direction:column;width:100%;max-width:440px;min-height:calc(100dvh - 18px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));margin:0 auto;transition:--a .6s}
+html.L .oa-sus{display:flex;align-items:center;gap:4px;height:48px;flex:none}
+html.L .oa-sus .iconbtn{flex:none;width:44px;height:44px;position:relative;border:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+html.L .oa-sus>.iconbtn{margin-left:-12px}
+html.L .oa-sus .iconbtn .ic{width:25px;height:25px}
+html.L .oa-sus h1{font:800 22px/1.1 var(--fb);letter-spacing:-.02em}
+html.L .oa-dr{display:flex;gap:6px;margin:0 -8px 0 auto}
+html.L .oa-eu .pl-g{width:46px}
+html.L .oa-nr{display:grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#fff;color:var(--fund);font:800 12.500px/1 var(--fb);font-style:normal;font-variant-numeric:tabular-nums}
+html.L .oa-sus .oa-nr{position:absolute;right:0;top:2px}
+html.L em.oa-ex{display:inline-block;margin-left:10px;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.2);font:600 13px/1.2 var(--fb);font-style:normal;letter-spacing:0;vertical-align:middle;color:#fff}
+
+/* ---------- propoziția care e și filtru ---------- */
+html.L .oa-prop{margin:2px 0 12px}
+html.L .oa-prop button{display:block;width:100%;min-height:44px;font:800 clamp(21px,6.200vw,25px)/1.24 var(--fb);letter-spacing:-.03em;text-align:left;text-wrap:balance}
+html.L .oa-prop b{font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em;text-decoration-color:color-mix(in srgb,var(--a) 70%,#fff)}
+html.L .oa-prop small{display:block;margin-top:5px;font-size:15px;font-weight:500;line-height:1.3;letter-spacing:0;color:var(--stins)}
+
+/* ---------- cartonașul: o planetă cât un afiș ---------- */
+html.L .oa-teanc{position:relative;flex:1;min-height:340px;margin-bottom:22px}
+html.L .oa-cauta:is([data-fel=gol],[data-fel=cazut]) :is(.oa-teanc,.oa-but){display:none}
+html.L .oa-cauta:is([data-fel=teanc],[data-fel=cauta]) #oaStare{display:none}
+html.L .oa-cauta[data-fel=cauta] .oa-but{visibility:hidden}
+html.L .oa-card{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;border-radius:28px;color:#fff;background:radial-gradient(115% 62% at 50% 32%,color-mix(in srgb,var(--a) 74%,#1a0b28),color-mix(in srgb,var(--a) 34%,#170b22) 62%,color-mix(in srgb,var(--a) 20%,#150a1e));transform-origin:50% 100%;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .34s cubic-bezier(.2,.9,.3,1.12),opacity .3s}
+html.L .oa-card.sus{cursor:grab;transform-origin:50% 50%;will-change:transform}
+html.L .oa-card.sus.trag{cursor:grabbing}
+html.L .oa-card:is(.trag,.zboara),html.L .oa-teanc.trag .oa-card{transition:none}
+html.L .oa-card.zboara{z-index:9!important;pointer-events:none}
+html.L .oa-card:focus{outline:0}
+html.L .oa-card:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+html.L .oa-card:before{content:"";position:absolute;inset:0;background:radial-gradient(1.500px 1.500px at 12% 24%,#fff,transparent 60%),radial-gradient(1px 1px at 44% 6%,#fff,transparent 60%),radial-gradient(1px 1px at 88% 40%,#fff,transparent 60%),radial-gradient(1.500px 1.500px at 74% 12%,#fff,transparent 60%),radial-gradient(1px 1px at 6% 48%,#fff,transparent 60%),radial-gradient(1px 1px at 30% 14%,#fff,transparent 60%);opacity:.65;pointer-events:none}
+html.L .oa-card:not(.sus):after{content:"";position:absolute;inset:0;background:#0b0411;opacity:var(--um,0);pointer-events:none}
+html.L .oa-cp{position:relative;flex:1 1 0;min-height:0;container-type:size}
+html.L .oa-cp .pl-g{position:absolute;left:50%;top:54%;width:min(124cqw,138cqh);transform:translate(-50%,-50%);pointer-events:none}
+html.L .oa-card header{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:16px 18px;font-weight:700;pointer-events:none}
+html.L .oa-card header span{padding-top:3px;font-size:17px;letter-spacing:-.01em}
+html.L .oa-card header b{font:800 34px/1 var(--fb);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+html.L .oa-card header small{margin-left:.12em;font-size:.6em;letter-spacing:0}
+html.L .oa-card header i{display:block;margin-top:3px;font:600 13.500px/1.2 var(--fb);letter-spacing:0;text-align:right}
+html.L .oa-cj{position:relative;padding:0 18px 18px}
+html.L .oa-card h2{font:800 clamp(34px,10vw,42px)/1.02 var(--fb);letter-spacing:-.045em;overflow-wrap:anywhere}
+html.L .oa-te{display:inline-block;margin-bottom:8px;padding:6px 12px;border-radius:99px;background:#fff;color:var(--fund);font:700 15px/1.2 var(--fb);font-style:normal}
+html.L .oa-loc{margin-top:4px;font-size:18px;font-weight:700;letter-spacing:-.01em}
+html.L .oa-com{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:15px;font-weight:600}
+html.L .oa-com small{margin-right:3px;font-size:15px;font-weight:500;opacity:.78}
+html.L .oa-com span{padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.17);line-height:1.2}
+html.L :is(.oa-card,.oa-det) dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:12px 0 0;font-size:15px;line-height:1.35}
+html.L :is(.oa-card,.oa-det) dt{font-weight:500;opacity:.78}
+html.L :is(.oa-card,.oa-det) dd{margin:0;font-weight:600}
+html.L .oa-card :is(dl,.oa-sem){padding-right:46px}
+html.L .oa-sem{margin-top:8px;font-size:15px;line-height:1.35;font-weight:600}
+html.L .oa-i{position:absolute;right:10px;bottom:12px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(10,4,18,.34)}
+html.L .oa-i .ic{width:22px;height:22px}
+/* ce se întâmplă dacă dai drumul */
+html.L .oa-st{position:absolute;z-index:3;top:21%;padding:12px 20px 13px;border-radius:18px;font:800 32px/1 var(--fb);letter-spacing:-.04em;opacity:0;pointer-events:none}
+html.L .oa-st.da{left:18px;background:#fff;color:var(--fund);opacity:var(--da,0);transform:rotate(-7deg) scale(calc(.72 + var(--da,0)*.28))}
+html.L .oa-st.nu{right:18px;background:#150a1e;color:#fff;opacity:var(--nu,0);transform:rotate(7deg) scale(calc(.72 + var(--nu,0)*.28))}
+html.L .oa-card.peste .oa-st{animation:oaPrag .26s cubic-bezier(.2,1.800,.4,1)}
+@keyframes oaPrag{from{scale:1}45%{scale:1.16}to{scale:1}}
+
+html.L .oa-but{display:grid;grid-template-columns:56px 1fr 1.350fr;gap:10px;flex:none}
+html.L .oa-but .btn-lg{padding:0 12px}
+html.L .oa-but [data-oa=saluta]{transform:scale(calc(1 + var(--da,0)*.05));opacity:calc(1 - var(--nu,0)*.55)}
+html.L .oa-but [data-oa=treci]{transform:scale(calc(1 + var(--nu,0)*.05));opacity:calc(1 - var(--da,0)*.55)}
+html.L .oa-but .btn:active{transform:scale(.97)}
+html.L .oa-in{display:grid;place-items:center;height:56px;border-radius:16px;background:var(--plan2);transition:opacity .2s}
+html.L .oa-in:disabled{opacity:.35}
+html.L .oa-in .ic{width:23px;height:23px}
+html.L .oa-but kbd{display:none;font:600 16px/1 var(--fb);opacity:.65}
+@media(hover:hover) and (pointer:fine){html.L .oa-but kbd{display:inline}}
+html.L .oa-schelet{align-items:center;justify-content:flex-end;gap:12px;padding:0 18px 26px;background:var(--plan)}
+html.L .oa-schelet .pl-stinsa{margin:auto;width:min(60%,38vh);animation:oaAdie 1.100s ease-in-out infinite alternate}
+html.L .oa-schelet i{align-self:flex-start;width:44%;height:34px;border-radius:12px;background:var(--plan2)}
+html.L .oa-schelet i+i{width:60%;height:18px;border-radius:9px}
+html.L .oa-schelet i+i+i{width:36%}
+@keyframes oaAdie{to{transform:scale(.78);opacity:.6}}
+
+/* ---------- când nu e nimeni, fără semnal, ascuns ---------- */
+html.L .oa-stare{flex:1;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:14px;padding:8px 0 24px;text-align:center}
+html.L .oa-stare :is(h1,h2){font:800 32px/1.12 var(--fb);letter-spacing:-.035em;text-wrap:balance}
+html.L .oa-stare>p:not(.ac-nota){max-width:22em;font-size:17px;line-height:1.45;color:var(--stins);text-wrap:balance}
+html.L .oa-stare .btn-lg{margin-top:14px}
+html.L .oa-stare .btn-lg+.btn-lg{margin-top:-4px}
+html.L .oa-singur{position:relative;display:grid;place-items:center;width:min(100%,340px);margin:-10px 0 4px}
+html.L .oa-singur .pl-g{grid-area:1/1;width:54%}
+html.L .oa-singur svg{grid-area:1/1;width:100%;fill:none;stroke:rgba(255,255,255,.34);stroke-width:1.500;transform:rotate(-9deg)}
+html.L .oa-singur circle{fill:var(--fund);stroke:#fff;stroke-dasharray:4 5;stroke-linecap:round}
+
+/* ---------- fișa: o propoziție ---------- */
+html.L .oa-fisa:before,html.L .oa-cauta:before{content:"";position:fixed;z-index:-1;inset:0;background:radial-gradient(90% 46% at 50% 0,color-mix(in srgb,var(--a) 30%,transparent),transparent);pointer-events:none}
+html.L :is(.oa-fisa,.oa-cauta:is([data-fel=teanc],[data-fel=cauta])){height:calc(100dvh - 18px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+html.L .oa-fisa>*{flex-shrink:0}
+html.L .oa-fisa .oa-fp{flex:0 1 290px;min-height:96px;container-type:size;display:grid;place-items:center;margin:-26px 0 -2px;pointer-events:none}
+html.L .oa-fp .pl-g{width:min(100cqw,110cqh)}
+html.L .oa-fraza{position:relative;z-index:1;font:800 clamp(25px,7.400vw,31px)/1.38 var(--fb);letter-spacing:-.035em;text-wrap:pretty}
+html.L .oa-fraza a{display:inline;padding:2px 0;font:inherit;letter-spacing:inherit;text-align:left;color:var(--stins);text-decoration:underline dashed;text-decoration-thickness:2px;text-underline-offset:.2em;text-decoration-color:rgba(255,255,255,.4)}
+html.L .oa-fraza a.da{color:#fff;text-decoration:underline solid;text-decoration-thickness:2.500px;text-decoration-color:color-mix(in srgb,var(--a) 75%,#fff)}
+html.L .oa-fraza a:active{opacity:.6}
+html.L .oa-fund{display:grid;gap:12px;margin-top:auto;padding-top:22px}
+html.L .oa-fund .ac-nota{font-size:13px;line-height:1.42}
+html.L .oa-fund .pl-subsol{margin:-6px 0 -8px}
+
+/* ---------- foile ---------- */
+html.L .sheet:has(.oa-f){padding-bottom:var(--kb,0px)}
+html.L .sheet:has(.oa-f) .sheet-card{max-height:calc(var(--vvh,100dvh) - 24px);max-height:min(88dvh,calc(var(--vvh,100dvh) - 24px))}
+html.L .oa-f{gap:14px;animation:oaFoaie .26s cubic-bezier(.16,1,.3,1)}
+@keyframes oaFoaie{from{opacity:0;transform:translate3d(22px,0,0)}}
+html.L .oa-f>p:not(.slip-err,.pl-subsol,.ac-nota){margin-top:-4px;font-size:16px;line-height:1.45;color:var(--stins)}
+html.L .oa-f .ar-in{width:100%;padding:0 16px;border:0;outline:0;color:#fff;background:var(--plan2);font-size:18px}
+html.L .oa-f .ar-in::placeholder{color:#9c88ad}
+html.L .oa-f .slip-err{margin-top:-6px;color:#ff9aa8;font-weight:600}
+html.L .oa-f .btn:disabled{opacity:.4}
+html.L .oa-f .btn-lg{margin-top:6px}
+html.L .oa-f .btn-lg+.btn-lg{margin-top:-4px}
+html.L .oa-f .rand{min-height:60px}
+html.L .oa-f .rand+.rand{border-top:1px solid var(--linie)}
+html.L .oa-aleg{display:flex;flex-wrap:wrap;gap:8px}
+html.L .oa-aleg button{min-height:46px;padding:0 16px;border-radius:23px;background:var(--plan2);font:600 16px/1.2 var(--fb);color:#fff;transition:background .15s,color .15s}
+html.L .oa-aleg button:active{transform:scale(.96)}
+html.L .oa-aleg button.da{background:#fff;color:var(--fund)}
+html.L .oa-aleg .oa-mai{background:none;color:var(--stins)}
+html.L .oa-aleg.mari{display:grid}
+html.L .oa-aleg.mari button{display:flex;align-items:center;justify-content:space-between;min-height:60px;padding:0 18px;border-radius:16px;font-size:18px;font-weight:700}
+html.L .oa-aleg.mari .ic{width:22px;height:22px;opacity:0}
+html.L .oa-aleg.mari .da .ic{opacity:1;stroke-width:3}
+html.L .oa-co{position:relative;display:block}
+html.L .oa-co .ic{position:absolute;left:15px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--stins);pointer-events:none}
+html.L .oa-co .ar-in{padding-left:45px}
+html.L .oa-orase{display:grid}
+html.L .oa-orase:empty{display:none}
+html.L .oa-orase button{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:50px;padding:14px 2px;text-align:left;font-size:17px;border-top:1px solid var(--linie)}
+html.L .oa-orase button:first-child{border-top:0}
+html.L .oa-orase b{font-weight:700}
+html.L .oa-orase span{flex:none;font-size:15px;color:var(--stins)}
+html.L .oa-orase p{padding:12px 2px;font-size:16px;color:var(--stins)}
+html.L .oa-fo{min-height:min(470px,60dvh);align-content:start}
+html.L .oa-filtru{gap:20px}
+html.L .oa-filtru section{display:grid;gap:10px}
+html.L .oa-filtru h4{font:600 15px/1.2 var(--fb);color:var(--stins)}
+html.L .oa-lipit{position:sticky;bottom:calc(-22px - env(safe-area-inset-bottom,0px));margin:0 -20px calc(-22px - env(safe-area-inset-bottom,0px));padding:8px 20px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--plan) 22%)}
+html.L .oa-dc{display:flex;align-items:center;gap:12px}
+html.L .oa-dc .pl-g{width:92px;margin:-12px 0 -12px -16px}
+html.L .oa-dc h3{padding:0;font-size:28px;letter-spacing:-.03em}
+html.L .oa-dc small{font-size:16px;font-weight:600}
+html.L .oa-f .oa-expl{font-size:17px!important;line-height:1.4!important;color:#fff!important}
+html.L .oa-det dl{margin:0;gap:9px 14px;font-size:16px}
+html.L .oa-det .pl-subsol{margin:-6px 0 -10px}
+
+/* ---------- v-ați salutat amândoi ---------- */
+html.L .oa-per{position:fixed;inset:0;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);justify-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 20px calc(18px + env(safe-area-inset-bottom,0px));overflow:hidden;text-align:center}
+html.L .oa-per:before{content:"";position:absolute;inset:0;background:radial-gradient(70% 46% at 22% 34%,color-mix(in srgb,var(--b) 62%,transparent),transparent),radial-gradient(70% 46% at 78% 34%,color-mix(in srgb,var(--a) 62%,transparent),transparent);animation:oaAprins 1.700s ease-out}
+@keyframes oaAprins{0%{opacity:.2}62%{opacity:.35}72%{opacity:1;filter:brightness(2.200)}100%{opacity:1;filter:none}}
+html.L .oa-orb{position:relative;width:min(100vw,560px);height:100%;isolation:isolate}
+html.L .oa-orb .pl-g{position:absolute;left:50%;top:50%;width:min(62%,40vh);transform:translate(-50%,-50%);will-change:transform}
+html.L .oa-orb svg{position:absolute;z-index:0;left:50%;top:50%;width:100%;transform:translate(-50%,-50%) rotate(-10deg);overflow:visible;fill:none;stroke:#fff;stroke-width:1.600;opacity:.85}
+html.L .oa-orb ellipse{stroke-dasharray:1;stroke-dashoffset:1}
+html.L .oa-orb.prins ellipse{stroke-dashoffset:0;transition:stroke-dashoffset .9s cubic-bezier(.3,.6,.2,1)}
+html.L .oa-orb:after{content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;border:2px solid #fff;opacity:0}
+html.L .oa-orb.prins:after{animation:oaUnda .9s cubic-bezier(.1,.7,.3,1)}
+@keyframes oaUnda{0%{opacity:.9;transform:none}100%{opacity:0;transform:scale(16)}}
+html.L .oa-ps{position:relative;display:grid;justify-items:center;gap:8px;width:min(100%,440px)}
+html.L .oa-ps h1{font:800 clamp(36px,10.200vw,50px)/1 var(--fb);letter-spacing:-.05em;text-wrap:balance}
+html.L .oa-ps p{font-size:19px;font-weight:600;line-height:1.35}
+html.L .oa-ps .oa-pp{font-size:16px;font-weight:500;color:#e2d6ea}
+html.L .oa-ps .oa-pp b{color:#fff;font-weight:800}
+html.L .oa-ps .btn-primary{margin-top:14px}
+html.L .oa-ps>*{animation:plIntra .55s cubic-bezier(.16,1,.3,1) calc(1.050s + var(--i,0)*70ms) backwards}
+html.L .oa-ps>:nth-child(2){--i:1}html.L .oa-ps>:nth-child(3){--i:2}html.L .oa-ps>:nth-child(4){--i:3}html.L .oa-ps>:nth-child(5){--i:4}
+
+/* ---------- mesajele ---------- */
+html.L .oa-lista .oa-sus{margin-bottom:10px}
+html.L .oa-r{min-height:76px}
+html.L .oa-r+.oa-r{border-top:1px solid var(--linie)}
+html.L .oa-r .r-t{gap:2px}
+html.L .oa-r .r-t b{font-size:17px}
+html.L .oa-r .r-t small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+html.L .oa-r.nou .r-t small{color:#fff;font-weight:600}
+html.L .oa-cand{display:grid;justify-items:end;gap:6px;align-self:center}
+html.L .oa-cand small{font-size:13.500px!important}
+html.L .oa-sal{margin-bottom:6px;padding:0 14px;min-height:72px;border-radius:20px;background:var(--plan)}
+html.L .oa-sal .r-ic{background:var(--plan2)!important}
+html.L .oa-taiat{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+html.L .oa-conv{position:fixed;z-index:3;left:0;right:0;top:var(--vvt,0);height:var(--vvh,100dvh);display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,600px);justify-content:center;padding:calc(4px + env(safe-area-inset-top,0px)) var(--gutterR) 0 var(--gutter);background:var(--fund)}
+html.L .oa-conv:before{content:"";position:absolute;inset:0;background:radial-gradient(100% 34% at 50% 0,color-mix(in srgb,var(--a) 26%,transparent),transparent);pointer-events:none}
+html.L .oa-conv>*{position:relative}
+html.L .oa-conv .oa-sus{height:56px}
+html.L .oa-cine{display:flex;align-items:center;gap:8px;min-width:0}
+html.L .oa-cine .pl-g{width:58px;margin:-6px -2px -6px -10px}
+html.L .oa-cine span:not(.pl-g){display:grid;gap:1px;min-width:0}
+html.L .oa-cine b{font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+html.L .oa-cine small{font-size:14px;color:var(--stins)}
+html.L .oa-log{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:3px;padding:14px 0 10px;outline-offset:-3px;-webkit-mask:linear-gradient(transparent,#000 14px);mask:linear-gradient(transparent,#000 14px)}
+html.L .oa-log>:first-child{margin-top:auto}
+html.L .oa-inc{display:grid;justify-items:center;gap:2px;padding:18px 0 14px;text-align:center}
+html.L .oa-inc .pl-g{width:min(150px,21dvh)}
+html.L .oa-log.gol>:first-child{margin-top:auto}
+html.L .oa-log.gol>:last-child{margin-bottom:auto}
+html.L .oa-inc p{max-width:19em;font-size:15px;line-height:1.4;color:var(--stins);text-wrap:balance}
+html.L .oa-zi{align-self:center;margin:12px 0 8px;font-size:13.500px;font-weight:600;color:var(--stins)}
+html.L .oa-prim{align-self:center;max-width:17em;padding:6px 0 26px;font-size:20px;font-weight:700;line-height:1.3;letter-spacing:-.02em;text-align:center;text-wrap:balance}
+html.L .oa-m{display:grid;justify-items:start;max-width:80%;align-self:flex-start}
+html.L .oa-m.eu{justify-items:end;align-self:flex-end}
+html.L .oa-m p{padding:10px 14px 11px;border-radius:20px;background:var(--plan2);font-size:16.500px;line-height:1.36;white-space:pre-wrap;overflow-wrap:anywhere}
+html.L .oa-m.eu p{background:#fff;color:var(--fund);font-weight:500}
+html.L .oa-m.ultim p{border-bottom-left-radius:6px}
+html.L .oa-m.eu.ultim p{border-radius:20px 20px 6px 20px}
+html.L .oa-m.ultim{margin-bottom:9px}
+html.L .oa-m small{padding:4px 6px 0;font-size:12.500px;color:var(--stins)}
+html.L .oa-m small button{min-height:32px;font:600 14px/1.2 var(--fb);color:#ff9aa8}
+html.L .oa-m.pleaca p{opacity:.72}
+html.L .oa-m.nou{animation:oaMesaj .3s cubic-bezier(.16,1,.3,1)}
+@keyframes oaMesaj{from{opacity:0;transform:translate3d(0,16px,0) scale(.96)}}
+html.L .oa-jos{position:absolute!important;justify-self:center;bottom:86px;min-height:44px;padding:0 18px;border-radius:22px;background:#fff;color:var(--fund);font:700 15px/1 var(--fb);box-shadow:0 0 0 5px var(--fund)}
+html.L .oa-scrie{display:flex;align-items:flex-end;gap:8px;padding:6px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+html.L .oa-scrie textarea{flex:1;min-width:0;min-height:50px;max-height:132px;padding:13px 18px;border:0;outline:0;border-radius:25px;resize:none;color:#fff;background:var(--plan2);font:500 17px/1.42 var(--fb);scrollbar-width:none}
+html.L .oa-scrie textarea::placeholder{color:#b3a2c1}
+html.L .oa-scrie textarea:focus{box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+html.L .oa-scrie button{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;color:#b3a2c1;background:var(--plan2);transition:background .15s,transform .15s}
+html.L .oa-scrie.are button{color:#fff;background:var(--roz)}
+html.L .oa-scrie button:active{transform:scale(.92)}
+html.L .oa-scrie .ic{width:24px;height:24px;stroke-width:2.500}
+
+/* ---------- telefoane scunde, calculator, mișcare redusă ---------- */
+@media(max-height:760px){html.L .oa-sem{display:none}html.L .oa-teanc{margin-bottom:18px}html.L .oa-prop{margin-bottom:10px}html.L .oa-com{margin-top:9px}html.L .oa-card dl{margin-top:9px;gap:2px 12px}html.L .oa-cj{padding-bottom:15px}}
+@media(max-height:680px){html.L .oa-card h2{font-size:32px}html.L .oa-loc{font-size:17px;margin-top:2px}html.L .oa-card header{padding:13px 16px}html.L .oa-card header b{font-size:30px}html.L .oa-fraza{font-size:24px;line-height:1.34}html.L .oa-fund{padding-top:12px;gap:9px}html.L .oa-stare :is(h1,h2){font-size:28px}html.L .oa-ps h1{font-size:36px}}
+@media(min-width:700px){html.L .oa-ec{min-height:calc(100dvh - 40px);max-width:460px}html.L .oa-plin .view{padding-top:14px;padding-bottom:26px}html.L :is(.oa-fisa,.oa-cauta:is([data-fel=teanc],[data-fel=cauta])){height:calc(100dvh - 40px)}html.L .oa-teanc{max-height:660px}html.L .oa-cauta{justify-content:center}html.L .oa-prop button{font-size:26px}html.L .oa-fraza{font-size:32px}html.L .oa-fisa{max-width:560px}html.L .oa-orb .pl-g{width:min(66%,44vh)}html.L .oa-prop button:hover b{text-decoration-color:#fff}}
+@media(prefers-reduced-motion:reduce){html.L #v-oameni *,html.L .oa-f{animation:none!important;transition:none!important}html.L .oa-orb.prins:after{display:none}}
+
+/* oamenii de exemplu au poză: pe tot cartonașul, cu planeta mică sus și textul pe umbra de jos */
+html.L .oa-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;pointer-events:none;-webkit-user-drag:none}
+html.L .oa-card.cu-poza:before{z-index:1;background:linear-gradient(#0b041199,#0b041100 19%,#0b041100 36%,#0b0411b8 60%,#0b0411f2 84%);opacity:1}
+html.L .cu-poza>:is(header,.oa-cp,.oa-cj,.oa-i,.oa-st){z-index:2}
+html.L .cu-poza header span{gap:6px}html.L .cu-poza header{text-shadow:0 1px 10px #0b0411b0}
+html.L .cu-poza header span:not(.pl-g){display:flex;align-items:center;gap:8px;padding:0}
+html.L .cu-poza header .pl-g{width:40px;height:40px;padding:0;margin:-4px 0 0 -6px}
+html.L .oa-chip{position:relative;display:block;flex:none;width:52px;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2.5px var(--a)}
+html.L .oa-chip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+html.L .oa-dc .oa-chip{width:76px;margin:0 4px 0 3px}
+html.L .oa-cine .oa-chip{width:40px}
+html.L .oa-r .oa-chip.pl-ric{width:44px;height:44px;margin-left:2px;border-radius:50%}
+html.L .oa-r .oa-chip.pl-ric img{inset:0;width:100%;height:100%}
+html.L .oa-orb .pl-g .oa-fata{visibility:visible;position:absolute;z-index:2;inset:auto;left:50%;top:50%;width:54%;height:54%;transform:translate(-50%,-50%);border-radius:50%;object-fit:cover;object-position:50% 12%;box-shadow:0 0 0 3px #fff}

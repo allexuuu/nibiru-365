@@ -1,0 +1,42 @@
+PERSONAJE: SURSE, AUTORI, LICENTE
+Toate modelele au fost modificate: simplificate, recolorate, recuplate pe un schelet comun, texturi recoapte.
+
+ALERGATORUL (runner.glb, m_runner.glb)
+- Hanorac: "HoodieBaseModel" de Marashe, CC BY 4.0
+  https://sketchfab.com/3d-models/hoodiebasemodel-340b9e30d622464d8a27bd732ab8b75a
+- Pantaloni: "Sweatpants" de andrei.ilie, CC BY 4.0
+  https://sketchfab.com/3d-models/sweatpants-7d9d047ebe724ec1ad99f317bbed04d4
+- Pantofi: "Salomon X Ultra 04W" (scanare) de inciprocal (inciprocal.com), CC BY 4.0. Recolorati negru, semnele de marca estompate.
+  https://sketchfab.com/3d-models/salomon-x-ultra-04w-2734560ce87a4f93bd64c61329257070
+- Manusi: "SRG Glove" de SrGeneroso, CC BY 4.0
+  https://sketchfab.com/3d-models/srg-glove-79a3902f37f2482c97520f3f19e419ab
+- Cap cu cagula: Microsoft Rocketbox Avatar Library, Police_Male_02, licenta MIT, (c) Microsoft Corporation
+  https://github.com/microsoft/Microsoft-Rocketbox
+- Tesaturi scanate: Poly Haven polar_fleece, jogging_melange, terry_cloth, CC0
+  https://polyhaven.com
+- Corp de referinta pentru greutatile scheletului: MakeHuman, CC0
+  http://www.makehumancommunity.org
+
+POLITISTII (cop.glb, cop2.glb, m_cop.glb, m_cop2.glb)
+- Microsoft Rocketbox Avatar Library, Police_Male_03 si Security_Male_01 (capul lui cop2), licenta MIT, (c) Microsoft Corporation
+  https://github.com/microsoft/Microsoft-Rocketbox
+  Recolorati; inscriptia POLITIA adaugata.
+
+ANIMATII
+- Microsoft Rocketbox (captura de miscare), licenta MIT: idle, walk, jog, sprint, shout
+- CMU Graphics Lab Motion Capture Database (http://mocap.cs.cmu.edu), folosire libera: jump, roll, flip, stumble
+  The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+  BVH: https://github.com/una-dinosauria/cmu-mocap
+- Mesh2Motion (https://mesh2motion.org), CC0: fall, land, landhard, slide, vault, climb, hang, wallrun, caught, grab, pickup
+
+Textul licentelor: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/  MIT https://opensource.org/license/mit
+Textul complet MIT pentru Rocketbox:
+
+MIT License
+Copyright (c) Microsoft Corporation.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

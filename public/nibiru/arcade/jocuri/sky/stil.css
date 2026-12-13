@@ -1,0 +1,238 @@
+/* Astro Sky. Jocul se măsoară pe el însuși (container „sky”, cqw și cqh), nu pe ecran: pe telefonul ținut în picioare poate sta întors pe lat. */
+/* ROLURI: așezările folosite de mai multe elemente, scrise o singură dată */
+/* rând aliniat pe mijloc */
+.sk-stele, .sk-chip, .sk-lat-b, .sk-jos, .sk-card, .sk-card header, .sk-up { display: flex; align-items: center; }
+/* acoperă tot părintele */
+.sk, .sk-panza, .sk-fulger, .sk-pg, .sk-zbor { position: absolute; inset: 0; }
+/* rotund */
+.sk-bulina, .sk-boost { border-radius: 50%; }
+/* pe un singur rând */
+.sk-indiciu, .sk-anunt b, .sk-striga, .sk-eticheta, .sk .sk-sari, .sk-up strong { white-space: nowrap; }
+/* nu prinde degetul */
+.sk-fulger, .sk-zbor { pointer-events: none; }
+/* taie ce iese */
+.sk, .sk-drum, .sk-nova, .sk-bara { overflow: hidden; }
+/* așezat liber */
+.sk-bulina, .sk-sus, .sk-metri, .sk-boost, .sk-indiciu, .sk-anunt, .sk-striga, .sk-eticheta, .sk-lectie, .sk .sk-sari { position: absolute; }
+/* rând simplu */
+.sk.sk--incarca .sk-incarc, .sk.sk--meniu .sk-meniu, .sk.sk--magazin .sk-magazin, .sk.sk--reguli .sk-reguli, .sk.sk--pauza .sk-pauza, .sk.sk--final
+.sk-final, .sk-rand, .sk-sus, .sk-st, .sk-becuri, .sk-lectie u, .sk-cap, .sk-lista, .sk-up u, .sk-final dl, .sk-tis { display: flex; }
+
+.sk {
+  --roz: #ff3fa4; --adanc: #c4157a; --aur: #ffc62e; --pal: #ff8fcb; --umbra-ui: #0a04146b; --foaie: #ffffff12;
+  --dr: env(safe-area-inset-right, 0px); --stg: env(safe-area-inset-left, 0px); container: sky / size; touch-action: none; color: #fff;
+  background: #0a0410; font: 500 18px/1.3 Barlow, system-ui, sans-serif;
+}
+.sk * { user-select: none; -webkit-user-select: none; }
+.sk button { touch-action: manipulation; }
+.sk :focus-visible { outline: #fff solid 3px; outline-offset: 3px; }
+.sk em { font-style: normal; }
+.sk u { text-decoration: none; }
+.sk-panza { display: block; width: 100%; height: 100%; touch-action: none; }
+.sk-fulger { background: radial-gradient(closest-side, #0000 35%, currentColor 130%); opacity: 0; }
+
+/* ce ecran se vede: clasa de pe .sk hotărăște */
+.sk-pg { display: none; flex-flow: column; align-items: center; justify-content: center; gap: 16px; padding: calc(var(--st) + 20px) 20px calc(var(--sb) + 22px); text-align: center; }
+.sk.sk--magazin :is(.sk-meniu, .sk-final) { display: none; }
+.sk-zbor { visibility: hidden; opacity: 0; transition: opacity .3s; }
+.sk.sk--joc .sk-zbor { visibility: visible; opacity: 1; }
+.sk.sk--cade .sk-zbor { opacity: 0; }
+.sk-zbor > * { contain: style layout; }
+
+/* butoane și jetoane */
+.sk .sk-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--umbra-ui); pointer-events: auto; }
+.sk-ic svg { width: 24px; height: auto; fill: currentColor; }
+.sk-stele, .sk-chip, .sk-lat-b { padding-inline: 14px; border-radius: 14px; background: var(--umbra-ui); }
+.sk-stele, .sk-chip { gap: 6px; height: 44px; color: var(--aur); font-size: 20px; }
+.sk-stele b, .sk-chip b { color: #fff; font: 400 20px Anton; font-variant-numeric: tabular-nums; }
+.sk-lat-b { gap: 8px; min-height: 44px; margin-left: 8px; }
+.sk-lat-b svg { width: 24px; }
+.sk .sk-lat-b, .sk .sk-sec { font-size: 19px; font-weight: 700; }
+.sk-sec { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding-inline: 20px; border-radius: 16px; background: #0a04149e; }
+.sk-bulina { top: -4px; right: -4px; width: 14px; height: 14px; background: var(--roz); box-shadow: 0 0 10px var(--roz); }
+.sk-rand { flex-wrap: wrap; justify-content: center; gap: 8px; }
+.sk-rand .sk-sec { padding-inline: 15px; background: #ffffff24; }
+.sk-meniu .sk-rand .sk-sec { padding-inline: 14px; }
+.sk-go { width: min(82cqw, 320px); min-height: 68px; border-radius: 20px; background: linear-gradient(#ffe9a0, var(--aur) 48%, #f5a006); box-shadow: inset 0 2px 2px #fffc, 0 6px #a85c00, 0 14px 30px #0006; color: #3a1500; }
+.sk-go:active { box-shadow: 0 2px #a85c00, 0 6px 14px #0006; transform: translateY(4px); }
+.sk-go.sk--mic { min-height: 56px; }
+.sk .sk-go { font: 400 30px Anton; letter-spacing: .02em; }
+.sk .sk-go.sk--mic { font-size: 24px; }
+
+/* zborul: metri, stele, novă */
+.sk-sus { inset: calc(var(--st) + 12px) 14px auto; align-items: start; justify-content: space-between; }
+.sk-st { gap: 8px; }
+.sk-metri { left: 50%; transform: translateX(-50%); min-width: 130px; text-align: center; text-shadow: 0 2px 14px #00000073; }
+.sk-metri b { font: 400 clamp(40px, 11cqw, 58px)/1 Anton; font-variant-numeric: tabular-nums; }
+.sk-metri small { margin-left: 4px; font: 400 20px Anton; opacity: .85; }
+.sk-drum, .sk-nova { height: 5px; border-radius: 9px; }
+.sk-drum { margin-top: 6px; background: #ffffff47; }
+.sk-nova { margin-top: 4px; background: #0a041459; }
+.sk-drum i, .sk-nova i { display: block; height: 100%; }
+.sk-drum i { width: 0; border-radius: 9px; background: #fff; }
+.sk-nova i { background: linear-gradient(90deg, var(--adanc), var(--roz)); transform: scaleX(0); transform-origin: left; transition: transform .2s; }
+.sk-nova.sk--fierbinte i { background: #fff; transition: none; }
+
+/* boost */
+.sk-boost { right: 16px; bottom: calc(var(--sb) + 20px); width: 104px; height: 104px; padding: 1px 6px; background: radial-gradient(circle at 35% 25%, #ffa6d6, var(--roz) 42%, #a30d62); box-shadow: inset 0 3px 4px #fff9, inset 0 -8px 18px #50003280, 0 8px 26px #78004680; pointer-events: auto; transition: transform .1s, filter .2s; }
+.sk .sk-boost { touch-action: none; font: 400 22px Anton; letter-spacing: .02em; }
+.sk-boost:active { transform: scale(.92); }
+.sk-boost.sk--gol { filter: brightness(.7) saturate(.15); }
+.sk-boost.sk--prins { animation: sk-prins .5s; }
+.sk.sk--invata-boost .sk-boost { animation: sk-ping 1s infinite; }
+.sk-becuri { flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 3px; padding-inline: 16px; }
+.sk-becuri.sk--nu { animation: sk-nu .3s; }
+.sk-becuri i { width: 10px; height: 10px; border-radius: 50%; background: #3c002880; }
+.sk-becuri .sk--plin { background: #fff; box-shadow: 0 0 8px #fff; }
+
+/* vorbele de pe cer */
+.sk-indiciu { bottom: calc(var(--sb) + 150px); left: 50%; transform: translateX(-50%); padding: 10px 18px; border-radius: 14px; background: #0a041499; font-size: 19px; opacity: 0; transition: opacity .3s; }
+.sk-indiciu.sk--da { opacity: 1; }
+.sk-anunt { inset: 24% 0 auto; text-align: center; text-shadow: 0 3px 24px #00000080; opacity: 0; }
+.sk-anunt.sk--da { animation: sk-anunt 2.6s both; }
+.sk-anunt b { display: block; font: 400 clamp(38px, 10.5cqw, 76px)/1.02 Anton; text-transform: uppercase; }
+.sk-anunt.sk--roz b, .sk-striga.sk--tare { color: var(--pal); }
+.sk-anunt.sk--auriu b { color: var(--aur); }
+.sk-anunt span { font-size: clamp(19px, 4.6cqw, 26px); opacity: .95; }
+.sk-striga { transform: translate(-50%, -50%); font: 400 28px Anton; text-shadow: 0 2px 10px #00000080; animation: sk-striga .8s both; }
+.sk-striga.sk--tare { font-size: 34px; }
+.sk-striga.sk--rau { color: #ff6a4d; }
+.sk-striga.sk--mare { color: #ff4a38; font-size: 38px; }
+.sk-eticheta { top: 0; left: 0; padding: 5px 9px 6px; border-radius: 8px; background: #e0122c; font: 400 16px/1 Anton; letter-spacing: .02em; }
+.sk-eticheta[data-fel=jet] { background: var(--aur); color: #3a1500; }
+
+/* lecția de la primul zbor */
+.sk-lectie { top: calc(var(--st) + 96px); left: 50%; transform: translateX(-50%); display: none; width: min(88cqw, 360px); padding: 12px 18px 14px; border-radius: 20px; background: #0e051ad6; text-align: center; }
+.sk.sk--invata .sk-lectie { display: block; }
+.sk.sk--reguli .sk-lectie, .sk.sk--invata :is(.sk-anunt, .sk-indiciu) { display: none; }
+.sk-lectie.sk--intra { animation: sk-intra .35s both; }
+.sk-lectie b, .sk-lectie span { display: block; }
+.sk-lectie b { font: 400 27px/1.1 Anton; }
+.sk-lectie span { margin-top: 3px; font-size: 19px; }
+.sk-lectie u { justify-content: center; gap: 5px; margin-bottom: 8px; }
+.sk-lectie u i { width: 26px; height: 5px; border-radius: 4px; background: #fff3; }
+.sk-lectie u .sk--plin, .sk-up u .sk--plin { background: var(--roz); }
+.sk .sk-sari { top: 100%; left: 50%; transform: translateX(-50%); min-height: 44px; margin-top: 6px; padding-inline: 16px; font-size: 17px; text-decoration: underline; text-underline-offset: 3px; text-shadow: 0 1px 8px #000; pointer-events: auto; }
+
+/* încărcarea și meniul */
+.sk-incarc { background: #0a0410; }
+.sk-bara { width: min(70cqw, 260px); height: 8px; border-radius: 9px; background: #ffffff24; }
+.sk-bara i { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--adanc), #ff9ad0); }
+.sk-titlu { font: 400 clamp(74px, 23cqw, 150px)/.86 Anton; letter-spacing: -.01em; filter: drop-shadow(0 3px #b80f70) drop-shadow(0 8px 22px #28002873); }
+.sk-titlu em { display: block; color: transparent; background: linear-gradient(#fff 8%, #ff9ad0 45%, var(--roz) 80%); -webkit-background-clip: text; background-clip: text; }
+.sk h2 { font: 400 34px/1 Anton; }
+.sk-meniu { justify-content: start; padding-top: calc(var(--st) + 14px); }
+.sk-meniu .sk-titlu { margin-top: 1cqh; }
+.sk-cap { justify-content: space-between; width: 100%; min-height: 44px; }
+.sk-cap .sk-chip { margin-left: auto; }
+.sk-record { font-size: 22px; text-shadow: 0 2px 10px #001e5099; }
+.sk-jos { flex-flow: column; gap: 10px; width: 100%; margin-top: auto; }
+.sk-mic { font-size: 15px; text-shadow: 0 1px 6px #000; opacity: .7; }
+
+/* cartoanele: magazin, pauză, reguli, final */
+.sk-magazin, .sk-pauza, .sk-final { background: #08021280; }
+.sk-reguli { background: #08021299; }
+.sk-card { flex-flow: column; gap: 14px; width: min(100%, 430px); max-height: 100%; padding: 22px; border-radius: 26px; background: #120720e6; box-shadow: 0 20px 60px #00000080; }
+.sk-card header { justify-content: space-between; width: 100%; }
+.sk-lista { flex-flow: column; gap: 8px; width: 100%; overflow: auto; touch-action: pan-y; }
+.sk-up { gap: 12px; width: 100%; padding: 10px 14px; border-radius: 16px; background: var(--foaie); text-align: left; }
+.sk-up.sk--poate { background: #ff3fa433; }
+.sk-up em { width: 36px; font-size: 28px; text-align: center; }
+.sk-up span { flex: 1; }
+.sk-up b { display: block; font-size: 21px; font-weight: 700; line-height: 1.1; }
+.sk-up small { font-size: 16px; opacity: .75; }
+.sk-up u { gap: 4px; margin-top: 5px; }
+.sk-up u i { width: 22px; height: 5px; border-radius: 4px; background: #ffffff29; }
+.sk-up strong { color: #9a8fa8; font: 400 19px Anton; }
+.sk-up.sk--poate strong { color: var(--aur); }
+.sk-up.sk--maxim strong { color: var(--pal); }
+.sk-final .sk-card { animation: sk-urca .4s both; }
+.sk-final h3 { font: 400 26px Anton; opacity: .9; }
+.sk-final.sk--nou h3 { color: var(--aur); }
+.sk-mare b { font: 400 clamp(72px, 20cqw, 104px)/1 Anton; }
+.sk-mare small { margin-left: 6px; font: 400 30px Anton; }
+.sk-final p { font-size: 21px; }
+.sk-final p b { color: var(--pal); }
+.sk-final dl { gap: 10px; width: 100%; }
+.sk-final dl div { flex: 1; padding: 9px; border-radius: 16px; background: var(--foaie); }
+.sk-final dt { font-size: 16px; opacity: .75; }
+.sk-final dd { font: 400 23px Anton; }
+
+/* regulile: ce te ridică, ce te doboară */
+.sk-card.sk--lat { width: min(100%, 560px); overflow: hidden auto; touch-action: pan-y; }
+.sk--lat section { width: 100%; }
+.sk-card.sk--lat :is(h2, p) { text-align: left; }
+.sk-card.sk--lat h2 { font-size: 26px; }
+.sk-card.sk--lat .sk--rau h2 { color: #ff6a5c; }
+.sk-card.sk--lat p { margin-top: 4px; font-size: 19px; }
+.sk-card.sk--lat p b { color: #ff8a7d; }
+.sk-tis { gap: 8px; margin-top: 9px; }
+.sk-ti { flex: 1; min-width: 0; text-align: center; }
+.sk-ti img { display: block; width: 100%; aspect-ratio: 1; margin-bottom: 5px; border-radius: 14px; object-fit: cover; }
+.sk--rau .sk-ti img { box-shadow: 0 0 0 3px #f0152f; }
+.sk-ti b, .sk-ti small { display: block; line-height: 1.1; }
+.sk-ti b { font-size: 17px; font-weight: 700; }
+.sk-ti small { font-size: 15px; opacity: .8; }
+
+@keyframes sk-prins { 40% { transform: scale(1.18); } }
+@keyframes sk-nu { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@keyframes sk-ping { 50% { box-shadow: 0 0 0 14px #ffffff40, 0 8px 26px #78004680; transform: scale(1.14); } }
+@keyframes sk-intra { 0% { translate: 0 -14px; opacity: 0; } }
+@keyframes sk-urca { 0% { transform: translateY(30px); opacity: 0; } }
+@keyframes sk-anunt { 0% { transform: scale(1.3); opacity: 0; } 10%, 72% { transform: none; opacity: 1; } 100% { transform: translateY(-20px); opacity: 0; } }
+@keyframes sk-striga { 0% { scale: .5; opacity: 0; } 18% { scale: 1.15; opacity: 1; } 100% { translate: 0 -56px; opacity: 0; } }
+
+/* întors pe lat, cu telefonul în picioare */
+.sk--intors :is(.sk-lista, .sk-card.sk--lat) { touch-action: pan-x pan-y; }
+@media (orientation: portrait) {
+  .sk.sk--intors { --sus: env(safe-area-inset-top, 0px); --st: 0px; --sb: 0px; inset: var(--sus) auto auto 0; width: calc(100dvh - var(--sus)); height: 100vw; transform: translateX(100vw) rotate(90deg); transform-origin: 0 0; }
+}
+/* mai lat decât înalt */
+@container sky (min-aspect-ratio: 1 / 1) {
+  .sk-titlu { font-size: clamp(64px, 20cqh, 200px); }
+  .sk-incarc .sk-titlu { font-size: clamp(64px, 15cqh, 140px); }
+  .sk-meniu .sk-titlu { align-self: start; margin: 4cqh 0 0 5cqw; text-align: left; }
+  .sk-record { align-self: start; margin-left: 5.2cqw; font-size: 26px; }
+  .sk-jos { flex-flow: row; justify-content: center; }
+  .sk-mic { position: absolute; right: 20px; bottom: 14px; }
+  .sk-lat-b:not(.sk--pornit) { display: none; }
+  .sk-sus { left: calc(var(--stg) + 16px); right: calc(var(--dr) + 16px); }
+  .sk-boost { right: calc(var(--dr) + 22px); }
+}
+/* scund */
+@container sky (max-height: 560px) {
+  .sk-titlu, .sk-meniu .sk-titlu { display: flex; gap: .2em; }
+  .sk-meniu { gap: 6px; }
+  .sk-jos { flex-flow: row; justify-content: center; }
+  .sk-mic { display: none; }
+  .sk-go { min-height: 52px; }
+  .sk .sk-go, .sk .sk-go.sk--mic { font-size: 24px; }
+  .sk-card { gap: 8px; padding: 14px; }
+  .sk-final .sk-card { gap: 6px; padding: 12px; }
+  .sk-final h3 { font-size: 20px; }
+  .sk-mare b { font-size: 46px; }
+  .sk-final dl div { padding: 5px; }
+  .sk-final .sk-sec { min-height: 44px; }
+}
+/* și lat, și scund: telefonul culcat */
+@container sky (min-aspect-ratio: 1 / 1) and (max-height: 560px) {
+  .sk-metri b { font-size: 34px; }
+  .sk-metri small { font-size: 15px; }
+  .sk-boost { bottom: 16px; width: 88px; height: 88px; }
+  .sk .sk-boost { font-size: 19px; }
+  .sk-becuri { padding-inline: 10px; }
+  .sk-indiciu { bottom: 14px; padding: 7px 14px; font-size: 17px; }
+  .sk-anunt { inset: 64px auto auto calc(var(--stg) + 20px); text-align: left; transform-origin: 0 0; }
+  .sk-anunt b { font-size: 30px; }
+  .sk-anunt span { font-size: 17px; }
+  .sk-lectie { top: 64px; left: calc(var(--stg) + 20px); transform: none; width: 270px; padding: 9px 14px 11px; }
+  .sk-lectie b { font-size: 22px; }
+  .sk-lectie span { font-size: 17px; }
+  .sk .sk-sari { left: 0; transform: none; }
+  .sk-card.sk--lat { display: grid; grid-template-columns: 1fr 1.25fr; gap: 8px 20px; width: min(100%, 760px); padding: 14px 18px; }
+  .sk-card.sk--lat .sk-go { grid-column: 1 / -1; justify-self: center; }
+  .sk-card.sk--lat h2 { font-size: 21px; }
+  .sk-card.sk--lat p { font-size: 16px; line-height: 1.15; }
+  .sk-ti b { font-size: 15px; }
+  .sk-ti small { font-size: 13px; }
+}

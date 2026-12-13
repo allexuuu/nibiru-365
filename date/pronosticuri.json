@@ -1,0 +1,19 @@
+[
+  { "id": "bp27-final", "eveniment": "Beach, Please! 2027", "intrebare": "Cine închide ultima seară la Beach, Please! 2027?",
+    "nota": "Festivalul e între 7 și 11 iulie 2027.", "inchideLa": "2027-06-30",
+    "variante": [{ "id": "altul", "text": "Alt artist", "stele": 10 }, { "id": "uzi", "text": "Lil Uzi Vert", "stele": 25 }, { "id": "yeat", "text": "Yeat", "stele": 25 }, { "id": "swae", "text": "Swae Lee", "stele": 60 }], "rezultat": null },
+  { "id": "nibiru27-vizitatori", "eveniment": "Nibiru, sezonul 2027", "intrebare": "Câți vizitatori va avea Nibiru în primele 10 zile din 2027?",
+    "nota": "În 2026 au fost 547.000.", "inchideLa": "2027-06-30",
+    "variante": [{ "id": "sub", "text": "Sub 500.000", "stele": 60 }, { "id": "mijloc", "text": "500.000–650.000", "stele": 10 }, { "id": "peste", "text": "Peste 650.000", "stele": 25 }], "rezultat": null },
+  { "id": "bg27-gen", "eveniment": "Beer Garden 2027", "intrebare": "Ce muzică va avea cele mai multe seri la Beer Garden, în 2027?",
+    "nota": null, "inchideLa": "2027-05-31",
+    "variante": [{ "id": "petrecere", "text": "Petrecere", "stele": 10 }, { "id": "hiphop", "text": "Hip-hop", "stele": 25 }, { "id": "pop", "text": "Pop", "stele": 25 }, { "id": "house", "text": "House", "stele": 60 }], "rezultat": null },
+  { "id": "bp27-cap-de-afis", "eveniment": "Beach, Please! 2027", "intrebare": "De unde e primul cap de afiș anunțat pentru 2027?",
+    "nota": "Răspuns: Lil Uzi Vert, din SUA.", "inchideLa": "2026-11-04",
+    "variante": [{ "id": "sua", "text": "SUA", "stele": 10 }, { "id": "europa", "text": "Europa", "stele": 25 }, { "id": "romania", "text": "România", "stele": 60 }], "rezultat": "sua",
+    "sursa": "https://stirileprotv.ro/lil-uzi-vert-la-beach-please-de-black-friday-beach-please-si-festivalurile-nibiru-pun-vara-la-vanzare-de-la-1-leu-pe-emag.html" },
+  { "id": "nibiru26-vizitatori", "eveniment": "Nibiru, sezonul 2026", "intrebare": "Câți vizitatori a avut Nibiru în primele 10 zile din 2026?",
+    "nota": "Răspuns: 547.000 de vizitatori.", "inchideLa": "2026-07-26",
+    "variante": [{ "id": "sub", "text": "Sub 500.000", "stele": 25 }, { "id": "mijloc", "text": "500.000–600.000", "stele": 10 }, { "id": "peste", "text": "Peste 600.000", "stele": 60 }], "rezultat": "mijloc",
+    "sursa": "https://www.stiripesurse.ro/nibiru-547000-de-vizitatori-in-primele-10-zile-evenimente_3907023" }
+]

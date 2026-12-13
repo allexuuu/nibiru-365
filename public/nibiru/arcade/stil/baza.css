@@ -1,0 +1,200 @@
+/* Temelia aplicației: culorile celor două lumi, butoanele, antetul, bara de jos, gazda și foile. */
+
+/* 1. culori, scris, măsuri */
+/* ROLURI: așezările folosite de mai multe elemente, scrise o singură dată */
+/* rând aliniat pe mijloc */
+.eu small, #jos a, #gazda .bula b { display: flex; align-items: center; }
+/* umple locul */
+#intro canvas, .cap > img, .cap svg { width: 100%; height: 100%; }
+/* rotund */
+.rotund, .cap, .clopot, #gazda .bula b::before, .inchide { border-radius: 50%; }
+/* majuscule */
+.b, .t-aur, .t-roz, .supra, #intro small, .intrare.cod { text-transform: uppercase; }
+/* pe un singur rând */
+.b, .eu b { white-space: nowrap; }
+/* nu prinde degetul */
+#cer, #stele, #mare, #scantei, .b::before, .b:disabled, .raze, #intro.gata, #gazda, #mesaje { pointer-events: none; }
+/* taie ce iese */
+#simboluri, #mare, #intro, .cap, .eu b { overflow: hidden; }
+/* așezat liber */
+#simboluri, #mare i, .b::before, .raze, #intro canvas, #sus::after, .cap.astro > img, .clopot i, #jos > i, #gazda .bula, .inchide { position: absolute; }
+/* reper pentru copii */
+.b, #intro :is(.om, .nume, small, .inc), .cap, .clopot, #jos a { position: relative; }
+/* rând simplu */
+.eu > span:last-child, #portofel span { display: flex; }
+
+:root {
+  color-scheme: dark;
+  --et: Antonio, Oswald, Impact, sans-serif; --mare: Unbounded, "Arial Black", sans-serif; --text-f: Manrope, system-ui, sans-serif; --afis: Anton, Impact, sans-serif; --mono: ui-monospace, Consolas, monospace;
+  --text: #f8eefc; --stins: #ad98c2;
+  --fund: #050309; --fund2: #12061e; --fund3: #2a0a40;
+  --a: #ff2fa8; --a2: #ff7cc8; --a3: #c8106f;
+  --aur: #ffd36b; --aur2: #f2a516;
+  --p1: #ffc2e2; --p2: #ff5fae; --p3: #ec1c7c; --p4: #9c0a4c; --p5: #5c0430;
+  --aur-plin: linear-gradient(#fff3c2, #ffd34d 42%, #e9a10f 58%, #ffe08a);
+  --rama-aur: linear-gradient(160deg, #fff7d1, #f1c24f 16%, #9a6514 30%, #ffe9a6 46%, #c48a22 60%, #fff2bd 76%, #8a5a12);
+  --sticla: linear-gradient(#ffffff0f, #ffffff06); --strat1: #ffffff0b; --strat2: #ffffff13; --linie: #ffffff17;
+  --noapte: linear-gradient(#200c32f7, #10071af7); --fir-aur: 1px solid #ffd36b4d;
+  --cerul: radial-gradient(120% 70% at 85% 0%, #8b4dff52, #0000 60%), radial-gradient(90% 60% at 0% 30%, #ff2fa838, #0000 60%), radial-gradient(80% 60% at 70% 100%, #c8106f47, #0000 60%), linear-gradient(#07040e, #0d0518 50%, #060309);
+  --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px); --lx: max(env(safe-area-inset-left, 0px), 16px); --rx: max(env(safe-area-inset-right, 0px), 16px);
+  --bara: 72px; --mers: cubic-bezier(.3, 1.3, .5, 1);
+}
+/* Beach, Please!: apusul pe plajă */
+:root[data-lume=beach] {
+  --text: #fff4ee; --stins: #d0a9b8;
+  --fund: #0a0614; --fund2: #1d0d33; --fund3: #5a1d4a;
+  --a: #ff5a7a; --a2: #ffab6b; --a3: #d9365e;
+  --aur: #ffd45a; --aur2: #ff9f1c;
+  --p1: #fff1b8; --p2: #ffb347; --p3: #ff6b4a; --p4: #c42e5c; --p5: #6a1240;
+  --cerul: radial-gradient(60% 35% at 50% 78%, #ffbe6e8c, #0000 70%), linear-gradient(#0b0717, #241046 26%, #5d1e5c 48%, #b23a5e 64%, #ff7a52 76%, #ffb86b 82%, #3a1840 82.4%, #1a0c2c);
+}
+
+/* 2. pagina goală */
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--fund); overflow-x: clip; -webkit-text-size-adjust: 100%; }
+body { min-height: 100vh; overflow-x: hidden; background: var(--fund); color: var(--text); font-family: var(--text-f); -webkit-font-smoothing: antialiased; }
+body::before { content: ''; position: fixed; z-index: 41; inset: 0 0 auto; height: var(--st); background: #06020c; }
+button, input, select, textarea { color: inherit; font: inherit; }
+button { border: 0; background: none; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ol, ul { list-style: none; }
+h1, h2, h3 { text-wrap: balance; }
+[hidden] { display: none !important; }
+:focus-visible { outline: var(--aur) solid 2px; outline-offset: 3px; }
+#ecran:focus { outline: none; }
+#simboluri { width: 0; height: 0; }
+.cifre { font-variant-numeric: tabular-nums; }
+.ic { flex: none; width: 18px; height: 18px; }
+
+/* 3. cerul de sub tot */
+#cer, #stele, #mare, #scantei { position: fixed; }
+#cer, #stele, #scantei { width: 100%; height: 100%; inset: 0; }
+#cer { background: var(--cerul); transition: background .8s; }
+#scantei { z-index: 90; }
+#mare { display: none; inset: 82.4% 0 0; }
+[data-lume=beach] #mare { display: block; }
+#mare i { height: 2px; border-radius: 2px; background: linear-gradient(90deg, #0000, #ffbe78b3, #0000); animation: sclipire 4s infinite ease-in-out; }
+
+/* 4. butoane: fiecare fel își dă doar culorile */
+.b {
+  --fata: var(--a2), var(--a) 46%, var(--a3); --talpa: 6px var(--p5); --talpa-jos: 2px var(--p5); --aura: var(--a);
+  --adanc: inset 0 -3px #0000002e, inset 0 0 0 1px #fff3; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 15px 26px 14px; border-radius: 16px; color: #fff; background: linear-gradient(var(--fata));
+  box-shadow: 0 var(--talpa), 0 14px 26px -8px var(--aura), var(--adanc); text-shadow: 0 2px #5a002873; font: 700 18px/1.2 var(--et);
+  letter-spacing: .16em; user-select: none; -webkit-user-select: none; transition: transform .12s, box-shadow .12s, filter .3s;
+}
+.b::before { content: ''; inset: 3px 7% auto; height: 44%; border-radius: 12px 12px 50% 50% / 12px 12px 30% 30%; background: linear-gradient(#fff9, #ffffff0f); }
+.b.aur { --fata: #fff6cc, #ffd34d 44%, #f2a516; --talpa: 6px #8a5004; --talpa-jos: 2px #8a5004; --aura: #f2a516; --adanc: inset 0 -3px #783c0040, inset 0 0 0 1px #fff6; color: #4a2600; text-shadow: 0 1px #ffffff8c; }
+.b.gri { --fata: #ffffff24, #ffffff0a; color: var(--text); box-shadow: 0 5px #0000008c, inset 0 0 0 1px #ffffff24; text-shadow: none; }
+.b.gri::before { opacity: .35; }
+.b.rosu { --fata: #ff6a7e, #d0103a; color: #fff; box-shadow: 0 5px #5a0010; }
+.b:active { transform: translateY(4px); }
+.b:active:not(.gri, .rosu) { box-shadow: 0 var(--talpa-jos), 0 6px 14px -6px var(--aura); }
+.b:disabled { filter: grayscale(.85) brightness(.55); }
+.b.mic { padding: 11px 18px 10px; border-radius: 13px; font-size: 15px; }
+.b.mare { padding: 18px 34px 17px; border-radius: 19px; font-size: 21px; }
+.b.lat { width: 100%; }
+.b.bate { animation: bate 1.6s infinite ease-in-out; }
+.rotund { flex: none; display: grid; place-items: center; width: 42px; height: 42px; background: #0a04128c; box-shadow: inset 0 0 0 1px #ffffff24; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.rotund .ic { width: 20px; height: 20px; }
+
+/* 5. titluri turnate în aur și roz */
+.t-aur, .t-roz, .auriu { -webkit-background-clip: text; background-clip: text; color: transparent; }
+.t-aur, .t-roz { font-family: var(--mare); font-weight: 900; }
+.t-aur { background-image: linear-gradient(#fff 30%, var(--aur) 55%, var(--aur2) 72%, #fff1b8); line-height: .95; letter-spacing: -.01em; filter: drop-shadow(0 1px #b06d08) drop-shadow(0 2px #8a5004) drop-shadow(0 3px #5a3200) drop-shadow(0 8px 12px #0009); }
+.t-roz { background-image: linear-gradient(#fff 34%, var(--p1) 46%, var(--p2) 60%, var(--a) 76%, #ffd1ec); line-height: .88; letter-spacing: -.02em; filter: drop-shadow(0 1px var(--p3)) drop-shadow(0 2px var(--p4)) drop-shadow(0 3px var(--p4)) drop-shadow(0 4px var(--p5)) drop-shadow(0 12px 18px #000000a6) drop-shadow(0 0 30px #ff5ab459); }
+.auriu { background-image: var(--aur-plin); color: transparent !important; }
+.placa { display: inline-block; padding: 6px 14px 6px calc(.55em + 14px); border-radius: 9px; background: var(--aur-plin); box-shadow: inset 0 1px #fff, 0 3px #7a4a10, 0 10px 20px -6px #000000b3; color: #3a2000; font: 700 16px/1.4 var(--et); letter-spacing: .55em; text-shadow: 0 1px #fff9; }
+.supra { color: var(--a2); font: 500 12px/1.4 var(--et); letter-spacing: .34em; }
+.raze { --rotund: radial-gradient(circle, #000 8%, #0000 55%); top: 50%; left: 50%; translate: -50% -50%; width: 200%; aspect-ratio: 1; background: repeating-conic-gradient(#fff0c824 0 5deg, #0000 5deg 15deg); -webkit-mask: var(--rotund); mask: var(--rotund); animation: rot 50s linear infinite; }
+
+/* 6. deschiderea aplicației */
+#intro { position: fixed; z-index: 100; inset: 0; display: flex; flex-flow: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; background: radial-gradient(70% 50% at 50% 40%, var(--fund3), var(--fund) 75%); transition: .7s; transition-property: opacity, transform; }
+#intro.gata { opacity: 0; transform: scale(1.08); }
+#intro canvas { inset: 0; }
+#intro .raze { width: 260vmax; }
+#intro .om { width: min(230px, 46vw); filter: drop-shadow(0 30px 40px #0009) drop-shadow(0 0 60px #ff2fa859); animation: pluteste 5s infinite ease-in-out; }
+#intro .nume { display: flex; flex-flow: column; align-items: center; gap: 12px; text-align: center; }
+#intro .t-roz { font-size: clamp(44px, 12vw, 104px); }
+#intro small { color: var(--stins); font-size: 11px; letter-spacing: .2em; }
+#intro .inc { width: min(70vw, 280px); height: 12px; padding: 2px; border-radius: 12px; background: var(--rama-aur); box-shadow: 0 4px 10px #0009; }
+#intro .inc i { display: block; width: 0; height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--a3), var(--a), var(--a2)); box-shadow: 0 0 12px var(--a); transition: width .25s; }
+
+/* 7. antetul: omul, portofelul, clopoțelul */
+#sus { position: sticky; z-index: 40; top: var(--st); display: flex; align-items: center; gap: 10px; padding: 10px var(--rx) 10px var(--lx); border-bottom: 1px solid var(--linie); background: linear-gradient(#06030ce6, #06030c8c); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+#sus::after { content: ''; inset: auto 0 -1px; height: 1px; background: linear-gradient(90deg, #0000, var(--aur), #0000); opacity: .25; }
+.cap { flex: none; display: block; background: radial-gradient(circle at 50% 30%, #3a1550, #12061d); }
+.cap > img, .cap svg { display: block; object-fit: cover; }
+.cap.astro > img { top: 5%; left: -31.5%; width: 163%; max-width: none; height: auto; }
+.eu { display: flex; align-items: center; gap: 10px; min-width: 0; margin-right: auto; text-align: left; }
+.eu .cap { width: 42px; height: 42px; box-shadow: 0 0 0 2px var(--fund), 0 0 0 3.5px var(--a), 0 0 18px -4px var(--a); }
+.eu > span:last-child { flex-flow: column; min-width: 0; line-height: 1.15; }
+.eu b { max-width: 42vw; text-overflow: ellipsis; font: 700 14px/1.2 var(--mare); }
+.eu small { gap: 6px; color: var(--stins); font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+.eu small i { width: 44px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--a) calc(100% * var(--p)), #ffffff1f 0); }
+#portofel { position: relative; display: flex; align-items: center; gap: 8px; padding: 3px 12px 3px 3px; border-radius: 99px; background: linear-gradient(#2a1500, #120800); box-shadow: inset 0 1px #ffffff26, 0 0 0 2px #b07a1c, 0 0 0 3px #3a2000, 0 0 26px -8px var(--aur); }
+#portofel.creste { animation: salt .6s var(--mers); }
+#portofel svg { flex: none; width: 26px; height: 26px; filter: drop-shadow(0 0 6px #ffd36bb3); }
+#portofel span { flex-flow: column; line-height: 1; }
+#portofel b { font: 900 16px/1 var(--mare); font-variant-numeric: tabular-nums; }
+#portofel small { margin-top: 3px; color: #e9d39a; font-size: 8.5px; letter-spacing: .3em; }
+.clopot { flex: none; display: grid; place-items: center; width: 40px; height: 40px; background: linear-gradient(#ffffff1f, #ffffff08); box-shadow: inset 0 0 0 1px #ffffff24, 0 3px #00000080; }
+.clopot i { top: -3px; right: -3px; display: grid; place-items: center; min-width: 18px; height: 18px; padding-inline: 5px; border-radius: 9px; background: #ff2d55; box-shadow: 0 0 0 2px var(--fund); font: 900 10px/1 var(--mare); }
+
+/* 8. bara de jos: pastila roz alunecă sub pagina deschisă */
+#jos { position: fixed; z-index: 46; bottom: calc(var(--sb) + 12px); left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; width: min(100% - 28px, 440px); height: var(--bara); padding: 6px; border-radius: 26px; background: #12081ec7; box-shadow: inset 0 0 0 1px #ffffff1f, 0 24px 50px -14px #000000f2; -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); }
+#jos > i { inset: 6px auto 6px 6px; width: calc(25% - 3px); border-radius: 20px; background: linear-gradient(var(--a2), var(--a) 55%, var(--a3)); box-shadow: inset 0 1px #fff6, 0 8px 24px -6px var(--a); transform: translateX(calc(100% * var(--i))); transition: transform .4s var(--mers); }
+#jos a { z-index: 1; flex-flow: column; justify-content: center; gap: 3px; height: 100%; border-radius: 20px; color: var(--stins); font-size: 11px; font-weight: 800; letter-spacing: .02em; transition: color .25s; }
+#jos a[aria-current] { color: #fff; }
+#jos a .ic { width: 23px; height: 23px; }
+
+/* 9. gazda care vorbește */
+#gazda { position: fixed; z-index: 30; left: calc(env(safe-area-inset-left, 0px) + 10px); bottom: calc(var(--bara) + var(--sb) + 44px); }
+#gazda .cap { width: 62px; height: 62px; box-shadow: 0 0 0 3px #1a0a28, 0 0 0 5px #c48a22, 0 0 24px -4px var(--a); pointer-events: auto; }
+#gazda.bucuros .cap { animation: sare .7s var(--mers); }
+#gazda .bula { bottom: 4px; left: 74px; width: min(100vw - 100px, 300px); padding: 11px 14px; border: var(--fir-aur); border-radius: 16px 16px 16px 4px; background: var(--noapte); box-shadow: 0 20px 40px -14px #000000d9; opacity: 0; transform: translateY(8px) scale(.96); transform-origin: bottom left; transition: .35s; transition-property: opacity, transform; }
+#gazda.zice .bula { opacity: 1; transform: none; }
+#gazda .bula b { gap: 6px; margin-bottom: 3px; color: var(--aur); font: 700 10.5px/1.4 var(--et); letter-spacing: .3em; }
+#gazda .bula b::before { content: ''; width: 6px; height: 6px; background: #5dffa0; box-shadow: 0 0 8px #5dffa0; }
+#gazda .bula p { color: #f6e9fb; font-size: 13.5px; line-height: 1.45; }
+body[data-ecran=joaca]:not(.in-pagina) :is(#cer, #stele, #mare, #sus, #jos, #gazda) { display: none; }
+
+/* 10. foile care urcă de jos și mesajele scurte */
+dialog { position: fixed; inset: auto 0 0; width: min(100%, 520px); max-width: none; max-height: 88vh; margin: 0 auto; padding: 14px 20px calc(var(--sb) + 22px); overflow-y: auto; border: 0; border-radius: 28px 28px 0 0; background: linear-gradient(#22103a, #0e0618); box-shadow: inset 0 1px #ffffff1f, 0 -20px 60px -10px #000c; color: var(--text); }
+dialog::before { content: ''; display: block; width: 44px; height: 5px; margin: 0 auto 10px; border-radius: 3px; background: #ffffff40; }
+dialog::backdrop { background: #03010699; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+dialog[open] { animation: urca .4s var(--mers); }
+.cuprins { display: flex; flex-flow: column; gap: 12px; }
+.cuprins > small:first-of-type { color: var(--a2); font-size: 12px; font-weight: 800; }
+.cuprins :is(h2, h3) { padding-right: 30px; font: 700 17px/1.3 var(--mare); }
+.cuprins .b.mare { width: 100%; }
+.inchide { top: 10px; right: 14px; width: 34px; height: 34px; background: var(--strat2); font-size: 22px; line-height: 1; }
+.eticheta { display: flex; flex-flow: column; gap: 8px; color: var(--stins); font-size: 12px; font-weight: 800; }
+.intrare { width: 100%; padding: 13px 14px; border: 0; border-radius: 14px; background: #00000073; box-shadow: inset 0 0 0 1.5px #ffffff2e; color: var(--text); font-size: 16px; font-weight: 800; }
+.intrare:focus { outline: var(--a) solid 2px; }
+.intrare.cod { padding: 16px; font: 900 20px/1.2 var(--mare); letter-spacing: .12em; text-align: center; }
+select.intrare { appearance: none; }
+select option { background: #1a0a28; }
+input[type=range] { width: 100%; min-height: 32px; accent-color: var(--a); }
+.mica, .fin { color: var(--stins); line-height: 1.5; }
+.mica { font-size: 13.5px; }
+.fin { margin-top: 4px; font-size: 11.5px; text-align: center; }
+.gresit { color: #ff6a7e; font-size: 13px; font-weight: 700; }
+#mesaje { position: fixed; z-index: 95; inset: calc(var(--st) + 84px) 0 auto; display: grid; justify-items: center; gap: 8px; padding-inline: 16px; }
+#mesaje p { padding: 11px 16px; border: var(--fir-aur); border-radius: 14px; background: var(--noapte); font-size: 13.5px; font-weight: 700; animation: apare .35s both; }
+
+/* 11. mișcări folosite peste tot */
+@keyframes rot { 100% { rotate: 1turn; } }
+@keyframes pluteste { 50% { transform: translateY(-10px) rotate(-1deg); } }
+@keyframes bate { 50% { transform: scale(1.03); filter: brightness(1.15); } }
+@keyframes salt { 40% { transform: scale(1.14); } }
+@keyframes sare { 40% { transform: translateY(-12px) scale(1.12); } }
+@keyframes urca { 0% { transform: translateY(100%); } }
+@keyframes apare { 0% { transform: translateY(12px); opacity: 0; } }
+@keyframes sclipire { 0%, 100% { transform: scaleX(.6); opacity: .15; } 50% { transform: none; opacity: .8; } }
+
+@media (max-width: 620px) {
+  .eu b { max-width: 30vw; } #portofel b { font-size: 14px; } #portofel small { font-size: 8px; }
+  #gazda .cap { width: 46px; height: 46px; } #gazda .bula { bottom: 2px; left: 56px; width: min(100vw - 90px, 230px); padding: 8px 12px; } #gazda .bula b { display: none; } #gazda .bula p { font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }

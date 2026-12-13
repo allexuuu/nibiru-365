@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+# starea, registrul și PIN-urile nu pleacă de pe laptop; conținutul scris de noi, da
+date/*
+!date/intrebari.json
+!date/pronosticuri.json
+!date/premii.json
+!date/album.json
+!date/parteneri.json
+!date/orbita.json
+!date/oameni-exemplu.json

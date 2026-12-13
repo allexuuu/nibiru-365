@@ -1,0 +1,22 @@
+{
+  "nume": "Orbita 2027",
+  "inceput": "2026-09-01",
+  "finala": "2027-06-24",
+  "exemplu": true,
+  "serie": [ { "zile": 7, "puncte": 500 }, { "zile": 30, "puncte": 2500 }, { "zile": 100, "puncte": 10000 }, { "zile": 365, "puncte": 50000 } ],
+  "premii": [
+    { "id": "scena", "dela": 1, "panala": 1, "titlu": "Urci pe scenă", "detaliu": "La deschidere, în fața tuturor.", "varsta": ["14", "18"] },
+    { "id": "elicopter", "dela": 2, "panala": 3, "titlu": "Zbor cu elicopterul", "detaliu": "Vezi Nibiru de sus, în ziua deschiderii.", "varsta": ["18"] },
+    { "id": "culise", "dela": 2, "panala": 3, "titlu": "Turul culiselor", "detaliu": "Vezi ce e în spatele scenei, înainte de concert.", "varsta": ["14"] },
+    { "id": "abonament", "dela": 4, "panala": 50, "titlu": "Abonament îmbunătățit", "detaliu": "Treci într-o zonă mai bună, fără bani în plus.", "varsta": ["14", "18"] },
+    { "id": "intrare", "dela": 51, "panala": 500, "titlu": "Intri primul", "detaliu": "Porțile se deschid întâi pentru tine.", "varsta": ["14", "18"] }
+  ],
+  "premiiClan": [
+    { "id": "clan-scena", "dela": 1, "panala": 1, "titlu": "Clanul urcă pe scenă", "detaliu": "Tot clanul, la deschidere.", "varsta": ["14", "18"] },
+    { "id": "clan-masa", "dela": 2, "panala": 10, "titlu": "Masă rezervată", "detaliu": "O masă a clanului, în prima seară.", "varsta": ["14", "18"] }
+  ],
+  "exemple": {
+    "jucatori": [["Nava 512", 14800], ["Nava 88", 13150], ["Nava 1204", 11900], ["Nava 347", 10420], ["Nava 619", 9600], ["Nava 73", 8840], ["Nava 905", 7900], ["Nava 228", 7020], ["Nava 1410", 6150], ["Nava 166", 5400], ["Nava 731", 4310], ["Nava 54", 3220], ["Nava 1098", 2140], ["Nava 402", 1180]],
+    "clanuri": [["Cometa Cluj", 96400, 18], ["Racheta Iași", 82100, 16], ["Sateliții", 70500, 20], ["Luna Plină", 58800, 12], ["Praf de Stele", 49250, 14], ["Orbita 9", 37100, 9], ["Valul Roz", 28600, 11], ["Nava Mamă", 19400, 7], ["Marte Sud", 11250, 6], ["Gravitație Zero", 6400, 4], ["Ultimii pe Lună", 1800, 3]]
+  }
+}

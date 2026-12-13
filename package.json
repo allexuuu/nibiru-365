@@ -1,0 +1,14 @@
+{
+  "name": "nibiru-play",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Nibiru Play: campanie propusă de AI, rundă în sală, cod scanat o singură dată, raport cu cifre reale",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test --test-timeout=60000 test/server.test.mjs test/puncte.test.mjs test/duel.test.mjs test/planeta.test.mjs test/oameni.test.mjs test/ai.test.mjs",
+    "drum": "node test/drum.cjs"
+  },
+  "dependencies": { "qrcode": "1.5.4" }
+}

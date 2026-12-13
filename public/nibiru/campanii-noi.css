@@ -1,0 +1,72 @@
+/* Campaniile aduse din Nibiru Arcade: lista, pagina „Doza cu sticker” și abțibildurile din Profil */
+html.L .cn-sus{margin:-14px 0 -4px;font-size:16px;line-height:1.4;color:var(--stins)}
+html.L .cn-sec{display:grid;gap:14px;min-width:0}
+html.L .cn-sec .sh{margin:0}
+html.L .cn-nota{margin:-8px 0 0;font-size:14px;line-height:1.4;color:var(--stins)}
+html.L .cn-grila{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:22px 14px}
+html.L .cn-placa{display:block;min-width:0;padding:0;border:0;background:none;text-align:left;color:#fff;cursor:pointer}
+html.L .cn-placa>span{display:block;aspect-ratio:1.4;border-radius:14px;overflow:hidden;background:var(--plan)}
+html.L .cn-placa img{display:block;width:100%;height:100%;object-fit:cover}
+html.L .cn-placa b{display:block;margin-top:9px;font:600 16px/1.25 var(--fb)}
+html.L .cn-placa small{display:block;margin-top:3px;font-size:14px;line-height:1.3;color:var(--stins)}
+html.L .cn-placa:active{opacity:.75}
+html.L .cn-placa:focus-visible{outline:2px solid #fff;outline-offset:3px}
+html.L #v-campaigns .jc-mare{margin-top:0}
+
+/* ---------- Doza cu sticker ---------- */
+html.L .dz-et{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0;font-size:14px;color:var(--stins)}
+html.L .dz-et b{padding:7px 12px;border-radius:16px;font-weight:700;color:var(--fund);background:#fff}
+.dz-erou{display:grid;grid-template-columns:1fr 34%;align-items:center;gap:14px;min-height:300px;padding:24px 18px 24px 20px;border-radius:20px;overflow:hidden;background:#d0111f}
+html.L .dz-erou h1{font:800 33px/1.06 var(--fb);letter-spacing:-.03em;text-wrap:balance}
+.dz-erou p{margin-top:12px;font-size:17px;line-height:1.4;color:#fff}
+.dz-doza{position:relative;justify-self:center;width:min(118px,100%)}
+.dz-doza>img{display:block;width:100%;height:auto;transform:rotate(6deg);filter:drop-shadow(0 16px 18px rgba(60,0,8,.5))}
+.dz-doza>span{position:absolute;left:50%;top:56%;display:grid;justify-items:center;width:74px;height:74px;padding-top:7px;border-radius:50%;background:#fff;transform:translate(-50%,-50%) rotate(-8deg);box-shadow:0 2px 6px rgba(60,0,8,.35)}
+.dz-doza>span img{width:44px;height:44px;object-fit:contain}
+.dz-doza>span b{margin-top:-1px;font:800 11px/1 var(--fb);letter-spacing:.02em;color:#150a1e}
+.dz-fapta{display:grid;gap:18px}
+html.L .dz-gata{font-size:17px;font-weight:600}
+html.L .dz-mij{margin-top:-4px;text-align:center}
+.dz-roata{position:relative;justify-self:center;width:min(100%,340px);padding-top:12px}
+.dz-roata>svg:first-child{display:block;width:100%;height:auto}
+.dz-roata #dzDisc{transform-origin:150px 150px;will-change:transform}
+.dz-roata text{font:800 13.5px var(--fb);letter-spacing:-.01em}
+.dz-ac{position:absolute;left:50%;top:-9px;width:32px;transform:translateX(-50%)}
+html.L .btn[data-dz][disabled]{opacity:1;filter:none}html.L .btn-ghost[data-dz][disabled]{color:var(--stins)}
+.dz-lista{display:grid;margin:0;padding:0;list-style:none}
+.dz-lista li{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:46px;border-top:1px solid var(--linie);font-size:16px;line-height:1.3}
+.dz-lista li:first-child{border-top:0}
+.dz-lista b{flex:none;font-weight:700;font-variant-numeric:tabular-nums}
+.dz-mare{border-radius:20px;overflow:hidden;background:var(--plan)}
+.dz-mare>div{padding:18px 20px 20px}
+.dz-mare small{font-size:14px;color:var(--stins)}
+html.L .dz-mare h2{margin:3px 0 8px;font:800 25px/1.12 var(--fb)}
+.dz-mare p{font-size:16px;line-height:1.45;color:var(--stins)}
+.dz-mare p b{display:block;margin-top:8px;color:#fff}
+.dz-eli{display:block;width:100%;height:auto;aspect-ratio:2.1}
+.dz-eli .corp{animation:dzPlana 4s infinite ease-in-out}
+.dz-eli .elice{transform-box:fill-box;transform-origin:center;animation:dzElice .14s linear infinite}
+@keyframes dzPlana{50%{transform:translate(6px,-8px) rotate(-2deg)}}
+@keyframes dzElice{50%{transform:scaleX(.15)}}
+.dz-final{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border-radius:16px;background:var(--plan)}
+.dz-final>span:first-child{display:grid;gap:3px}
+.dz-final b{font-size:16px;line-height:1.3}
+.dz-final small{font-size:14px;color:var(--stins)}
+.dz-poza{position:relative;height:min(40vh,300px);border-radius:16px;overflow:hidden;background:#000}
+.dz-poza img{display:block;width:100%;height:100%;object-fit:contain}
+.dz-poza i{position:absolute;left:0;right:0;top:4%;height:3px;background:#fff;box-shadow:0 0 16px #fff;animation:dzCauta 1s infinite alternate ease-in-out}
+@keyframes dzCauta{to{top:94%}}
+.dz-cod{display:grid;gap:6px;padding:18px;border-radius:16px;text-align:center;background:var(--plan2)}
+.dz-cod small{font-size:14px;color:var(--stins)}
+.dz-cod b{font:800 26px/1 var(--fb);letter-spacing:.04em;user-select:text;-webkit-user-select:text}
+
+/* ---------- abțibilduri ---------- */
+html.L .abt-nr{font-size:15px;color:var(--stins)}
+html.L .abt-rand{padding-top:4px;padding-bottom:4px}
+.abt-rand .abt{flex:none;display:grid;justify-items:center;gap:8px;width:84px}
+.abt-rand img{width:64px;height:64px;object-fit:contain;filter:brightness(0) invert(1);opacity:.13}
+.abt-rand .da img{opacity:1;filter:drop-shadow(2px 0 #fff) drop-shadow(-2px 0 #fff) drop-shadow(0 2px #fff) drop-shadow(0 -2px #fff)}
+.abt-rand small{font-size:13px;font-weight:500;color:var(--stins)}
+.abt-vest{display:flex;align-items:center;gap:10px;padding:8px 20px 8px 12px}
+.abt-vest img{width:34px;height:34px;object-fit:contain}
+@media (prefers-reduced-motion:reduce){.dz-eli *,.dz-poza i{animation:none}}

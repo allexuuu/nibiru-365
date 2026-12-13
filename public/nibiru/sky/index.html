@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8"><base href="/nibiru/sky/"><title>Astro Sky</title>
+<meta name="claude:search" content="Astro Sky: joc 3D de urcat la nesfârșit cu astronautul NIBIRU, inspirat de Sky Whale. Pleci de pe poarta NIBIRU, sari din obiecte, folosești boosturi și treci prin nori, orbită, Lună, Marte, Jupiter și Saturn până la planeta roz NIBIRU.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#0a0410"><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body class="loading"><canvas id="c"></canvas><div id="fl"></div>
+<div id="ui">
+ <div id="hud"><div class="tl"><button class="ic" data-a="pause" aria-label="Pauză"><svg viewBox="0 0 24 24"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg></button><button class="ic" id="snd" data-a="mute" aria-label="Sunet"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="w" d="M15 9c1.6 1.6 1.6 4.4 0 6M17.6 6.6c3 3 3 7.8 0 10.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="xx" d="M15.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+  <div id="alt"><b>0</b><small>m</small><div id="prog"><i></i><span></span></div><div id="nova"><i></i></div></div><div id="dust">★ <b>0</b></div></div>
+ <button id="btn" aria-label="Boost"><span>BOOST</span><div id="bst"></div></button>
+ <div id="hint"></div><div id="toast"></div>
+</div>
+<div id="load" class="pg"><h1>ASTRO<em>SKY</em></h1><div class="bar"><i></i></div><span>Se pregătește lansarea</span></div>
+<div id="menu" class="pg"><div class="top"><button class="ic" id="exit" data-a="exit" aria-label="Înapoi la jocuri" hidden><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="sec" id="wide" data-a="wide" hidden><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="10" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Pe lat</span></button><span class="chip">★ <b id="mdust">0</b></span></div><h1>ASTRO<em>SKY</em></h1><p id="best"></p><div class="foot"><button class="go" data-a="go">DECOLEAZĂ</button><button class="sec" data-a="shop">Îmbunătățiri<i id="can" hidden></i></button><small class="un">Joc neoficial, făcut de un fan</small></div></div>
+<div id="shop" class="pg"><div class="card"><header><h2>Îmbunătățiri</h2><span class="chip">★ <b id="shopd">0</b></span></header><div id="ups" class="scroll"></div><button class="go sm" data-a="unshop">GATA</button></div></div>
+<div id="pause" class="pg"><h2>Pauză</h2><button class="go" data-a="pause">CONTINUĂ</button><button class="sec" data-a="menu">Meniu</button></div>
+<div id="over" class="pg"><div class="card"><h3 id="ot"></h3><div class="big"><b id="om">0</b><small>m</small></div><p>Zona: <b id="oz"></b></p><dl><div><dt>Stele</dt><dd id="od"></dd></div><div><dt>Record</dt><dd id="ob"></dd></div></dl><button class="go" data-a="go">ÎNCĂ O DATĂ</button><div class="row"><button class="sec" data-a="shop">Îmbunătățiri<i id="can2" hidden></i></button><button class="sec" data-a="menu">Meniu</button><button class="sec" id="exit2" data-a="exit" hidden>Jocuri</button></div></div></div>
+<script type="module" src="joc.js"></script></body></html>

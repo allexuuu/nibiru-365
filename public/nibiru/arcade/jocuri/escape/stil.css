@@ -1,0 +1,52 @@
+/* Astro Escape: o poveste tipărită, cu litere Georgia. Marginea din jur și rotunjimile stau în variabile. */
+/* ROLURI: așezările folosite de mai multe elemente, scrise o singură dată */
+/* acoperă tot părintele */
+.es, .es-panza, .es-fulger, .es-hud, .es-meniu, .es-final { position: absolute; inset: 0; }
+/* rotund */
+.es-monede i, .es-pauza { border-radius: 50%; }
+/* nu prinde degetul */
+.es-fulger, .es-hud { pointer-events: none; }
+/* așezat liber */
+.es-hud > *, .es-iesi { position: absolute; }
+/* rând simplu */
+.es-monede, .es-meniu, .es-final { display: flex; }
+
+.es {
+  --es-aur: #f2b347; --hartie: #f7efe2; --carte: Georgia, 'Times New Roman', serif; --margine: 22px; --jos: var(--sb, 0px);
+  --sus: var(--st, 0px); overflow: hidden; background: #0c0a12; color: var(--hartie); font-family: var(--carte); line-height: normal;
+  touch-action: none; -webkit-user-select: none; user-select: none;
+}
+.es :is(h1, h2, p) { margin: 0; color: inherit; font-family: inherit; text-transform: none; }
+.es :is(a, button):focus-visible { outline: #fff solid 3px; outline-offset: 3px; }
+.es-panza { display: block; width: 100%; height: 100%; }
+.es-fulger { background: #fff; opacity: 0; }
+
+/* în timpul cursei */
+.es-hud { text-shadow: 0 2px 10px #0009; }
+.es-monede { left: var(--margine); top: calc(var(--sus) + 20px); align-items: center; gap: 10px; font-size: 28px; }
+.es-monede i { width: 22px; height: 26px; border: #f0b545 solid 5px; box-shadow: 0 2px 8px #0007; }
+.es-scor { right: var(--margine); top: calc(var(--sus) + 18px); font-size: 15px; text-align: right; }
+.es-scor b { display: block; font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
+.es-scor span { opacity: .85; }
+.es-mesaj { top: 26%; width: 100%; padding: 0 var(--margine); box-sizing: border-box; text-wrap: balance; font-size: clamp(24px, 5vw, 46px); font-weight: 700; text-align: center; opacity: 0; transition: opacity .25s; }
+.es-mesaj.es-vede { opacity: 1; }
+.es-pauza { bottom: calc(var(--jos) + 22px); left: var(--margine); width: 48px; height: 48px; padding: 0; border: #fff5 solid 1px; background: #0007; color: inherit; font: 700 13.33px Arial, sans-serif; cursor: pointer; pointer-events: auto; }
+.es-pauza::before { content: 'II'; }
+.es-stat .es-pauza::before { content: ''; display: inline-block; margin-left: 4px; border: solid transparent; border-width: 8px 0 8px 13px; border-left-color: currentColor; }
+
+/* coperta și sfârșitul: textul stă jos, pe un val de întuneric */
+.es-meniu, .es-final { --aer: clamp(22px, 6vw, 80px); flex-flow: column; align-items: start; justify-content: end; gap: 16px; padding: var(--aer) var(--aer) calc(var(--aer) + var(--jos)); font-size: 16px; }
+.es-meniu { background: linear-gradient(90deg, #140713d9, #14071399 38%, #0000 68%), linear-gradient(0deg, #140713b3, #0000 45%); }
+.es-final { background: linear-gradient(0deg, #1a0510f2, #1a0510a0 55%, #0000); }
+.es .es-sus { color: #ffc98a; font-size: 18px; font-style: italic; }
+.es :is(h1, h2) { font-weight: 700; }
+.es h1 { font-size: clamp(56px, 12vw, 150px); letter-spacing: -.03em; line-height: .86; }
+.es h2 { font-size: clamp(60px, 12vw, 130px); font-variant-numeric: tabular-nums; letter-spacing: normal; line-height: .9; }
+.es .es-mic { font-size: 15px; white-space: pre-wrap; opacity: .85; }
+.es-mare { padding: 17px 30px; border: 0; border-radius: 4px; background: var(--es-aur); color: #210610; font: 700 22px Georgia, serif; cursor: pointer; }
+.es-mare:hover { background: #ffd07a; }
+.es-iesi { left: 16px; top: calc(var(--sus) + 14px); padding: 9px 16px; border: #fff6 solid 1px; border-radius: 99px; background: #0009; color: var(--hartie); font: 700 15px Georgia, serif; text-decoration: none; touch-action: manipulation; }
+.es-bara { width: min(80vw, 340px); height: 4px; background: #fff3; }
+.es-bara i { display: block; width: 0; height: 100%; background: var(--es-aur); }
+/* pe telefon ținut în picioare umbra vine numai de jos */
+@media (orientation: portrait) { .es-meniu { background: linear-gradient(0deg, #140713f0, #140713b8 38%, #0000 66%); } }

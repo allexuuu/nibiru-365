@@ -1,0 +1,17 @@
+/* Nibiru Play: culori, litere și piese comune pentru /live, /scena, /organizator, /stand */
+@import url("/ui/fonts.css");
+:root{--bg0:#050309;--bg1:#12061e;--bg2:#2a0a40;--acc:#ff2fa8;--acc2:#ff7cc8;--acc3:#c8106f;--vio:#8b4dff;--cy:#47e6ff;--gold:#ffd36b;--gold2:#f2a516;--ok:#5dffa0;--bad:#ff5d7a;
+--text:#f8eefc;--muted:#bda9d1;--glass:rgba(255,255,255,.06);--line:rgba(255,124,200,.24);--fd:'Antonio','Oswald',Impact,sans-serif;--fu:'Unbounded','Arial Black',sans-serif;--fb:'Manrope',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(120% 70% at 50% -10%,#6a1560 0,transparent 60%),radial-gradient(90% 60% at 100% 110%,#4a0f52 0,transparent 60%),var(--bg0);background-attachment:fixed;color:var(--text);font:400 17px/1.45 var(--fb);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--fu);font-weight:900;line-height:1.08;margin:0;text-wrap:balance}p{margin:0}
+.card{background:linear-gradient(180deg,rgba(52,22,78,.86),rgba(18,8,30,.92));border:1px solid var(--line);border-radius:22px;padding:18px}
+.btn{font:700 19px/1 var(--fd);letter-spacing:.1em;text-transform:uppercase;min-height:54px;padding:14px 22px;border:0;border-radius:16px;color:#fff;background:linear-gradient(180deg,#ff6cc4,#ff2fa8 55%,#c8106f);box-shadow:0 5px 0 #7d0a47,0 14px 26px -8px rgba(255,47,168,.6);cursor:pointer;touch-action:manipulation}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #7d0a47}.btn[disabled]{filter:grayscale(.7);opacity:.6;cursor:default}
+.btn.gold{color:#3a2000;background:linear-gradient(180deg,#fff0a8,#ffd36b 50%,#f2a516);box-shadow:0 5px 0 #8a5208,0 14px 26px -8px rgba(255,200,80,.5)}
+.btn.ghost{background:rgba(255,255,255,.1);box-shadow:0 4px 0 rgba(0,0,0,.5)}
+.tag{display:inline-block;font:700 14px/1 var(--fd);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:8px;background:rgba(255,47,168,.28);border:1px solid var(--acc)}
+.tag.ad{background:#fff;color:#1a0a24;border-color:#fff}.tag.demo{background:rgba(71,230,255,.14);border-color:var(--cy);color:#c9f7ff}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

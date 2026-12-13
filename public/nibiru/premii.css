@@ -1,0 +1,37 @@
+/* „Folosește punctele”: produsele cu poze, rândurile cu bilete, cazarea, foaia de cumpărare și codul pentru site */
+.pm-sir{display:flex;gap:12px;margin:0 -20px;padding:2px 20px 6px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:20px;scrollbar-width:none}
+.pm-sir::-webkit-scrollbar{display:none}
+.pm-c{flex:0 0 148px;scroll-snap-align:start;display:grid;gap:3px;text-align:left;color:#fff;transition:transform .16s}
+.pm-c:active,.pm-caz button:active,.pm-r:active{transform:scale(.97)}
+.pm-p{display:grid;place-items:center;aspect-ratio:1;margin-bottom:7px;border-radius:20px;background:radial-gradient(90% 80% at 50% 22%,#5a3d72,#2a1938 78%)}
+.pm-p img{width:88%;height:88%;object-fit:contain}
+.pm-p.mare{width:min(220px,56vw);margin:0 auto 14px;border-radius:26px}
+.pm-c b{font:700 16px/1.25 var(--fb)}
+.pm-c em,.pm-r em,.pm-caz em{font:600 15px/1.3 var(--fb);color:var(--stins);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pm-c em small,.pm-caz em small{font:inherit}
+em.pot{color:#fff!important}em.al{color:#3ddc84!important}
+.pm-c.fara,.pm-r.fara{opacity:.5}
+html.L .pm-r{width:100%;color:#fff;cursor:pointer;transition:transform .16s}
+html.L .pm-r em{flex:none;text-align:right;font-weight:700;font-size:17px;line-height:1}
+html.L .pm-r em small{display:block;margin-top:4px;font:500 13px/1 var(--fb);color:var(--stins)}
+html.L .pm-r h3{text-wrap:balance}
+.pm-caz{position:relative;overflow:hidden;padding:20px;border-radius:24px;background:linear-gradient(120deg,#3b1238,#5c1a4c 55%,#8a2a45)}
+.pm-caz>img{position:absolute;right:-12px;top:-16px;width:152px;transform:rotate(9deg)}
+.pm-caz>div:first-of-type{width:calc(100% - 124px);min-height:104px}
+.pm-caz small{font:500 13px/1.3 var(--fb);color:#e8cfe0}
+.pm-caz h3{margin-top:7px;font:800 20px/1.22 var(--fb);letter-spacing:-.01em;text-wrap:balance}
+.pm-doua{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.pm-doua button{display:grid;gap:3px;padding:13px 14px;border-radius:16px;text-align:left;color:#fff;background:rgba(20,6,24,.5);transition:transform .16s}
+.pm-doua b{font:700 16px/1.2 var(--fb)}.pm-caz .pm-doua em{color:#e8cfe0}
+.pm-f{text-align:center}html.L .pm-f h3{padding:0;text-align:center}html.L .pm-cod .ar-nota{margin:12px 0 0;text-align:center}.pm-f .soc{text-align:left}
+.pm-m{display:grid;grid-auto-flow:column;gap:10px;margin:4px 0 14px}
+.pm-m button{height:52px;border-radius:14px;font:700 17px/1 var(--fb);color:#fff;background:var(--plan2)}
+.pm-m button[aria-checked=true]{color:#1a0a24;background:#fff}
+.pm-bara{height:6px;margin:2px 0 16px;border-radius:6px;background:var(--plan2);overflow:hidden}.pm-bara i{display:block;height:100%;border-radius:6px;background:#e8108c}
+.pm-cod{width:min(360px,100%);margin:0 auto;text-align:center}
+.pm-cod>small{font:600 16px/1.3 var(--fb);color:var(--stins)}
+.pm-cod>b{display:block;margin:12px 0 16px;padding:26px 10px;border-radius:22px;font:800 clamp(21px,6.4vw,27px)/1.1 var(--fb);letter-spacing:.02em;color:#1a0a24;background:#fff;user-select:all;-webkit-user-select:all}
+.pm-cod>p{margin:0 0 18px;font-size:16px;line-height:1.45}
+@media(min-width:900px){.pm-sir{margin:0;padding:2px 0 6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px;overflow:visible}.pm-caz>img{width:176px;right:14px}}
+@media(prefers-reduced-motion:reduce){.pm-c,.pm-r,.pm-doua button{transition:none}}
+@media(max-height:720px){.pm-p.mare{width:112px;border-radius:20px}.pm-f .soc>div{padding-block:9px}.pm-m button{height:46px}}

@@ -1,0 +1,23 @@
+{
+  "deschidereNibiru": "2027-06-24",
+  "parteneri": [
+    { "id": "coca-cola", "nume": "Coca-Cola", "categorie": "Băutură", "rival": "Pepsi", "dovada": "cod", "puncteCod": 5, "multiplu": 10, "peNibiru": true, "ceFaci": "Scrii codul de sub cheiță sau faci o poză bonului.", "culoare": "#e4002b", "exemplu": true, "peBon": ["coca cola", "cocacola"] },
+    { "id": "5togo", "nume": "5 to go", "categorie": "Cafea", "dovada": "casa", "casa": true, "multiplu": 5, "peNibiru": true, "ceFaci": "Arăți cardul la casă.", "culoare": "#1d1d1b", "exemplu": true },
+    { "id": "lidl", "nume": "Lidl", "categorie": "Cumpărături", "rival": "Kaufland", "dovada": "bon", "casa": true, "multiplu": 2, "peNibiru": true, "ceFaci": "Arăți cardul la casă sau faci o poză bonului.", "culoare": "#0050aa", "exemplu": true, "magazin": ["lidl"] },
+    { "id": "emag", "nume": "eMAG", "categorie": "Comenzi", "rival": "Altex", "dovada": "bon", "multiplu": 2, "peNibiru": true, "ceFaci": "Faci o poză facturii sau confirmării de comandă.", "culoare": "#005eb8", "exemplu": true, "magazin": ["emag", "dante international"], "comanda": true },
+    { "id": "fashion-days", "nume": "Fashion Days", "categorie": "Haine", "dovada": "bon", "multiplu": 3, "peNibiru": true, "ceFaci": "Faci o poză confirmării de comandă.", "culoare": "#161616", "exemplu": true, "magazin": ["fashion days", "fashiondays"], "comanda": true },
+    { "id": "takis", "nume": "Takis", "categorie": "Gustări", "dovada": "bon", "multiplu": 10, "peNibiru": true, "ceFaci": "Faci o poză bonului pe care apare Takis.", "culoare": "#4b2a8c", "exemplu": true, "peBon": ["takis"] },
+    { "id": "essence", "nume": "essence", "categorie": "Machiaj", "dovada": "bon", "multiplu": 5, "peNibiru": true, "ceFaci": "Faci o poză bonului pe care apare essence.", "culoare": "#b3148f", "exemplu": true, "peBon": ["essence"] },
+    { "id": "old-spice", "nume": "Old Spice", "categorie": "Îngrijire", "dovada": "bon", "multiplu": 5, "peNibiru": true, "ceFaci": "Faci o poză bonului pe care apare Old Spice.", "culoare": "#d1202f", "exemplu": true, "peBon": ["old spice", "oldspice"] },
+    { "id": "bolt", "nume": "Bolt", "categorie": "Drum", "rival": "Uber", "dovada": "cursa", "puncteCod": 10, "multiplu": 1, "peNibiru": false, "ceFaci": "Scrii codul cursei.", "culoare": "#2bb673", "exemplu": true }
+  ],
+  "prevanzare": {
+    "titlu": "Abonament Nibiru 2027", "pret": 400, "bonusPuncte": 100, "exemplu": true,
+    "reduceri": [ { "puncte": 50, "lei": 5 }, { "puncte": 150, "lei": 15 }, { "puncte": 250, "lei": 25 }, { "puncte": 500, "lei": 50 } ]
+  },
+  "experiente": [
+    { "id": "zid", "titlu": "Porecla ta pe zid", "detaliu": "O scriem pe zidul de la intrare, în ziua deschiderii.", "puncte": 50, "locuri": 500, "varsta": ["14", "18"], "exemplu": true },
+    { "id": "prima-tura", "titlu": "Prima tură cu roata", "detaliu": "Urci primul în Roata Panoramică, în ziua deschiderii.", "puncte": 250, "locuri": 40, "varsta": ["14", "18"], "exemplu": true },
+    { "id": "probe", "titlu": "La probele de sunet", "detaliu": "Intri înainte să se deschidă porțile și vezi repetiția.", "puncte": 500, "locuri": 20, "varsta": ["18"], "exemplu": true }
+  ]
+}

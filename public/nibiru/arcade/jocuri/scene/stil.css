@@ -1,0 +1,155 @@
+/* Din Scenă în Scenă. Mărimile stau toate în variabile, la început; ecranele mici schimbă numai variabilele, iar regulile de mai jos rămân aceleași. */
+/* ROLURI: așezările folosite de mai multe elemente, scrise o singură dată */
+/* rând aliniat pe mijloc */
+.sc-drum, .sc-cifre, .sc-cifre span, .sc-eticheta, .sc-gen, .sc-schimba, .sc-sus { display: flex; align-items: center; }
+/* un singur lucru, în centru */
+.sc-butoane button, .sc-taste button { display: grid; place-items: center; }
+/* nu prinde degetul */
+.sc-etichete, .sc-sus, .sc-sfat, .sc-incarca.gata, .sc-taste { pointer-events: none; }
+/* taie ce iese */
+.sc, .sc-incarca span { overflow: hidden; }
+/* așezat liber */
+.sc > canvas, .sc-etichete, .sc-peste, .sc-incarca, .sc-sus, .sc-sfat, .sc-eticheta, .sc-eticheta.acum::before, .sc-titlu, .sc-gen, .sc-taste { position: absolute; }
+/* reper pentru copii */
+.sc-loc, .sc { position: relative; }
+/* rând simplu */
+.sc-butoane, .sc-gen div, .sc-rand, .sc-telefon:is([data-mod=joc], [data-mod=final]) .sc-taste, .sc-taste > div, .sc-taste button.sc-schimba { display: flex; }
+/* grilă */
+.sc-peste.da, .sc-astept, .sc-incarca { display: grid; }
+
+.sc, .sc-astept {
+  --fum: 24 8 40; --roz: 255 74 162; --ape: 47 240 226; --vin: #2a0420; --smarald: #032b2a; --noapte: #1c0b33;
+  --titluri: Unbounded, "Arial Black", sans-serif;
+  --rama-h: auto; --rama-max: calc(100dvh - 150px); --rama-raport: 16 / 9; --rama-colt: 20px;
+  --sus-margine: 12px; --sus-pas: 10px;
+  --panou-h: 8px; --panou-l: 14px; --panou-text: 15px; --cifre-pas: 14px; --drum: flex; --drum-de: block;
+  --rotund: 44px; --rotund-colt: 14px; --rotund-pas: 8px;
+  --et-loc: 7px 13px 7px 7px; --et-pas: 7px; --et-inalt: 44px; --et-nr: 28px; --et-stele: flex; --et-poarta: flex; --et-poarta-inalt: 0px;
+  --titlu-x: 22px; --titlu-y: 18px; --titlu-dreapta: auto; --titlu-text: clamp(22px, 3.6vw, 42px); --titlu-sub: 16px;
+  --gen-loc: auto 14px 14px auto; --gen-jos: 14px; --gen-text: 14px; --gen-buton: 13px;
+  --sfat-sus: 66px; --sfat-text: 16px; --sfat-loc: 11px 18px; --sfat-colt: 16px;
+  --tasta: 72px; --comuta: 56px; --comuta-l: 16px; --comuta-text: 13px;
+  --carton: 26px 28px;
+}
+@media (max-width: 760px) {
+  .sc, .sc-astept {
+    --rama-h: min(74dvh, 640px); --rama-raport: auto;
+    --sus-margine: 8px; --sus-pas: 6px; --panou-h: 6px; --panou-l: 10px; --panou-text: 13px; --cifre-pas: 8px; --drum-de: none;
+    --rotund: 40px; --rotund-colt: 12px; --rotund-pas: 5px;
+    --et-loc: 4px 8px 4px 4px; --et-pas: 4px; --et-inalt: 40px; --et-nr: 24px; --et-stele: none; --et-poarta: none;
+    --titlu-x: 14px; --titlu-y: 12px; --titlu-dreapta: 110px; --titlu-sub: 14px;
+    --gen-loc: auto 10px 10px; --gen-text: 13px; --gen-buton: 9px;
+    --tasta: 62px; --comuta: 50px; --comuta-l: 10px; --comuta-text: 11px; --carton: 22px 18px;
+  }
+  .sc { --rama-max: none; --rama-colt: 16px; }
+}
+@media (max-width: 420px) { .sc { --drum: none; } }
+@media (max-width: 600px) { .sc-telefon { --sfat-text: 13px; --sfat-loc: 6px 12px; --sfat-colt: 12px; } }
+@media (max-height: 440px) { .sc { --sfat-sus: 60px; --titlu-text: 20px; --titlu-sub: 14px; --carton: 16px 20px; } .sc-telefon { --sfat-text: 14px; --sfat-loc: 8px 14px; } }
+@media (max-height: 440px) and (min-width: 600px) { .sc { --et-inalt: 38px; --et-poarta-inalt: 38px; } }
+
+/* Rama: în pagină sau pe tot ecranul. */
+.v.sc-pagina { margin: 0 auto; max-width: 1180px; }
+.sc, .sc-astept { width: 100%; height: var(--rama-h); min-height: 300px; max-height: var(--rama-max); aspect-ratio: var(--rama-raport); border-radius: var(--rama-colt); background: var(--noapte); }
+.sc { color: #fff; font-family: Manrope, system-ui, sans-serif; outline: 0; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+.sc.mare { --rama-h: 100dvh; --rama-max: none; --rama-raport: auto; --rama-colt: 0; position: fixed; inset: 0; z-index: 66; }
+.sc-telefon { -webkit-touch-callout: none; }
+.sc-telefon.mare { touch-action: none; }
+html.sc-blocat { overflow: hidden; }
+.sc svg { display: block; width: 1.25em; aspect-ratio: 1; height: auto; }
+.sc button:focus-visible { outline: 3px solid; outline-offset: 2px; }
+
+/* Straturile întinse peste toată rama, de jos în sus. */
+.sc > canvas, .sc-etichete, .sc-peste, .sc-incarca { inset: 0; }
+.sc > canvas { display: block; width: 100%; height: 100%; }
+.sc-etichete { z-index: 2; display: none; }
+.sc-sfat, .sc-taste { z-index: 3; }
+.sc-sus { z-index: 4; }
+.sc-peste { z-index: 6; display: none; place-items: center; padding: 16px; overflow: auto; background: rgb(14 3 26 / .55); }
+.sc[data-mod=harta] .sc-etichete { display: block; }
+
+/* Fundalul închis, același la toate plăcuțele. */
+.sc-drum, .sc-cifre, .sc-butoane button, .sc-sfat, .sc-gen { background: rgb(var(--fum) / .72); }
+
+/* Bara de sus. */
+.sc-sus { top: 0; left: 0; right: 0; gap: var(--sus-pas); padding: var(--sus-margine); }
+.mare .sc-sus { padding: 10px 12px; border: 0 solid transparent; border-width: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+.sc-sus > div { pointer-events: auto; }
+.sc-drum, .sc-cifre { min-height: 44px; padding: var(--panou-h) var(--panou-l); border-radius: 14px; font-size: var(--panou-text); }
+.sc-drum { display: var(--drum); gap: 8px; }
+.sc-drum small { display: var(--drum-de); font-size: 13px; opacity: .75; }
+.sc-drum small::after { content: "→"; margin-left: 8px; }
+.sc-drum b, .sc-timp, .sc-eticheta b, .sc-eticheta small, .sc-gen button, .sc-da { font-weight: 800; }
+.sc-cifre { gap: var(--cifre-pas); font-variant-numeric: tabular-nums; }
+.sc-cifre span { gap: 6px; }
+.sc-cifre i { width: 14px; aspect-ratio: 1; border-radius: 50%; background: rgb(var(--bec, var(--roz))); }
+.sc-turcoaz { --bec: var(--ape); }
+.sc-butoane { gap: var(--rotund-pas); margin-left: auto; }
+.sc-butoane button { width: var(--rotund); height: var(--rotund); border-radius: var(--rotund-colt); font-size: 16px; }
+.sc:not([data-mod]) .sc-sus { display: none; }
+[data-mod=harta] .sc-sus :is(.sc-drum, .sc-cifre, [data-a=harta], [data-a=reia]) { display: none; }
+
+/* Sfatul: jos pe calculator, sub bară pe telefon. */
+.sc-sfat { bottom: 22px; left: 50%; max-width: min(86%, 560px); padding: var(--sfat-loc); border-radius: var(--sfat-colt); font-size: var(--sfat-text); font-weight: 700; text-align: center; opacity: 0; translate: -50% 16px; transition: opacity .3s, translate .3s; }
+.sc-sfat.da { opacity: 1; translate: -50%; }
+.sc-telefon .sc-sfat { top: var(--sfat-sus); bottom: auto; }
+
+/* Harta: plăcuțele scenelor, titlul, alegerea festivalierului. */
+.sc-eticheta { top: 0; left: 0; gap: var(--et-pas); min-height: var(--et-inalt); padding: var(--et-loc); border-radius: 14px; background: rgb(var(--fum) / .86); box-shadow: 0 6px 18px rgb(0 0 0 / .35); font-size: 16px; white-space: nowrap; pointer-events: auto; }
+.sc-eticheta small { display: grid; place-items: center; width: var(--et-nr); height: var(--et-nr); border-radius: 10px; background: rgb(var(--roz)); color: var(--vin); font-size: 14px; }
+.sc-eticheta span { display: var(--et-stele); gap: 1px; font-size: 12px; }
+.sc-poarta { display: var(--et-poarta); min-height: var(--et-poarta-inalt); padding-left: 13px; font-size: 13px; }
+.sc-eticheta.inchis { opacity: .72; cursor: default; }
+.sc-eticheta.inchis small { background: #6d5a80; color: #fff; }
+.sc-eticheta.acum::before { content: ""; inset: -4px; border: 3px solid #fff; border-radius: 18px; animation: sc-inel .6s ease-in-out infinite alternate; }
+@keyframes sc-inel { to { inset: -9px; opacity: .15; } }
+.sc-stea { fill: rgb(255 255 255 / .25); }
+.sc-stea.da { fill: #ffd36b; }
+.sc-titlu { top: var(--titlu-y); left: var(--titlu-x); right: var(--titlu-dreapta); text-shadow: 0 2px 14px rgb(20 0 30 / .7); }
+.sc-titlu h3 { display: none; font: 900 var(--titlu-text)/1.05 var(--titluri); letter-spacing: -.02em; }
+.sc-titlu p { margin-top: 6px; font-size: var(--titlu-sub); font-weight: 600; }
+.mare .sc-titlu { top: calc(18px + env(safe-area-inset-top)); }
+.mare .sc-titlu h3 { display: block; }
+.sc-gen { inset: var(--gen-loc); justify-content: space-between; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 16px; font-size: var(--gen-text); font-weight: 600; pointer-events: auto; }
+.sc-gen div { gap: 4px; }
+.sc-gen button { min-height: 40px; padding: 0 var(--gen-buton); border-radius: 11px; }
+.sc-gen button.da { background: rgb(var(--ape)); color: var(--smarald); }
+.mare .sc-gen { bottom: calc(14px + env(safe-area-inset-bottom)); }
+@media (min-width: 761px) { .mare .sc-titlu { left: calc(22px + env(safe-area-inset-left)); } }
+/* Telefon culcat: alegerea urcă lângă butoane, ca să nu acopere scenele. */
+@media (max-height: 440px) and (min-width: 600px) { .mare .sc-gen { inset: calc(10px + env(safe-area-inset-top)) calc(120px + env(safe-area-inset-right)) auto auto; padding: 2px; } .mare .sc-gen span { display: none; } }
+
+/* Întrebarea de la prima intrare. */
+.sc-carton { width: 100%; max-width: 470px; padding: var(--carton); border-radius: 26px; background: #2a1045; box-shadow: 0 24px 70px rgb(0 0 0 / .5); text-align: center; animation: sc-apare .35s cubic-bezier(.2, 1.3, .4, 1); }
+@keyframes sc-apare { from { opacity: 0; scale: .86; } }
+.sc-carton h3 { font: 900 24px/1.15 var(--titluri); }
+.sc-carton p { margin: 10px 0 12px; color: #e8d8f4; font-size: 16px; line-height: 1.45; }
+.sc-rand { flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
+.sc-da { min-height: 50px; padding: 0 24px; border-radius: 16px; background: rgb(var(--roz)); color: var(--vin); font-size: 16px; }
+.sc-da:last-child { background: rgb(var(--ape)); color: var(--smarald); }
+
+/* Așteptarea: înainte să vină partea 3D și cât se încarcă modelele. */
+.sc-astept, .sc-incarca { place-content: center; justify-items: center; gap: 14px; padding: 20px; text-align: center; }
+.sc-astept, .sc-incarca b { font-size: 17px; }
+.sc-incarca { z-index: 9; background: var(--noapte); transition: opacity .5s; }
+.sc-incarca.gata { opacity: 0; }
+.sc-incarca img { width: auto; height: 170px; object-fit: contain; }
+.sc-incarca span { width: 210px; height: 8px; border-radius: 9px; background: rgb(255 255 255 / .14); }
+.sc-incarca i { display: block; width: 0; height: 100%; background: rgb(var(--roz)); transition: width .2s; }
+.sc-incarca small { display: block; max-width: 520px; margin-top: 10px; font-size: 13px; font-weight: 500; opacity: .8; }
+
+/* Butoanele de telefon, conturate în culoarea eroului condus. */
+.sc-taste { --contur: var(--roz); bottom: 0; left: 0; right: 0; display: none; justify-content: space-between; align-items: flex-end; padding: 14px max(14px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+[data-cine="1"] .sc-taste { --contur: var(--ape); }
+.sc-taste > div { gap: 12px; }
+.sc-taste button { width: var(--tasta); height: var(--tasta); border: 3px solid rgb(var(--contur)); border-radius: 50%; background: rgb(var(--fum) / .6); font-size: 28px; pointer-events: auto; touch-action: none; }
+.sc-taste button.sc-schimba { gap: 8px; width: auto; height: var(--comuta); padding: 0 var(--comuta-l); border-radius: 28px; font-size: 17px; }
+.sc-schimba b { font-size: var(--comuta-text); }
+.sc-taste button:active { background: rgb(255 255 255 / .3); }
+
+@media (hover: hover) {
+  .sc-butoane button:hover { background: rgb(var(--roz) / .85); }
+  button.sc-eticheta:enabled:hover { background: rgb(var(--roz)); color: var(--vin); }
+  button.sc-eticheta:enabled:hover small { background: #fff; }
+}
+@media (prefers-reduced-motion: reduce) { .sc-carton, .sc-eticheta.acum::before { animation: none; } }

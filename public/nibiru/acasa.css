@@ -1,0 +1,121 @@
+/* Acasă, Câștigă puncte, Istoric, Card. Se sprijină pe simplu.css (aceleași culori, aceeași literă). */
+html.L body[data-screen=home]:not([data-varsta=copil]) .topbar .cap-puncte{display:none}
+html.L .ac-nota{font-size:14px;line-height:1.45;color:var(--stins)}
+html.L .ac-nota a{color:#fff;font-weight:600;text-decoration:none;display:inline-block;padding:4px 0}
+
+/* bara de jos: cinci file încap și la 360 px */
+html.L .tabbar{padding-left:4px;padding-right:4px}
+html.L .tabbar a{font-size:14px;letter-spacing:-.01em}
+
+/* ---------- soldul: planeta răsare în spate, numărul stă deasupra ei ---------- */
+html.L #v-home.ac{gap:24px}
+html.L .view:has(>#v-home.ac){padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+html.L .ac-sus{margin:-8px calc(-1*var(--gutterR)) 0 calc(-1*var(--gutter));padding-top:clamp(10px,2.6vh,22px);text-align:center}
+html.L .ac-oriz{position:relative;isolation:isolate;margin-top:16px;padding:64px var(--gutterR) 4px var(--gutter);overflow:hidden}
+html.L .ac-oriz img{position:absolute;z-index:-2;left:50%;top:0;width:min(172%,720px);height:auto;transform:translateX(-50%)}
+html.L .ac-oriz:after{content:"";position:absolute;z-index:-1;inset:0 0 -1px;background:linear-gradient(transparent 20%,rgba(21,10,30,.5) 58%,var(--fund) 96%)}
+html.L .rasare .ac-oriz img{animation:rasare 1.1s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes rasare{from{transform:translate(-50%,150px)}}
+html.L .ac-sold{position:relative;display:grid;justify-items:center}
+html.L .ac-nr{font:800 80px/1 var(--fb);letter-spacing:-.05em;color:#fff}
+html.L .ac-nr.lung{font-size:64px}
+html.L .ac-plus{position:absolute;top:-4px;left:50%;font:800 22px/1 var(--fb);color:#fff;opacity:0;pointer-events:none}
+html.L .ac-plus.zboara{animation:zboara 1.6s cubic-bezier(.2,.7,.3,1)}
+@keyframes zboara{0%{opacity:0;transform:translate(60px,44px)}20%,60%{opacity:1}100%{opacity:0;transform:translate(60px,-10px)}}
+html.L .ac-lei{margin-top:6px;font-size:18px;font-weight:700;color:#fff}
+html.L .ac-reg{margin-top:4px;font-size:15px;color:var(--stins)}
+html.L .ac-orb{position:relative;display:inline-flex;align-items:center;gap:4px;height:32px;margin:12px 0 0;padding:0 8px 0 14px;border-radius:16px;font-size:14px;font-weight:600;color:#fff;background:var(--plan2)}
+html.L .ac-orb:before{content:"";position:absolute;inset:-7px 0}
+html.L .ac-orb .ic{width:16px;height:16px;color:var(--stins)}
+html.L .ac-but{display:grid;grid-template-columns:repeat(4,1fr)}
+html.L .ac-but button{display:grid;justify-items:center;gap:9px;font-size:14px;font-weight:600;line-height:1.2;color:#fff}
+html.L .ac-but span{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#fff;color:var(--fund);transition:transform .16s}
+html.L .ac-but .ic{width:24px;height:24px;stroke-width:2.2}
+html.L .ac-but button:active span{transform:scale(.93)}
+
+/* ---------- rândul viu ---------- */
+html.L .ac-viu{display:grid;gap:12px;padding:16px;border-radius:20px;background:var(--plan)}
+html.L .ac-vr{display:flex;align-items:center;gap:12px}
+html.L .ac-vr .ac-vt{flex:1}
+html.L .ac-vr .btn{flex:none}
+html.L .ac-viu .ac-vt{display:grid;gap:3px;text-align:left;min-width:0}
+html.L .ac-viu .ac-vt small{font-size:14px;color:var(--stins)}
+html.L .ac-viu .ac-vt b{font-size:19px;font-weight:800;line-height:1.2;letter-spacing:-.015em}
+html.L .ac-viu .ac-vt span{font-size:15px;line-height:1.35;color:var(--stins)}
+html.L .ac-viu .ac-vt span b{font:inherit;font-weight:700;letter-spacing:0;color:#fff;font-variant-numeric:tabular-nums}
+html.L .ac-unul{display:flex;align-items:center}
+html.L .ac-unul .ac-vt{flex:1}
+html.L .ac-unul .ac-vt>b{font-size:16px;font-weight:700;letter-spacing:0}
+html.L .ac-unul .btn{flex:none}
+html.L .ac-foaie{display:grid;gap:10px}
+html.L .ac-foaie>small{font-size:14px;color:var(--stins)}
+html.L .ac-foaie>p:not(.ac-nota){font-size:16px;line-height:1.4}
+html.L .ac-foaie ul{display:grid;gap:10px;margin:6px 0 10px;padding:0;list-style:none}
+html.L .ac-foaie li{display:flex;gap:12px;font-size:15px;line-height:1.35}
+html.L .ac-foaie li .ic{width:20px;height:20px;color:var(--stins)}
+
+/* modulele (grila) sunt în prieteni.css */
+
+/* ---------- partenerii ---------- */
+html.L #v-home.ac .sh{margin-bottom:-12px}
+html.L #v-home.ac .sh-link{min-height:44px}
+html.L .ac-marci{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:18px}
+html.L .ac-marci button{display:grid;justify-items:center;gap:7px;min-width:0}
+html.L .ac-marci b{font-size:15px;font-weight:700;line-height:1}
+html.L .ac-marci .ac-logo{width:100%;max-width:58px;height:auto;aspect-ratio:1}
+html.L #acParteneri .ac-nota{margin-top:12px}
+html.L .ac-logo{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--c);font:800 18px/1 var(--fb);color:#fff}
+html.L .ac-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+html.L .ac-logo:has(img){color:transparent;background:none}
+
+/* ---------- liste: activitate, câștigă, istoric ---------- */
+html.L #acActivitate .ac-lista{margin-top:14px}
+html.L .ac-cap{flex-wrap:nowrap}
+html.L .ac-cap .iconbtn{width:44px;height:44px;margin-left:-10px;border:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+html.L .ac-cap .iconbtn .ic{width:24px;height:24px}
+html.L .ac-sec h2{font:700 17px/1.2 var(--fb);letter-spacing:-.01em}
+html.L .ac-sec .ac-nota{margin-top:10px}
+html.L .ac-lista{margin-top:10px;padding:4px 14px;border-radius:20px;background:var(--plan)}
+html.L .ac-r{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:11px 0;text-align:left;color:#fff}
+html.L .ac-ic{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--plan2)}
+html.L .ac-ic .ic{width:21px;height:21px}
+html.L .ac-t{flex:1;min-width:0;display:grid;gap:2px}
+html.L .ac-t b{font-size:16px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+html.L .ac-t small{font-size:14px;line-height:1.35;color:var(--stins)}
+html.L .ac-p{flex:none;display:grid;gap:2px;justify-items:end}
+html.L .ac-p b{font-size:17px;font-weight:700;line-height:1.25;color:var(--stins);font-variant-numeric:tabular-nums}
+html.L .ac-p.plus b{color:#fff}
+html.L .ac-p small{font-size:14px;color:var(--stins)}
+html.L .ac-link>.ic{width:18px;height:18px;margin-left:-4px;color:var(--stins)}
+html.L .ac-link:active{opacity:.65}
+html.L .ac-cat{flex:none;font-size:15px;font-weight:700;white-space:nowrap}
+html.L .ac-bifa .ic{width:20px;height:20px;color:#3ddc84}
+html.L .ac-pasi{display:flex;gap:4px;margin-top:5px}
+html.L .ac-pasi i{width:26px;height:4px;border-radius:2px;background:var(--plan2)}
+html.L .ac-pasi i.da{background:#fff}
+html.L .ac-gol{display:grid;justify-items:center;gap:8px;padding:48px 0;text-align:center}
+html.L .ac-gol b{font-size:20px;font-weight:800}
+html.L .ac-gol p{max-width:30ch;font-size:16px;line-height:1.4;color:var(--stins)}
+html.L .ac-gol .btn{margin-top:14px}
+
+/* ---------- cardul ---------- */
+html.L .ac-card{display:grid;justify-items:center;padding:20px 20px 18px;border-radius:26px;background:#fff;color:#150a1e;text-align:center}
+html.L .ac-arata{font-size:18px;font-weight:800;letter-spacing:-.01em}
+html.L .ac-qr{width:min(100%,272px,42vh);aspect-ratio:1;margin:12px 0 10px}
+html.L .ac-qr :is(svg,img){display:block;width:100%;height:100%}
+html.L .ac-qr.gol{border-radius:16px;background:#efe9f3}
+html.L .ac-cod{font:800 26px/1.1 var(--fb);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+html.L .ac-timp{width:100%;max-width:272px;height:5px;margin:14px 0 8px;border-radius:3px;background:#e6deec;overflow:hidden}
+html.L .ac-timp i{display:block;height:100%;border-radius:3px;background:var(--roz);transform-origin:left;transition:transform .3s linear}
+html.L .ac-card small{font-size:14px;font-weight:500;color:#5f4f6c}
+html.L .ac-total{font-size:17px;text-align:center;color:var(--stins)}
+html.L .ac-total b{font-weight:800;color:#fff}
+html.L #v-card .ac-nota{text-align:center}
+html.L .ac-mare{position:fixed;z-index:60;inset:0;display:grid;align-content:center;justify-items:center;gap:4px;padding:24px;text-align:center;background:var(--fund);animation:lin .18s ease-out}
+html.L .ac-mare .ac-logo{width:84px;height:84px;margin-bottom:22px;font-size:34px}
+html.L .ac-mare>b{font:800 116px/.95 var(--fb);letter-spacing:-.055em;animation:crestere .55s cubic-bezier(.16,1.3,.3,1)}
+html.L .ac-mare>span{font-size:22px;font-weight:700}
+html.L .ac-mare p{margin-top:14px;font-size:19px;color:var(--stins)}
+html.L .ac-mare .btn{width:min(100%,320px);margin-top:36px}
+@keyframes crestere{from{opacity:0;transform:scale(.5)}}
+@media(prefers-reduced-motion:reduce){html.L :is(.ac-oriz img,.ac-plus,.ac-mare,.ac-mare>b){animation:none!important}}

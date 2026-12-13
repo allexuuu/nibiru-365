@@ -1,0 +1,33 @@
+<!doctype html><html lang="ro"><head>
+<script>if(top===self&&!/18/.test(localStorage.getItem('nbr_varsta')||''))location.replace('/nibiru/#/games')</script><meta charset="utf-8"><base href="/nibiru/oneshot/"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0a0a0b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-25 0 150 150'%3E%3Cpath fill='%23e0061a' fill-rule='evenodd' d='M50 0a50 50 0 0 1 43 75L50 150 7 75A50 50 0 0 1 50 0Zm0 28a21 21 0 1 0 0 42 21 21 0 0 0 0-42Z'/%3E%3C/svg%3E"><title>Colentina Tei: One Shot</title><link rel="preload" href="f/ar.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?mxdkfaif"></head>
+<body data-s="load">
+<canvas id="c"></canvas>
+<div id="hud">
+  <div id="mir"></div>
+  <div id="pts"><b id="lei">0 lei</b><span id="quo"><i><em></em></i><u></u></span><span id="heat" title="Cât de tare te caută"><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div id="mul"></div>
+  <div id="tl"><button id="bp" aria-label="Pauză"><svg viewBox="0 0 24 24"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg></button></div>
+  <div id="toast"></div><div id="zone"><b></b><span></span></div>
+  <canvas id="mini"></canvas>
+  <div id="mark"><svg viewBox="0 0 24 24"><path d="M12 21 3 8h18z"/></svg><b></b></div>
+  <div id="mash"><b>Smucește-te</b><span></span><i><em></em></i></div>
+  <div id="boost"><span>UNIT</span><i><em></em></i></div>
+  <div id="tc"><div id="joy"><i></i></div><button id="bj">Sari</button><button id="bs">Alunecă</button><button id="bv">POV</button></div>
+</div>
+<div id="tip"></div>
+<main id="menu">
+  <div class="ttl"><h1><span>COLENTINA</span><span class="r"><svg viewBox="0 0 100 150"><path fill-rule="evenodd" d="M50 0a50 50 0 0 1 43 75L50 150 7 75A50 50 0 0 1 50 0Zm0 28a21 21 0 1 0 0 42 21 21 0 0 0 0-42Z"/></svg>TEI</span></h1></div>
+  <div class="mid"><ul id="maps"></ul><p id="mi"></p></div>
+  <div class="go"><div class="opt"><div class="seg" id="sl" aria-label="De unde pornești"><button data-v="bloc">Pe bloc</button><button data-v="strada">Pe stradă</button></div><div class="seg" id="sc" aria-label="Camera"><button data-v="spate">Din spate</button><button data-v="pov">POV</button></div><div class="seg" id="st" aria-label="Ora"><button data-v="zi">Zi</button><button data-v="apus">Apus</button><button data-v="noapte">Noapte</button></div></div><button id="start" class="big">Fugi</button><div class="row"><button id="how">Cum se joacă</button><button id="mb">Muzica</button><button id="cr">Credite</button><button id="ex" hidden>Ieși</button></div></div>
+  <footer>Joc de fan, neoficial. Muzica se aude din playerele oficiale ale lui Petre Ștefan.</footer>
+</main>
+<section id="end" class="pan"><div class="box"><h2 id="et"></h2><p id="es"></p><dl id="ed"></dl><button id="again" class="big">Încă o dată</button><div class="row"><button id="rp">Vezi videoclipul</button><button id="sv" hidden>Salvează videoclipul</button><button id="home">Meniu</button></div></div></section>
+<section id="pause" class="pan"><div class="box"><h2>Pauză</h2><button id="res" class="big">Continuă</button><label class="sl">Viteza camerei<input id="sens" type="range" min=".3" max="2.5" step=".05"></label><div class="row"><button id="pv">Schimbă camera</button><button id="pm">Muzica</button><button id="mu">Sunet pornit</button><button id="qt">Meniu</button></div></div></section>
+<section id="help" class="pan over"><div class="box"><h2>Cum se joacă</h2><ul class="k"></ul><button class="x big">Am înțeles</button></div></section>
+<section id="cred" class="pan over"><div class="box"><h2>Credite</h2><div id="crt"></div><button class="x big">Închide</button></div></section>
+<section id="music" class="pan over"><div class="box"><h2>Muzica</h2><div class="src"><button data-s="yt"><b>Albumul, pe YouTube</b><span>Direct din Tei (Deluxe), clipurile oficiale, într-un colț</span></button><button data-s="sp"><b>Albumul, pe Spotify</b><span>Bară subțire jos. Fără cont Premium se aud doar fragmente</span></button><button data-s="beat"><b>Beatul jocului</b><span>Instrumental original</span></button><label><b>Melodiile mele</b><span>Fișiere audio din telefon sau calculator</span><input type="file" id="files" accept="audio/*" multiple hidden></label></div><div class="row"><button id="nx">Melodia următoare</button><button class="x">Închide</button></div></div></section>
+<div id="rep"><button id="skip">Sari peste</button></div>
+<aside id="yt"><div class="b"><span></span><button id="ytn" aria-label="Melodia următoare">Următoarea</button></div><div class="v"><div id="ytp"></div></div></aside>
+<aside id="sp"><div id="spp"></div></aside>
+<div id="load"><svg viewBox="0 0 100 150"><path fill-rule="evenodd" d="M50 0a50 50 0 0 1 43 75L50 150 7 75A50 50 0 0 1 50 0Zm0 28a21 21 0 1 0 0 42 21 21 0 0 0 0-42Z"/></svg><i><em></em></i><p>Se încarcă Tei</p></div>
+<script type="module" src="g.js?mxdkfaif"></script></body></html>

@@ -1,0 +1,128 @@
+/* Un altfel de răspuns: hârtie de studio, bandă roșie adevărată, scris apăsat ca pe afiș. */
+/* ROLURI: așezările folosite de mai multe elemente, scrise o singură dată */
+/* rând aliniat pe mijloc */
+.gn-afis, .gn-jos, .gn-cap { display: flex; align-items: center; }
+/* coloană */
+.gn, .gn-tura, .gn-final, .gn-foaie { display: flex; flex-direction: column; }
+/* acoperă tot părintele */
+.gn-selly .om, .gn-scena::after { position: absolute; inset: 0; }
+/* nu prinde degetul */
+.gn-sus, .gn-scena::after { pointer-events: none; }
+/* taie ce iese */
+.gn, .gn-scena, .gn-timp { overflow: hidden; }
+/* așezat liber */
+.gn, .gn-sus, .gn-selly .banda, .gn-scor, .gn-plus { position: absolute; }
+/* reper pentru copii */
+.gn-selly, .gn-scena, .gn-foaie, .gn-raspuns { position: relative; }
+/* rând simplu */
+.gn-sus, .gn-scena, .gn-forma, .gn-total, .gn-doua { display: flex; }
+/* grilă */
+.gn .gn-sus > *, .gn-lista li { display: grid; }
+
+.gn { --hartie: #eceae4; --cerneala: #1d1a19; --rosu: #cf1411; --rosu2: #a40c0a; --sters: #67625c; inset: 0 0 auto; height: var(--h, 100%); background: var(--hartie); color: var(--cerneala); font-family: Barlow, sans-serif; }
+.gn button, .gn input { font: inherit; color: inherit; }
+.gn :focus-visible { outline: 3px solid var(--cerneala); outline-offset: 3px; }
+.gn-sus { z-index: 5; inset: calc(var(--st, 0px) + 10px) 12px auto; justify-content: space-between; }
+.gn .gn-sus > * { pointer-events: auto; width: 44px; height: 44px; border: 0; border-radius: 50%; place-items: center; background: var(--cerneala); color: #fff; }
+.gn-sus .ic { width: 22px; height: 22px; }
+
+.gn-selly { width: min(62vw, 34vh); aspect-ratio: 767 / 720; flex: none; }
+.gn-selly .om { width: 100%; height: 100%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 8px 14px #0005); }
+.gn-selly .banda { rotate: var(--r); filter: drop-shadow(0 3px 3px #0006); transform-origin: 0 50%; }
+.gn-selly .rupta { visibility: hidden; }
+.gn-selly .acum { visibility: visible; animation: gn-rupe .75s cubic-bezier(.3, 0, .7, 1) forwards; }
+@keyframes gn-rupe { 0% { clip-path: inset(-20% 0 -20% 0); } 35% { transform: scaleX(1.06) skewX(-6deg); } 100% { transform: translate(60%, 90%) rotate(58deg); opacity: 0; } }
+
+.gn-b, .gn-b2 { min-height: 54px; padding: 0 24px; border: 0; cursor: pointer; font: 400 21px/1 Anton, sans-serif !important; letter-spacing: .01em; }
+.gn-b { color: #fff !important; background: linear-gradient(178deg, #e4231f, var(--rosu) 30%, var(--rosu2)); clip-path: polygon(1.5% 4%, 99% 0, 98% 22%, 100% 45%, 98.4% 68%, 99.6% 97%, 1% 100%, 2% 74%, 0 52%, 1.8% 28%); }
+.gn-b:active { transform: translateY(2px) rotate(-.4deg); }
+.gn-b2 { background: none; text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--rosu); text-underline-offset: 6px; }
+
+/* începutul: afișul */
+.gn-afis { flex: 1; min-height: 0; flex-direction: column; padding-top: calc(var(--st, 0px) + 64px); background: radial-gradient(120% 70% at 30% 12%, #fbfaf7, #dcd8d0 90%); }
+.gn-titlu { width: min(84vw, 47vh, 430px); rotate: -1.5deg; filter: drop-shadow(0 3px 3px #0003); }
+.gn-afis .gn-selly { margin-top: auto; width: min(80vw, 40vh, 400px); }
+.gn-jos { align-self: stretch; z-index: 1; flex-direction: column; gap: 6px; padding: 18px 22px calc(var(--sb, 0px) + 18px); background: #fff; text-align: center; box-shadow: 0 -8px 30px #0002; }
+.gn-jos .gn-b { width: min(100%, 420px); margin-top: 6px; }
+.gn-intro { margin: 0; font-size: 18px; line-height: 1.35; font-weight: 600; max-width: 30em; text-wrap: balance; }
+.gn-mic { margin: 0; font-size: 14px; color: var(--sters); }
+
+/* tura */
+.gn-tura, .gn-final { flex: 1; min-height: 0; }
+.gn-scena { flex: 1 1 0; min-height: 0; align-items: flex-end; justify-content: center; background: #ddd center / cover; }
+.gn-scena::after { content: ''; background: linear-gradient(#0000 60%, #0004); }
+.gn-selly.mic { width: auto; height: min(78%, 330px); }
+.gn-scor { z-index: 2; left: 50%; translate: -50% 0; top: calc(var(--st, 0px) + 12px); padding: 4px 16px; background: #fff; font: 400 25px/1.3 Anton, sans-serif; rotate: -2deg; box-shadow: 0 3px 8px #0003; }
+.gn-foaie { z-index: 1; padding: 16px 20px calc(var(--sb, 0px) + 18px); background: #fff; gap: 10px; box-shadow: 0 -8px 26px #0003; }
+.gn-foaie > * { width: 100%; max-width: 620px; margin-inline: auto; }
+.gn-cap { gap: 12px; font-weight: 700; font-size: 15px; color: var(--sters); }
+.gn-cap span { white-space: nowrap; }
+.gn-cap b { min-width: 1.4em; text-align: right; font: 400 24px/1 Anton, sans-serif; color: var(--cerneala); font-variant-numeric: tabular-nums; }
+.gn-timp { flex: 1; height: 12px; background: #e6e3dd; }
+.gn-timp i { display: block; height: 100%; background: url(/nibiru/arcade/jocuri/gang/img/banda5.webp) left / auto 180%, var(--rosu); transform-origin: 0 50%; }
+.gn-foaie h2 { margin-block: 2px 0; font: 400 clamp(23px, 6.6vw, 32px)/1.16 Anton, sans-serif; text-wrap: balance; }
+.gn-gluma { margin-block: 0; font-size: 16px; line-height: 1.35; color: var(--sters); }
+.gn-forma { gap: 10px; }
+.gn-camp { flex: 1; min-width: 0; height: 54px; padding: 0 14px; border: 0; border-bottom: 4px solid var(--cerneala); border-radius: 0; background: #f1efea; font-size: 19px !important; font-weight: 600; }
+.gn-camp:focus { outline: 0; border-color: var(--rosu); }
+.gn-camp::placeholder { color: #77716a; font-weight: 500; }
+.gn-forma.nu { animation: gn-nu .34s; }
+@keyframes gn-nu { 25% { transform: translateX(-9px); } 60% { transform: translateX(7px); } }
+.gn-zi { min-height: 22px; font-weight: 700; font-size: 16px; color: var(--rosu2); }
+.graba .gn-cap b { color: var(--rosu); animation: gn-bate .5s infinite alternate; }
+@keyframes gn-bate { to { transform: scale(1.25); } }
+
+/* ce-ai nimerit */
+.gn-raspuns { padding-right: 96px; }
+.gn-spus { margin: 0; font-size: 18px; font-weight: 700; color: var(--sters); overflow-wrap: anywhere; }
+.gn-foaie .gn-treapta { font-size: clamp(30px, 9vw, 46px); line-height: 1.06; color: var(--rosu); }
+.t0 .gn-treapta, .t1 .gn-treapta { color: var(--cerneala); }
+.gn-plus { right: 0; top: 50%; translate: 0 -50%; rotate: 4deg; padding: 6px 12px; background: var(--cerneala); color: #fff; font: 400 32px/1.1 Anton, sans-serif; animation: gn-pune .35s cubic-bezier(.2, 1.6, .4, 1); }
+.t4 .gn-plus, .t5 .gn-plus { background: var(--rosu); }
+@keyframes gn-pune { from { transform: scale(2.2); opacity: 0; } }
+.gn-rar { margin-block: 0; font-size: 16px; line-height: 1.35; }
+.aflat.t5 .gn-scena { animation: gn-zgudui .4s; }
+@keyframes gn-zgudui { 20% { transform: translate(5px, -4px); } 45% { transform: translate(-6px, 3px); } 70% { transform: translate(4px, 2px); } }
+
+/* finalul */
+.gn-final { overflow-y: auto; }
+.gn-final .gn-scena { flex: 1 0 min(34vh, 300px); }
+.gn-selly.mare { width: auto; height: 84%; max-height: 360px; }
+.gn-total { align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.gn-total b { font: 400 54px/1 Anton, sans-serif; }
+.gn-total span { font-size: 18px; color: var(--sters); font-weight: 600; }
+.gn-total em { margin-left: auto; font-style: normal; font-weight: 700; color: var(--rosu2); }
+.gn-lista { margin-block: 0; padding: 0; list-style: none; }
+.gn-lista li { grid-template-columns: 1fr auto 2.4em; gap: 10px; align-items: baseline; padding: 6px 0; border-top: 1px solid #ddd8cf; font-size: 16px; font-weight: 600; }
+.gn-lista small { font-size: 13px; font-weight: 500; color: var(--sters); }
+.gn-lista b { text-align: right; font: 400 18px/1 Anton, sans-serif; }
+.gn-lista .t4 b, .gn-lista .t5 b { color: var(--rosu); }
+.gn-doua { gap: 10px; }
+.gn-doua .gn-b { flex: 1; }
+.gn-doua .gn-b2 { padding: 0 10px; font-size: 17px !important; }
+
+/* tastatura deschisă sau ecran foarte scund */
+.gn.strans .gn-foaie { padding-block: 10px 10px; gap: 6px; }
+.gn.strans .gn-tura .gn-foaie h2 { font-size: clamp(19px, 5.4vw, 24px); }
+.gn.strans .gn-tura:not(.aflat) .gn-gluma { display: none; }
+.gn.strans .gn-b, .gn.strans .gn-camp { min-height: 48px; height: 48px; }
+.gn.strans .gn-zi { min-height: 18px; font-size: 14px; }
+
+/* telefon cu barele navigatorului la vedere: afișul încape întreg, cu tot cu „Tură liberă” */
+@media (max-width: 899px) and (max-height: 790px) { .gn-titlu { width: min(70vw, 36vh); } .gn-afis .gn-selly { width: min(70vw, 32vh); } }
+@media (max-width: 899px) and (max-height: 600px) { .gn-titlu { width: 30vh; } .gn-afis .gn-selly { width: 27vh; } .gn-jos { padding-top: 12px; } }
+
+/* PC: afișul în stânga, foaia în dreapta */
+@media (min-width: 900px) {
+  .gn-afis { display: grid; grid-template: 1fr auto / 1.1fr 1fr; column-gap: 4vw; padding: 70px 6vw 0; align-items: end; justify-items: center; }
+  .gn-afis .gn-titlu { align-self: end; width: min(38vw, 54vh); margin-bottom: 26px; }
+  .gn-afis .gn-selly { grid-area: 1 / 1 / 3 / 2; width: min(44vw, 78vh); }
+  .gn-afis .gn-jos { grid-area: 2 / 2; margin-bottom: 8vh; padding: 26px; align-self: start; }
+  .gn-tura, .gn-final { flex-direction: row; }
+  .gn-tura .gn-scena, .gn-final .gn-scena { flex: 1.35 1 0; }
+  .gn-foaie { flex: 1 1 0; justify-content: center; padding: 70px 4vw 40px; overflow-y: auto; gap: 16px; }
+  .gn-foaie h2 { font-size: clamp(30px, 2.9vw, 46px); }
+  .gn-selly.mic, .gn-selly.mare { height: min(64%, 560px); max-height: none; }
+  .gn-gluma, .gn-rar { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .gn *, .gn *::after { animation-duration: .01s !important; } }

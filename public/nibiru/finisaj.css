@@ -1,0 +1,30 @@
+/* Finisajul comun: aceleași piese pe toate paginile. Se încarcă ultimul. */
+html.L .view .vhead{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin:4px 0 0;min-height:44px}
+html.L .view .vhead .iconbtn{flex:none;width:44px;height:44px;margin:0 0 0 -12px;border:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+html.L .view .vhead .iconbtn .ic{width:24px;height:24px}
+html.L .view .vhead h1{font:800 30px/1.1 var(--fb);letter-spacing:-.025em}
+
+/* Acasă: planeta mai jos, ca partenerii să se vadă fără derulare */
+html.L .ac-oriz{margin-top:14px;padding-top:44px}
+html.L .ac-pastile{display:flex;justify-content:center;gap:8px;margin-top:12px}
+html.L .ac-pastile .ac-orb{margin:0}
+html.L .ac-serie{padding-left:10px}
+html.L .ac-serie .ic:first-child{width:18px;height:18px;color:var(--stins)}
+html.L .ac-serie.azi .ic:first-child{color:#ff7cc8;fill:#ff7cc8}
+
+/* seria de zile, la o atingere */
+html.L .se{display:grid;gap:18px;text-align:center}
+html.L .se .ac-nota{max-width:34ch;margin:0 auto}
+html.L .se-nr{font:800 84px/.9 var(--fb);letter-spacing:-.05em}
+html.L .se h3{margin-top:-8px;font-size:20px}
+html.L .se-zile{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+html.L .se-zile span{display:grid;justify-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--stins)}
+html.L .se-zile i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--plan2);color:#fff}
+html.L .se-zile i .ic{width:18px;height:18px;stroke-width:3}
+html.L .se-zile .da i{background:#fff;color:var(--fund)}
+html.L .se-zile .azi{color:#fff}
+html.L .se-zile .azi:not(.da) i{box-shadow:inset 0 0 0 2px #fff}
+html.L .se p b{color:#fff}
+
+/* Abonament: titlul de lângă rachetă rămâne pe două rânduri și în Safari */
+html.L .prt-drum h2{width:max-content;max-width:none;white-space:nowrap}

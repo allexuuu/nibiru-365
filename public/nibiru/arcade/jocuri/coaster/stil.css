@@ -1,0 +1,209 @@
+/* Astro Coaster. Prefixul „co-” e al lui. Starea jocului (data-st) și panoul deschis (data-p) stau pe .co și aprind ecranul potrivit. */
+/* ROLURI: așezările folosite de mai multe elemente, scrise o singură dată */
+/* rând aliniat pe mijloc */
+.co-rand, .co-radio, .co-panou label { display: flex; align-items: center; }
+/* un singur lucru, în centru */
+.co-butoane button, .co-pauza { display: grid; place-items: center; }
+/* acoperă tot părintele */
+.co-panza, .co-s, .co-panou { position: absolute; inset: 0; }
+/* umple locul */
+.co-panza, .co-clip iframe { width: 100%; height: 100%; }
+/* pe un singur rând */
+.co-piesa, .co-tel .co-prins b { white-space: nowrap; }
+/* taie ce iese */
+.co, .co-bara, .co-drum, .co-energie, .co-piesa, .co-cu-clip .co-radio { overflow: hidden; }
+/* așezat liber */
+.co, .co-record, .co-stanga, .co-dreapta, .co-mijloc, .co-jos, .co-spus, .co-prins, .co-prins u, .co-radio { position: absolute; }
+/* rând simplu */
+.co-meniu, .co-taste, .co-vieti, .co-butoane, .co-panou header, .co-tel .co-prins { display: flex; }
+/* grilă */
+.co-incarca, .co-prins, .co-grila, .co-feluri { display: grid; }
+
+.co {
+  --os: #f6ead3; --noapte: #0d0710; --jar: #ff7d1f; --roz: #ff3d77; --sters: #f6ead3b8; --geam: #f6ead321; --loc: clamp(16px, 3vw, 44px);
+  --col: clamp(14px, 2vw, 28px); --tit: Unbounded, sans-serif; --txt: Barlow, 'Arial Narrow', sans-serif; inset: var(--st) 0 0;
+  color: var(--os); background: var(--noapte); font: 500 19px/1.35 var(--txt); user-select: none; -webkit-user-select: none;
+}
+.co-panza { display: block; touch-action: none; }
+.co :focus-visible { outline: var(--jar) solid 3px; outline-offset: 3px; }
+.co :is(h1, h2) { text-wrap: wrap; }
+.co-s, .co-panou { visibility: hidden; opacity: 0; }
+.co-s { transition: .35s; transition-property: visibility, opacity; }
+.co[data-st=incarca] .co-incarca, .co[data-st=meniu] .co-meniu, .co[data-st=pauza] .co-pauza, .co[data-st=pauza] .co-bord, .co[data-st=cursa] .co-bord, .co[data-p=muzica] [data-p=muzica], .co[data-p=colectie] [data-p=colectie] { visibility: visible; opacity: 1; }
+
+/* butoanele din meniu, pauză și panouri */
+.co-rand { flex-wrap: wrap; gap: 12px; }
+.co-rand > *, .co-panou header button { min-height: 52px; padding: 15px 22px; border-radius: 14px; background: var(--geam); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 20px; font-weight: 700; line-height: 1.35; transition: transform .15s, background .15s; }
+.co-rand span { margin-left: 8px; font-variant-numeric: tabular-nums; opacity: .75; }
+.co-rand .co-iesi { display: inline-flex; align-items: center; }
+.co-rand .co-go { padding: 18px 30px; background: linear-gradient(#ffa23a, #ff5f26); box-shadow: 0 8px 34px #ff601e73; color: #1d0806; font: 800 19px var(--tit); letter-spacing: -.02em; }
+
+/* pornirea */
+.co-incarca { z-index: 9; place-content: center; justify-items: center; gap: 22px; background: var(--noapte); }
+.co-incarca > b { font: 900 clamp(26px, 6vw, 54px)/1 var(--tit); letter-spacing: -.03em; }
+.co-incarca .co-iesi { min-height: 48px; margin-top: 10px; padding: 12px 20px; border-radius: 14px; background: var(--geam); font-weight: 700; }
+.co-bara { width: min(70vw, 340px); height: 6px; border-radius: 3px; background: #ffffff1f; }
+.co-bara i, .co-drum i, .co-energie i { display: block; height: 100%; transform-origin: 0 0; }
+.co-bara i, .co-energie i { background: linear-gradient(90deg, var(--jar), var(--roz)); transform: scaleX(0); }
+.co-bara i { transition: transform .25s; }
+
+/* meniul */
+.co-meniu { flex-flow: column; justify-content: end; padding: var(--loc); background: linear-gradient(75deg, #0d0710d1, #0d071040 46%, #0000 62%); }
+.co-meniu h1 { margin-left: -.04em; padding-bottom: .12em; color: transparent; background: linear-gradient(178deg, #fff6df 18%, #ffb649 52%, #ff5a2a 78%, #d81f5e); -webkit-background-clip: text; background-clip: text; font: 900 clamp(46px, 9.4vw, 150px)/.86 var(--tit); letter-spacing: -.055em; filter: drop-shadow(0 6px 30px #ff5a1e59); }
+.co-despre { max-width: 36ch; margin-block: 14px 26px; font-size: clamp(19px, 1.7vw, 25px); line-height: 1.3; }
+.co-record { top: var(--loc); right: var(--loc); font-size: 22px; font-weight: 700; }
+.co-taste { flex-wrap: wrap; gap: 6px 22px; margin-top: 24px; color: var(--sters); font-size: 18px; }
+.co-taste kbd { margin-right: 6px; padding-inline: 8px; padding-block: 1px; border-radius: 6px; background: #f6ead329; color: var(--os); font: 700 16px var(--txt); }
+
+/* bordul: scor și vieți la stânga, viteză și butoane la dreapta */
+.co-bord { pointer-events: none; text-shadow: 0 2px 12px #0000008c; }
+.co-bord button { pointer-events: auto; text-shadow: none; }
+.co-stanga, .co-dreapta { top: clamp(14px, 2vw, 26px); }
+.co-stanga { left: var(--col); }
+.co-dreapta { right: var(--col); text-align: right; }
+.co-scor, .co-viteza { font: 800 clamp(28px, 3.5vw, 52px)/1 var(--tit); font-variant-numeric: tabular-nums; letter-spacing: -.045em; }
+.co-viteza small { margin-left: 5px; font: 700 20px var(--txt); letter-spacing: 0; opacity: .8; }
+.co-multi { margin-left: 12px; color: var(--jar); font: 800 clamp(18px, 1.8vw, 28px) var(--tit); }
+.co-vieti { gap: 7px; margin-top: 12px; }
+.co-vieti i { width: 30px; height: 10px; border-radius: 5px; background: var(--roz); box-shadow: 0 0 14px #ff3d77cc; transition: .3s; }
+.co-vieti .co-stins { background: #ffffff29; box-shadow: none; }
+.co-butoane { justify-content: end; gap: 8px; margin-top: 12px; }
+.co-butoane button { width: 44px; height: 44px; border-radius: 12px; background: #0d071073; }
+.co-butoane svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+/* sus la mijloc: lumea și cât mai e din ea */
+.co-mijloc { top: clamp(18px, 2.4vw, 32px); left: 50%; transform: translateX(-50%); width: min(420px, 34vw); text-align: center; }
+.co-lume { font-size: 21px; font-weight: 700; }
+.co-drum { height: 5px; margin-top: 6px; border-radius: 3px; background: #fff3; }
+.co-drum i { background: var(--os); }
+/* jos la mijloc: energia și butonul care apare când s-a umplut */
+.co-jos { bottom: clamp(18px, 3vh, 34px); left: 50%; transform: translateX(-50%); width: min(460px, 46vw); }
+.co-jos button { display: block; visibility: hidden; min-height: 48px; margin: 0 auto 10px; padding: 10px 24px; border-radius: 14px; background: var(--os); color: var(--noapte); font: 800 17px var(--tit); opacity: 0; transition: .2s; }
+.co-plin .co-jos button { visibility: inherit; opacity: 1; animation: co-puls .8s infinite alternate; }
+.co-energie { height: 16px; padding: 3px; border-radius: 8px; background: #0d071080; }
+.co-energie i { border-radius: 6px; }
+/* ce ți se spune și ce ai prins */
+.co-spus { top: 21%; left: 50%; transform: translate(-50%, 8px); width: min(900px, 92vw); font: 800 clamp(22px, 3.2vw, 46px)/1.1 var(--tit); letter-spacing: -.035em; text-align: center; text-wrap: balance; opacity: 0; transition: .3s; }
+.co-spus.co-lung { font: 700 clamp(21px, 2vw, 30px)/1.25 var(--txt); letter-spacing: 0; }
+.co-spus.co-da { transform: translate(-50%); opacity: 1; }
+.co-prins { right: var(--col); bottom: clamp(90px, 17vh, 160px); align-items: center; grid-template: auto auto / 92px 1fr; column-gap: 14px; width: min(84vw, 350px); padding: 10px 18px 10px 10px; border-radius: 20px; background: #0d0710b8; box-shadow: inset 0 0 0 2px var(--c, #fff); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); text-shadow: none; opacity: 0; transform: translateX(40px) scale(.94); transition: .25s cubic-bezier(.2, 1.3, .4, 1); }
+.co-prins.co-da { transform: none; opacity: 1; }
+.co-prins img { grid-row: span 2; width: 92px; height: 92px; }
+.co-prins b, .co-prins span { display: block; line-height: 1.15; }
+.co-prins b { font: 800 18px/1.15 var(--tit); letter-spacing: -.03em; }
+.co-prins span { margin-top: 3px; color: var(--sters); font-size: 18px; }
+.co-prins em { color: var(--c); font: 800 20px var(--tit); }
+.co-prins u { top: -12px; right: 18px; padding: 1px 12px; border-radius: 10px; background: var(--c); color: var(--noapte); font-weight: 700; text-decoration: none; }
+
+/* radioul: rămâne și când cazi; cu clipul oficial pornit, crește în sus */
+.co-radio { z-index: 3; bottom: var(--col); left: var(--col); visibility: hidden; gap: 8px; width: 264px; min-height: 48px; padding: 4px 4px 4px 14px; border-radius: 18px; background: #0d0710c7; opacity: 0; transition: opacity .3s; }
+.co[data-st=cursa] .co-radio, .co[data-st=pauza] .co-radio, .co[data-st=cadere] .co-radio { visibility: visible; opacity: 1; }
+.co-radio button { display: grid; place-items: center; width: 44px; height: 40px; border-radius: 10px; }
+.co-radio svg { width: 20px; height: 20px; fill: currentColor; }
+.co-piesa { flex: 1; font-weight: 700; text-overflow: ellipsis; }
+.co-clip { display: none; }
+.co-clip iframe { display: block; border: 0; }
+.co-cu-clip .co-radio { flex-wrap: wrap; padding-top: 0; }
+.co-cu-clip .co-clip { flex: none; display: block; width: calc(100% + 18px); height: 200px; margin-inline: -14px -4px; background: #000; }
+.co-cu-clip .co-piesa { min-width: 0; }
+
+/* pauza */
+.co-pauza { z-index: 2; padding: var(--loc); background: #0d07109e; }
+.co-pauza > div { max-width: 640px; text-align: center; }
+.co-pauza h2 { font: 900 clamp(48px, 9vw, 112px)/1 var(--tit); letter-spacing: -.055em; }
+.co-pauza .co-rand { justify-content: center; margin-top: 26px; }
+
+/* panourile: colecția și muzica */
+.co-panou { z-index: 5; padding: var(--loc); overflow: auto; background: #0d0710fb; touch-action: pan-y; transition: .25s; }
+.co-panou header { flex-wrap: wrap; align-items: baseline; gap: 8px 20px; margin-bottom: 26px; }
+.co-panou h2 { font: 900 clamp(30px, 5vw, 64px)/1 var(--tit); letter-spacing: -.05em; }
+.co-panou header p { color: var(--sters); font-size: 24px; }
+.co-panou header button { align-self: center; margin-left: auto; }
+.co-grila { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+.co-grila figure { padding: 10px 14px 18px; border-radius: 22px; background: radial-gradient(circle at 50% 34%, color-mix(in srgb, transparent 66%, var(--c)), #0000 68%), #f6ead30f; }
+.co-grila .co-nu { background: #f6ead30d; }
+.co-grila img { display: block; width: 100%; }
+.co-nu img { opacity: .5; filter: brightness(0) invert(.35); }
+.co-grila b, .co-grila span { display: block; line-height: 1.2; }
+.co-grila b { font: 700 17px/1.2 var(--tit); letter-spacing: -.03em; }
+.co-grila span { margin-top: 4px; color: var(--sters); font-size: 18px; }
+.co-nota { max-width: 62ch; margin-top: 26px; color: var(--sters); }
+.co-feluri { gap: 12px; max-width: 620px; }
+.co-feluri button { padding: 18px 22px; border-radius: 18px; background: #f6ead314; text-align: left; }
+.co-feluri .co-ales { box-shadow: inset 0 0 0 2px var(--jar); }
+.co-feluri b { display: block; font: 700 19px var(--tit); letter-spacing: -.03em; }
+.co-feluri span { color: var(--sters); }
+.co-panou label { gap: 18px; max-width: 620px; margin-top: 26px; font-weight: 700; }
+.co-panou input { flex: 1; height: 32px; accent-color: var(--jar); touch-action: none; }
+
+@keyframes co-puls { 100% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .co-plin .co-jos button { animation: none; } }
+@media (hover: hover) {
+  .co-rand > :hover, .co-panou header button:hover { background: #f6ead342; }
+  .co-rand .co-go:hover { background: linear-gradient(#ffb95c, #ff6f36); transform: translateY(-2px); }
+  .co-feluri button:hover { background: #f6ead326; }
+  .co-radio button:hover { background: #ffffff24; }
+  .co-butoane button:hover { background: #0d0710bf; }
+}
+
+/* fereastră îngustă */
+@media (max-width: 700px) {
+  .co-meniu { padding-bottom: 30px; background: linear-gradient(0deg, #0d0710eb, #0d071080 45%, #0000 70%); }
+  .co-meniu h1 { font-size: 13.6vw; }
+  .co-taste { display: none; }
+  .co-mijloc { top: auto; bottom: 74px; width: 60vw; }
+  .co-lume { font-size: 18px; }
+  .co-jos { bottom: 18px; width: 88vw; }
+  .co-jos button { margin-bottom: 52px; }
+  .co-spus { top: max(358px, 54%); }
+  .co-prins { bottom: 148px; grid-template-columns: 72px 1fr; }
+  .co-prins img { width: 72px; height: 72px; }
+  .co-radio { top: 98px; bottom: auto; left: 14px; width: 200px; border-radius: 14px; }
+  .co-grila { grid-template-columns: repeat(2, 1fr); }
+}
+/* fereastră scundă */
+@media (max-height: 520px) {
+  .co-meniu h1 { font-size: 15vh; }
+  .co-despre { margin-block: 6px 12px; }
+  .co-taste { display: none; }
+  .co-radio { width: 200px; }
+  .co-jos { right: 24px; left: auto; transform: none; width: 40vw; }
+}
+
+/* telefon (clasa o pune jocul): totul mai mic și fără cețuri care îngreunează desenul */
+.co-tel .co-radio, .co-tel .co-prins span { display: none; }
+.co-tel .co-prins, .co-tel .co-rand > * { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.co-tel .co-rand > * { min-height: 46px; padding: 11px 17px; font-size: 17px; }
+.co-tel .co-rand .co-go { padding: 14px 24px; font-size: 16px; }
+.co-tel .co-despre { margin-block: 8px 16px; font-size: 17px; }
+.co-tel .co-record { font-size: 16px; }
+.co-tel .co-bord { text-shadow: none; }
+.co-tel .co-scor, .co-tel .co-viteza { font-size: 20px; }
+.co-tel .co-viteza small { font-size: 13px; }
+.co-tel .co-multi { margin-left: 8px; font-size: 15px; }
+.co-tel .co-vieti { gap: 5px; margin-top: 8px; }
+.co-tel .co-vieti i { width: 20px; height: 6px; box-shadow: none; }
+.co-tel .co-butoane { margin-top: 8px; }
+.co-tel .co-butoane button { width: 40px; height: 40px; }
+.co-tel .co-butoane svg { width: 19px; height: 19px; }
+.co-tel .co-lume { font-size: 14px; }
+.co-tel .co-drum { height: 3px; margin-top: 4px; }
+.co-tel .co-energie { height: 10px; padding: 2px; }
+.co-tel .co-jos button { min-height: 44px; padding: 8px 18px; font-size: 14px; }
+.co-tel .co-spus, .co-tel .co-spus.co-lung { top: 92px; width: max-content; max-width: min(300px, 64vw); padding: 5px 13px; border-radius: 14px; background: #0d071099; font: 700 15px/1.25 var(--txt); letter-spacing: 0; }
+.co-tel .co-prins { right: auto; bottom: 116px; left: 50%; gap: 8px; width: max-content; max-width: 80vw; padding: 3px 12px 3px 4px; border-radius: 14px; background: #0d0710c7; box-shadow: inset 0 0 0 1px var(--c, #fff); transform: translate(-50%, 8px); transition: .15s; }
+.co-tel .co-prins.co-da { transform: translate(-50%); }
+.co-tel .co-prins img { width: 30px; height: 30px; }
+.co-tel .co-prins :is(b, em, u) { font-size: 12px; }
+.co-tel .co-prins u { position: static; padding: 0 7px; border-radius: 7px; line-height: 1.3; }
+.co-tel .co-pauza h2 { font-size: 34px; }
+.co-tel .co-pauza .co-rand { margin-top: 16px; }
+.co-tel .co-feluri button { padding: 13px 16px; }
+.co-tel .co-feluri b { font-size: 15px; }
+.co-tel .co-feluri span { font-size: 16px; }
+/* telefonul culcat */
+@media (max-height: 520px) {
+  .co-tel .co-mijloc { top: 12px; bottom: auto; }
+  .co-tel .co-spus, .co-tel .co-spus.co-lung { top: 54px; }
+  .co-tel .co-prins { bottom: 14px; left: 14px; transform: translateY(8px); }
+  .co-tel .co-prins.co-da { transform: none; }
+}

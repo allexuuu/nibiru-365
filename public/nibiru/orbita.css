@@ -1,0 +1,58 @@
+/* Orbita și Clan. Haina comună e în simplu.css; aici e doar ce nu există acolo. */
+html.L .ob{gap:0}
+html.L .ob section+section,html.L .ob .ob-corp>*+*{margin-top:34px}
+html.L .ob [hidden]{display:none}
+html.L .ob-file{justify-content:flex-start;gap:26px}
+html.L .ob-file button{padding:0 2px;font-size:16px}
+html.L .ob-corp{margin-top:24px}
+
+/* orbita: singurul lucru mare al paginii */
+html.L .ob-cer{position:relative;margin:0 calc(-1*var(--gutterR)) 0 calc(-1*var(--gutter));overflow:hidden}
+html.L .ob-cer svg{display:block;width:100%;height:auto}
+html.L .ob-cer+.ob-corp,html.L [data-o=cer]:not([hidden])+.ob-corp{margin-top:8px}
+.ob-luna{fill:#5d5070}.ob-luna.da{fill:#fff}
+.ob-et{fill:#b9abc6;font:500 16px var(--fb)}
+.ob-et.pl{fill:#fff;font-weight:700}
+.ob-foc{fill:#ffd34d;transform-box:fill-box;transform-origin:100% 50%;animation:obFoc .5s ease-in-out infinite alternate}
+@keyframes obFoc{from{transform:scaleX(.7)}}
+html.L .ob-zile{position:absolute;left:0;right:22%;top:41%;display:grid;gap:4px;justify-items:center;text-align:center;color:#fff}
+html.L .ob-zile b{font:800 clamp(56px,18vw,84px)/.95 var(--fb);letter-spacing:-.045em}
+html.L .ob-zile span{font:600 17px/1.25 var(--fb)}
+
+/* locul */
+html.L .ob-loc h2{font:800 40px/1.05 var(--fb);letter-spacing:-.03em;overflow-wrap:anywhere}
+html.L .ob-loc h2.nume{font-size:32px;line-height:1.12}
+html.L .ob-loc.singur h2{font-size:29px}
+html.L .ob-loc h2 small{margin-left:10px;font:600 17px/1 var(--fb);letter-spacing:0;color:var(--stins)}
+html.L .ob-loc p{margin-top:6px;font-size:16px;line-height:1.45;color:var(--stins)}
+html.L .ob-loc p.al{margin-top:10px;font-weight:600;color:#fff}
+html.L .ob-loc>.btn{margin-top:18px}
+html.L .ob .ar-forma{padding:18px 0 0}
+html.L .ob-tit{margin:0 0 6px;font:700 20px/1.2 var(--fb);letter-spacing:-.015em}
+
+/* trepte și clasamente: aceleași rânduri */
+html.L :is(.ob-trepte,.ob-clas){margin:0;padding:0;list-style:none}
+html.L :is(.ob-trepte,.ob-clas) li{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 0;border-top:1px solid var(--linie)}
+html.L :is(.ob-trepte,.ob-clas) li:first-child{border-top:0}
+html.L :is(.ob-trepte,.ob-clas) li.eu{margin:0 -12px;padding-left:12px;padding-right:12px;border-color:transparent;border-radius:14px;background:var(--plan2)}
+html.L :is(.ob-trepte,.ob-clas) li.eu+li{border-color:transparent}
+html.L .ob :is(.ob-trepte,.ob-clas) .n{flex:none;width:34px;font:700 16px/1.2 var(--fb);font-variant-numeric:tabular-nums;color:var(--stins)}
+html.L .ob .ob-trepte .n{width:62px}
+html.L .ob li.eu .n{color:#fff}
+html.L .ob li .t{flex:1;min-width:0;display:grid;gap:2px}
+html.L .ob li .t b{font:600 16px/1.3 var(--fb);overflow:hidden;text-overflow:ellipsis}
+html.L .ob .ob-clas .t b{white-space:nowrap}
+html.L .ob li .t small{font:500 14px/1.35 var(--fb);color:var(--stins)}
+html.L .ob li .p{flex:none;font:700 16px/1 var(--fb);font-variant-numeric:tabular-nums}
+html.L .ob-clas li.gol{min-height:22px;padding:0;border:0;background:radial-gradient(circle,var(--stins) 1.5px,transparent 2px) 0 50%/9px 9px repeat-x;width:27px}
+html.L .ob-clas li.gol+li{border-color:transparent}
+
+/* invitația */
+html.L .ob-inv{padding:18px;border-radius:18px;background:var(--plan)}
+html.L .ob-inv p{font-size:15px;color:var(--stins)}
+html.L .ob-inv .cod{display:block;margin:6px 0 16px;font:800 34px/1 var(--fb);letter-spacing:.14em;-webkit-user-select:all;user-select:all}
+html.L .ob-inv .but{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html.L .ob-inv .btn{padding:0 10px;font-size:16px}
+html.L .ob-cum{border-bottom:1px solid var(--linie)}
+html.L .ob .ob-cum+.ar-nota{margin-top:16px;font-size:14px}
+@media(prefers-reduced-motion:reduce){.ob-foc{animation:none}}
