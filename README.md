@@ -25,6 +25,5 @@ npm test
 - `date/`: întrebări, premii și parteneri de exemplu. `test/`: testele.
 
 ## De știut
-- O parte din jocuri pornesc din arhiva echipei, dinainte de hackathon. Platforma care le leagă e lucrată la HACKSTAGE.
 - Muzica și modelele 3D nu sunt în depozit; se văd și se aud în demo-ul live.
 - Mărcile, artiștii, partenerii și premiile sunt folosite ca demonstrație, nu ca parteneriate semnate.
