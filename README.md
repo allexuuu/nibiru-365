@@ -14,9 +14,21 @@ Echipa Starmakers, HACKSTAGE 2026. **Demo live:** https://nibiru.upscaleinnovati
 - **Vârste:** sub 14, 14-17 și 18+ văd lucruri diferite. Sub 18 ani nu apare nicio marcă.
 
 ## Pornire
-```
+
+Ai nevoie de **Node.js 24 sau mai nou**.
+
+```sh
 npm install
-npm start      # http://localhost:8790/nibiru/
+npm start
+```
+
+Deschide [aplicația locală](http://localhost:8790/nibiru/) în browser. Dacă ai setat variabila `PORT`, înlocuiește `8790` cu portul ales.
+
+## Teste
+
+Poți rula testele într-un alt terminal, din rădăcina proiectului.
+
+```sh
 npm test
 ```
 
